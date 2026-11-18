@@ -75,7 +75,7 @@ jobs:
         run: |
           TITLE="Site build is broken"
           REPO_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY"
-          ERR=$(grep -E "Liquid Exception|Conversion error|ERROR" build.log 2>/dev/null | grep -vi imagemagick | head -1 | sed 's/\x1b\[[0-9;]*m//g' | sed "s#$GITHUB_WORKSPACE/##g" | sed 's/^ *//')
+          ERR=$(grep -E "Liquid Exception|Conversion error|Psych::SyntaxError|mapping values are not allowed|ERROR" build.log 2>/dev/null | grep -vi imagemagick | head -1 | sed 's/\x1b\[[0-9;]*m//g' | sed "s#$GITHUB_WORKSPACE/##g" | sed 's/^ *//')
           {
             echo "@$ACTOR the site did not rebuild after [this change]($REPO_URL/commit/$GITHUB_SHA). The live site still shows the previous version."
             echo
@@ -83,7 +83,7 @@ jobs:
             echo '```'
             echo "${ERR:-(see the full log)}"
             echo '```'
-            echo "Usually it is a \`{% ... %}\` tag: a misspelled file name in an include, or a tag that is never closed."
+            echo "Common quick fixes: if \`title:\` or \`description:\` has a colon (\`:\`), wrap it in double quotes (\`title: \"...\"\`); otherwise check for an unclosed \`{% ... %}\` tag or misspelled include."
             echo "[Full log]($REPO_URL/actions/runs/$GITHUB_RUN_ID). Fix the file and save again; this issue closes itself once the site builds."
           } > body.md
           NUM=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number')

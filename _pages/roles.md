@@ -1,9 +1,8 @@
 ---
 layout: page
-title: roles
+title: Roles & tasks
 permalink: /roles/
-nav: true
-nav_order: 3
+nav: false
 description: The tasks you can take on for each paper. Pick one every week.
 ---
 
@@ -19,11 +18,13 @@ To take a task, sign up in {% include course/signup_link.liquid %} (one row per 
   <h2>{{ r.icon }} {{ r.name }}</h2>
   <p class="muted">{{ r.summary }} <a href="{{ '/guides/' | append: r.id | append: '/' | relative_url }}">Read the {{ r.name | downcase }} guide →</a></p>
   {% for t in r.tasks %}
-    <div class="task">
-      <div><span class="task-name">{{ t.name }}</span> {% include course/write_link.liquid role=r.id task=t.id text="Write" %}</div>
-      <div>{{ t.prompt }}</div>
-      {% if t.sheet %}<div class="muted">In the sign-up sheet: <em>{{ t.sheet }}</em></div>{% endif %}
-    </div>
+    {% if t.sheet or r.id == 'chill' %}
+      <div class="task">
+        <div><span class="task-name">{{ t.name }}</span> {% include course/write_link.liquid role=r.id task=t.id text="Write" %}</div>
+        <div>{{ t.prompt }}</div>
+        {% if t.sheet %}<div class="muted">In the sign-up sheet: <em>{{ t.sheet }}</em></div>{% endif %}
+      </div>
+    {% endif %}
   {% endfor %}
 </section>
 {% endfor %}

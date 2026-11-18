@@ -1,6 +1,6 @@
 ---
 layout: default
-title: home
+title: Home
 permalink: /
 description: A course where students read AI papers actively, and publish summaries, critiques, better figures, reimplementations and posts for everyone.
 ---
@@ -16,18 +16,20 @@ description: A course where students read AI papers actively, and publish summar
     </p>
     <div class="home-cta">
       <a class="primary" href="{{ '/papers/' | relative_url }}">Browse papers</a>
+      <a href="{{ '/posts/' | relative_url }}">Explore posts</a>
       <a href="{{ '/roles/' | relative_url }}">How the course works</a>
-      <a href="{{ '/guide/' | relative_url }}">Write a post</a>
     </div>
     <div class="role-strip">
       {% for r in site.data.roles %}
-        {% include course/role_badge.liquid role=r.id %}
+        {% unless r.id == 'chill' %}
+          {% include course/role_badge.liquid role=r.id %}
+        {% endunless %}
       {% endfor %}
     </div>
   </section>
 
   <h2 class="section-title">Papers</h2>
-  {% include course/paper_grid.liquid limit=6 %}
+  {% include course/paper_grid.liquid %}
 
   {% if recent_posts.size > 0 %}
     <h2 class="section-title">Latest posts</h2>
@@ -51,8 +53,10 @@ description: A course where students read AI papers actively, and publish summar
       when you are exposed to the unknown.
     </p>
     <p>
-      Want to join? See the <a href="{{ '/guide/' | relative_url }}">guide</a>. Reading along from outside the class? Comments, corrections
-      and follow-ups are welcome on <a href="https://github.com/{{ site.github_repo }}/discussions">GitHub Discussions</a>.
+      Want to join? See the <a href="{{ '/guide/' | relative_url }}">guide</a>. Reading along from outside the class? Subscribe to the
+      <a href="{{ '/feed-weekly.xml' | relative_url }}"><i class="fa-solid fa-rss fa-xs"></i> Weekly Paper Digest RSS</a>
+      (or <a href="{{ '/feed.xml' | relative_url }}">all posts RSS</a>), and share comments or paper suggestions on
+      <a href="https://github.com/{{ site.github_repo }}/discussions">GitHub Discussions</a>.
     </p>
   </div>
 </div>

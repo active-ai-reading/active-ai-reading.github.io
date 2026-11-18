@@ -1,9 +1,8 @@
 ---
 layout: page
-title: guides
+title: Role guides
 permalink: /guides/
-nav: true
-nav_order: 4
+nav: false
 description: One living guide per role, written and passed on by the people who held it.
 ---
 

@@ -1,9 +1,8 @@
 ---
 layout: page
-title: schedule
+title: Schedule
 permalink: /schedule/
-nav: true
-nav_order: 5
+nav: false
 description: What we read each week, and who is doing what.
 ---
 

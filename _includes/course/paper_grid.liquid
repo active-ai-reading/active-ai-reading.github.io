@@ -1,11 +1,10 @@
 {%- comment -%}
-  Paper cards, latest week first, so the upcoming paper is near the top and a `limit` keeps the
-  newest ones. Papers not on the schedule come last, newest first. Each scheduled card shows its
-  week and date; the script below marks the upcoming meeting and the one after it, the same way
-  the schedule page does (the first meeting today or later).
-  Usage: {% include course/paper_grid.liquid limit=6 %}
+  Paper cards, latest week first, so upcoming and newest papers sit at the top.
+  Papers not on the schedule come last, newest first. Optional `limit` and `exclude` (paper slug).
+  Usage: {% include course/paper_grid.liquid limit=6 exclude=page.slug %}
 {%- endcomment -%}
 {%- assign _shown = '' -%}
+{%- if include.exclude -%}{%- capture _shown %}|{{ include.exclude }}|{% endcapture -%}{%- endif -%}
 {%- assign _count = 0 -%}
 {%- assign _limit = include.limit | default: 1000 -%}
 {%- assign _weeks = site.data.schedule | reverse -%}
@@ -34,8 +33,7 @@
   {%- endfor -%}
 </div>
 <script>
-  // Mark the upcoming meeting and the one after it. The upcoming meeting is the first one today
-  // or later, among all scheduled weeks (not only those with a paper), like the schedule page.
+  // Mark the upcoming meeting, the one after it, and any further planned papers.
   (function () {
     var now = new Date();
     var today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
@@ -45,10 +43,11 @@
       if (dates[i] >= today) { upcoming = dates[i]; after = dates[i + 1] || null; break; }
     }
     document.querySelectorAll(".paper-card[data-date]").forEach(function (card) {
-      var d = card.dataset.date, label = d === upcoming ? "Upcoming meeting" : d === after ? "After that" : null;
-      if (!label) return;
       var week = card.querySelector(".paper-card-week");
-      if (week) week.insertAdjacentHTML("afterbegin", '<span class="now-badge">' + label + "</span> ");
+      if (!week || week.querySelector(".now-badge")) return;
+      var d = card.dataset.date;
+      var label = d === upcoming ? "Upcoming meeting" : d === after ? "After that" : (upcoming && d > upcoming) ? "Planned" : null;
+      if (label) week.insertAdjacentHTML("afterbegin", '<span class="now-badge">' + label + "</span> ");
     });
   })();
 </script>

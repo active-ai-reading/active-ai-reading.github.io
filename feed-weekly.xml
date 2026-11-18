@@ -1,0 +1,53 @@
+---
+layout: none
+permalink: /feed-weekly.xml
+sitemap: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>{{ site.title | xml_escape }} — Weekly Paper Digests</title>
+  <subtitle>One weekly digest per AI paper read by the class: critiques, rewritten sections, redrawn figures, and code.</subtitle>
+  <link href="{{ '/feed-weekly.xml' | absolute_url }}" rel="self" type="application/atom+xml"/>
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html"/>
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <id>{{ '/' | absolute_url }}</id>
+{%- assign rev_sched = site.data.schedule | reverse -%}
+{%- for w in rev_sched -%}
+  {%- if w.paper -%}
+    {%- assign p = site.papers | where: 'slug', w.paper | first -%}
+    {%- if p -%}
+      {%- assign p_posts = site.posts | where: 'paper', p.slug -%}
+      {%- if p_posts.size > 0 -%}
+        {%- capture ts -%}{% include course/class_date.liquid week=w.week %}{%- endcapture -%}
+        {%- assign compile_post = p_posts | where: 'task', 'compile' | first -%}
+        {%- capture entry_html -%}
+          <p><strong>Authors:</strong> {{ p.authors | escape }} ({{ p.year }})</p>
+          {% if p.tldr %}{% unless p.tldr contains 'To be written' %}<p><strong>TL;DR:</strong> {{ p.tldr | strip_html | escape }}</p>{% endunless %}{% endif %}
+          {% if compile_post %}
+            {%- include course/clean_post_fields.liquid post=compile_post -%}
+            <p><strong>Start here (5-min weekly synthesis):</strong> <a href="{{ compile_post.url | absolute_url }}">{{ clean_title | escape }}</a></p>
+          {% endif %}
+          <p><strong>Class contributions ({{ p_posts.size }}):</strong></p>
+          <ul>
+            {% for post in p_posts %}
+              {%- include course/clean_post_fields.liquid post=post -%}
+              {%- assign r = site.data.roles | where: 'id', post.role | first -%}
+              <li>{% if r %}[{{ r.name | escape }}] {% endif %}<a href="{{ post.url | absolute_url }}">{{ clean_title | escape }}</a> — {{ clean_desc | escape }}</li>
+            {% endfor %}
+          </ul>
+          <p><a href="{{ p.url | absolute_url }}">View full paper hub on Active AI Reading →</a></p>
+        {%- endcapture -%}
+  <entry>
+    <title>Week {{ w.week }}: {{ p.title | xml_escape }} ({{ p_posts.size }} class posts)</title>
+    <link href="{{ p.url | absolute_url }}" rel="alternate" type="text/html"/>
+    <id>{{ p.url | absolute_url }}</id>
+    <published>{{ ts | date_to_xmlschema }}</published>
+    <updated>{{ p_posts.first.date | date_to_xmlschema }}</updated>
+    <author><name>{{ site.title | xml_escape }}</name></author>
+    <content type="html">{{ entry_html | xml_escape }}</content>
+  </entry>
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+</feed>

@@ -94,9 +94,13 @@ def main():
         task = next((t for t in role.get("tasks", []) if t.get("id") == fm.get("task")), {})
         kicker = " · ".join(x for x in (role.get("name"), task.get("name")) if x)
         paper = papers.get(str(fm.get("paper")), {})
+        paper_short = paper.get("short") or paper.get("title") or "the paper"
+        clean_t = str(fm["title"]).replace("<paper>", paper_short).replace("<Paper>", paper_short).replace(" <N>", "").replace("<N>", "")
+        if task.get("name"):
+            clean_t = clean_t.replace("<Critique / literature review / follow-ups>", task["name"])
         footer = f"On: {paper['title']}" if paper.get("title") else ""
         slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", p.stem)
-        card(OUT / f"{slug}.png", fm["title"], kicker, hex_rgb(role.get("color", "#c2410c")), footer)
+        card(OUT / f"{slug}.png", clean_t, kicker, hex_rgb(role.get("color", "#c2410c")), footer)
         n += 1
     for slug, fm in papers.items():
         if fm.get("title"):

@@ -1,27 +1,94 @@
 {%- comment -%}
-  A card for a paper. Usage: {% include course/paper_card.liquid paper=paper %}
-  Optional week= and date= (a timestamp from course/class_date.liquid) add the meeting it is read at.
+  A card for a paper. Usage: {% include course/paper_card.liquid paper=paper week=w.week date=_ts %}
 {%- endcomment -%}
-{%- assign _paper = include.paper -%}
-{%- assign _posts = site.posts | where: 'paper', _paper.slug -%}
-<a class="paper-card" href="{{ _paper.url | relative_url }}"{% if include.date %} data-date="{{ include.date | date: '%Y-%m-%d' }}"{% endif %}>
-  {% if _paper.image %}
-    <div class="paper-card-img" style="background-image: url('{{ _paper.image | relative_url }}')"></div>
+{%- assign _pc_paper = include.paper -%}
+{%- assign _pc_posts = site.posts | where: 'paper', _pc_paper.slug -%}
+
+{%- comment -%} Pick explicit paper image, else auto-discover a verified student visualization image for this paper. {%- endcomment -%}
+{%- assign _pc_thumb = _pc_paper.image -%}
+{%- if _pc_thumb == nil or _pc_thumb == '' -%}
+  {%- assign _pc_vis = _pc_posts | where: 'role', 'visualization' -%}
+  {%- assign _pc_cands = _pc_vis | concat: _pc_posts -%}
+  {%- for _cp in _pc_cands -%}
+    {%- assign _try = nil -%}
+    {%- if _cp.og_image and _cp.og_image != '' -%}
+      {%- assign _try = _cp.og_image -%}
+    {%- elsif _cp.thumbnail and _cp.thumbnail != '' -%}
+      {%- assign _try = _cp.thumbnail -%}
+    {%- elsif _cp.content contains 'assets/img/posts/' -%}
+      {%- assign _parts = _cp.content | split: 'assets/img/posts/' -%}
+      {%- for _seg in _parts offset: 1 -%}
+        {%- assign _tail = _seg | split: '"' | first | split: "'" | first | split: ')' | first | split: '?' | first | split: ' ' | first | strip_newlines | strip -%}
+        {%- unless _tail contains 'original' or _tail contains '-480.' or _tail contains '-800.' or _tail contains '-1400.' -%}
+          {%- assign _cand_path = '/assets/img/posts/' | append: _tail -%}
+          {%- assign _found_file = site.static_files | where: 'path', _cand_path | first -%}
+          {%- if _found_file -%}
+            {%- assign _try = _cand_path -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if _try and _try != '' -%}
+      {%- if _try contains '://' -%}
+        {%- assign _pc_thumb = _try -%}
+        {%- break -%}
+      {%- else -%}
+        {%- assign _norm = _try -%}
+        {%- assign _fc = _norm | slice: 0, 1 -%}
+        {%- unless _fc == '/' -%}{%- assign _norm = '/' | append: _norm -%}{%- endunless -%}
+        {%- assign _check = site.static_files | where: 'path', _norm | first -%}
+        {%- if _check -%}
+          {%- assign _pc_thumb = _norm -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+{%- comment -%} Clean TL;DR fallback: never display "To be written by the class..." placeholder text. {%- endcomment -%}
+{%- assign _pc_summary = '' -%}
+{%- if _pc_paper.tldr -%}
+  {%- unless _pc_paper.tldr contains 'To be written' -%}
+    {%- assign _pc_summary = _pc_paper.tldr | strip_html | strip_newlines | strip -%}
+  {%- endunless -%}
+{%- endif -%}
+{%- if _pc_summary == '' and _pc_paper.content -%}
+  {%- assign _body_text = _pc_paper.content | strip_html | strip_newlines | strip -%}
+  {%- assign _body_start = _body_text | slice: 0, 20 -%}
+  {%- unless _body_start contains 'For more reading' -%}
+    {%- assign _pc_summary = _body_text -%}
+  {%- endunless -%}
+{%- endif -%}
+
+<a class="paper-card" href="{{ _pc_paper.url | relative_url }}"{% if include.date %} data-date="{{ include.date | date: '%Y-%m-%d' }}"{% endif %}>
+  {% if _pc_thumb and _pc_thumb != '' %}
+    <div class="paper-card-img" style="background-image: url('{% if _pc_thumb contains '://' %}{{ _pc_thumb }}{% else %}{{ _pc_thumb | relative_url }}{% endif %}')"></div>
   {% else %}
-    <div class="paper-card-img paper-card-img-empty"><span>📄</span></div>
+    <div class="paper-card-img paper-card-img-empty">
+      <div class="paper-card-kicker-tags">
+        {% if _pc_paper.tags and _pc_paper.tags.size > 0 %}
+          {% for tg in _pc_paper.tags limit: 3 %}<span class="paper-tag-chip">{{ tg }}</span>{% endfor %}
+        {% else %}
+          <span class="paper-tag-chip">{{ _pc_paper.year | default: 'Paper' }}</span>
+        {% endif %}
+      </div>
+    </div>
   {% endif %}
   <div class="paper-card-body">
-    {% if include.date %}<div class="paper-card-week">Week {{ include.week }} · {{ include.date | date: "%a %-d %b" }}</div>{% endif %}
-    <div class="paper-card-title">{{ _paper.title }}</div>
-    <div class="paper-card-authors">{{ _paper.authors | truncatewords: 8 }} · {{ _paper.year }}</div>
-    {% if _paper.tldr %}<div class="paper-card-tldr">{{ _paper.tldr | strip_html | truncatewords: 32 }}</div>{% endif %}
+    {% if include.date %}
+      <div class="paper-card-week">Week {{ include.week }} · {{ include.date | date: "%a %-d %b" }}</div>
+    {% endif %}
+    <div class="paper-card-title">{{ _pc_paper.title }}</div>
+    <div class="paper-card-authors">{{ _pc_paper.authors | truncatewords: 8 }} · {{ _pc_paper.year }}</div>
+    {% if _pc_summary != '' %}<div class="paper-card-tldr">{{ _pc_summary | truncatewords: 30 }}</div>{% endif %}
     <div class="paper-card-roles">
-      {%- assign _seen = '' -%}
       {%- for r in site.data.roles -%}
-        {%- assign _n = _posts | where: 'role', r.id | size -%}
+        {%- assign _n = _pc_posts | where: 'role', r.id | size -%}
         {%- if _n > 0 -%}<span class="mini-badge" style="--role-color: {{ r.color }}" title="{{ r.name }}: {{ _n }}">{{ r.icon }} {{ _n }}</span>{%- endif -%}
       {%- endfor -%}
-      {%- if _posts.size == 0 -%}<span class="paper-card-none">no posts yet, be the first</span>{%- endif -%}
+      {%- if _pc_posts.size == 0 -%}<span class="paper-card-none">no posts yet</span>{%- endif -%}
     </div>
   </div>
 </a>

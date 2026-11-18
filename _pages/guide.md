@@ -1,9 +1,8 @@
 ---
 layout: page
-title: how to post
+title: How to post
 permalink: /guide/
-nav: true
-nav_order: 7
+nav: false
 description: Join, add yourself, claim a task, and publish your first post in about 10 minutes.
 toc:
   sidebar: left

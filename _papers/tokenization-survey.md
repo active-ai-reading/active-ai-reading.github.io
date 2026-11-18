@@ -10,3 +10,4 @@ tldr: >
 tags: [tokenization, survey]
 ---
 
+A comprehensive 32-author survey of how modern NLP tokenizers are built and where they fail: text normalization, subword algorithms, vocabulary construction, multilingual imbalance, intrinsic and extrinsic evaluation, theoretical foundations, and emerging alternatives such as byte-level, latent, and visual tokenization.

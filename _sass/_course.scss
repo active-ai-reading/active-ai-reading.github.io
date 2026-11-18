@@ -6,39 +6,143 @@
  ******************************************************************************/
 
 :root {
-  --course-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
-  --course-sans: Inter, Roboto, -apple-system, "Segoe UI", sans-serif;
+  --course-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --course-radius: 12px;
 }
 
+// Override MDBootstrap's default `font-weight: 300` (not loaded for Inter) and
+// set a single crisp editorial sans-serif across UI, cards, and long-form posts.
 body {
   font-family: var(--course-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-// Long-form reading text in serif, like a good journal.
-.post-content,
-.post-subtitle,
-.tldr,
-.paper-card-tldr,
-.home-lede {
-  font-family: var(--course-serif);
+/* Bold text: MDB sets body to 300 and <strong> to 500, which barely stands out. */
+strong,
+b {
+  font-weight: 600;
 }
-.post-content {
-  font-size: 1.08rem;
-  line-height: 1.7;
+
+.muted,
+.task-id {
+  color: var(--global-text-color-light);
 }
+
+// ------------------------------------------------ typography & post body ----
 .post-title {
+  font-family: var(--course-sans);
+  font-size: clamp(1.6rem, 3.2vw, 2rem);
   font-weight: 700;
-  letter-spacing: -0.015em;
-}
-.post-subtitle {
-  font-size: 1.2rem;
-  color: var(--global-text-color-light);
-  margin-top: -0.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
 }
 
-.muted {
+.post-subtitle,
+.post-description {
+  font-family: var(--course-sans);
+  font-size: 1.04rem;
+  font-weight: 400;
+  line-height: 1.52;
   color: var(--global-text-color-light);
+  margin-top: 0.15rem;
+}
+
+.post-content {
+  font-family: var(--course-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.72;
+
+  // Accidental # H1 inside a Markdown post acts as a top section heading,
+  // never competing with the page's actual <h1> title.
+  h1 {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--global-text-color);
+    margin: 2rem 0 0.65rem;
+  }
+
+  ul {
+    list-style: disc;
+    padding-left: 1.45rem;
+    margin: 0.65rem 0 1.1rem;
+    li {
+      margin: 0.3rem 0;
+    }
+    ul {
+      list-style: circle;
+      margin: 0.25rem 0;
+      padding-left: 1.25rem;
+    }
+  }
+
+  ol {
+    padding-left: 1.45rem;
+    margin: 0.65rem 0 1.1rem;
+    li {
+      margin: 0.3rem 0;
+    }
+  }
+
+  em {
+    font-style: italic;
+  }
+}
+
+.post h2,
+.post-content h2 {
+  font-family: var(--course-sans);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--global-text-color);
+  margin: 2.1rem 0 0.65rem;
+}
+
+.post h3,
+.post-content h3 {
+  font-family: var(--course-sans);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+  margin: 1.65rem 0 0.45rem;
+}
+
+.post h4,
+.post-content h4 {
+  font-family: var(--course-sans);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+  margin: 1.35rem 0 0.35rem;
+}
+
+.post h5,
+.post-content h5 {
+  font-family: var(--course-sans);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--global-text-color);
+  margin: 1.15rem 0 0.3rem;
+}
+
+.section-title {
+  font-family: var(--course-sans);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--global-text-color);
+  margin: 2.25rem 0 0.75rem;
+  .count {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--global-text-color-light);
+    margin-left: 0.25rem;
+  }
 }
 
 // ---------------------------------------------------------------- badges ----
@@ -68,22 +172,59 @@ body {
   background: color-mix(in srgb, var(--role-color, #888) 14%, transparent);
   color: var(--global-text-color);
 }
+.now-badge {
+  display: inline-block;
+  padding: 0.05em 0.6em;
+  margin-right: 0.35em;
+  border-radius: 999px;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  vertical-align: 0.05em;
+}
 
 // ------------------------------------------------------------ post header ----
 .course-post-meta {
-  margin: 0.75rem 0 1.25rem;
+  margin: 0.75rem 0 1.35rem;
   font-size: 0.95rem;
   color: var(--global-text-color-light);
   .course-post-paper {
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
+    a:not(.paper-hub-pill) {
+      color: var(--global-theme-color) !important;
+      font-weight: 550;
+      text-decoration: underline !important;
+      text-decoration-color: color-mix(in srgb, var(--global-theme-color) 45%, transparent) !important;
+      text-underline-offset: 3px;
+      &:hover {
+        text-decoration-color: var(--global-theme-color) !important;
+      }
+    }
   }
   .course-post-byline {
-    margin-top: 0.25rem;
+    margin-top: 0.3rem;
   }
   a {
     color: var(--global-theme-color);
   }
 }
+
+.paper-hub-pill {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1em 0.55em;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid var(--global-divider-color);
+  background: var(--global-card-bg-color);
+  text-decoration: none !important;
+  &:hover {
+    border-color: var(--global-theme-color);
+  }
+}
+
 .person-inline {
   white-space: nowrap;
 }
@@ -112,6 +253,19 @@ body {
   color: var(--global-text-color-light);
 }
 
+// Shown on a post only when its header has a typo (see _includes/course/post_meta.liquid).
+.header-problems {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.9rem;
+  border-left: 3px solid #d6336c;
+  background: color-mix(in srgb, #d6336c 8%, transparent);
+  font-size: 0.92rem;
+  ul {
+    margin: 0.3rem 0 0;
+    padding-left: 1.2rem;
+  }
+}
+
 // Before/after blocks used by the writing tasks.
 .before-after {
   display: grid;
@@ -129,7 +283,7 @@ body {
     font-family: var(--course-sans);
     font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
     margin-bottom: 0.35rem;
   }
@@ -189,13 +343,15 @@ body {
 }
 
 .post-card {
-  padding: 0.9rem 1rem;
-  border-top: 4px solid var(--role-color, var(--global-theme-color));
+  padding: 0.95rem 1.05rem;
+  border-top: 3px solid var(--role-color, var(--global-theme-color));
   .post-card-top {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     gap: 0.5rem;
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+    font-weight: 500;
     color: var(--global-text-color-light);
   }
   .post-card-role {
@@ -203,20 +359,64 @@ body {
     font-weight: 600;
   }
   .post-card-title {
-    font-weight: 650;
-    margin: 0.35rem 0 0.25rem;
-    line-height: 1.3;
+    font-size: 0.98rem;
+    font-weight: 600;
+    margin: 0.4rem 0 0.3rem;
+    line-height: 1.35;
+    letter-spacing: -0.008em;
   }
   .post-card-desc {
-    font-size: 0.88rem;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.48;
     color: var(--global-text-color-light);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
+  .post-card-footer,
   .post-card-paper {
     margin-top: auto;
-    padding-top: 0.5rem;
+    padding-top: 0.6rem;
     font-size: 0.78rem;
-    font-style: italic;
+    font-weight: 400;
     color: var(--global-text-color-light);
+  }
+  .post-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-top: 1px solid color-mix(in srgb, var(--global-divider-color) 65%, transparent);
+    margin-top: 0.7rem;
+  }
+  .post-card-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 500;
+    color: var(--global-text-color);
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    img {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+  }
+  .post-card-paper-tag {
+    font-size: 0.75rem;
+    color: var(--global-text-color-light);
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 58%;
   }
 }
 
@@ -230,11 +430,26 @@ body {
     border-bottom: 1px solid var(--global-divider-color);
   }
   .paper-card-img-empty {
+    height: 92px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 3rem;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--global-theme-color) 18%, transparent), transparent);
+    justify-content: flex-start;
+    padding: 0 1rem;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--global-theme-color) 14%, transparent), color-mix(in srgb, var(--global-theme-color) 3%, transparent));
+  }
+  .paper-card-kicker-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .paper-tag-chip {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.18em 0.65em;
+    border-radius: 999px;
+    background: var(--global-card-bg-color);
+    border: 1px solid var(--global-divider-color);
+    color: var(--global-text-color-light);
   }
   .paper-card-body {
     padding: 0.9rem 1rem 1rem;
@@ -243,23 +458,33 @@ body {
     flex: 1;
   }
   .paper-card-week {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+    font-weight: 500;
     color: var(--global-text-color-light);
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.25rem;
   }
   .paper-card-title {
+    font-size: 1.02rem;
     font-weight: 700;
-    line-height: 1.3;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
   }
   .paper-card-authors {
     font-size: 0.8rem;
+    font-weight: 400;
     color: var(--global-text-color-light);
     margin: 0.25rem 0 0.5rem;
   }
   .paper-card-tldr {
-    font-size: 0.92rem;
-    line-height: 1.45;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.48;
+    color: var(--global-text-color-light);
     margin-bottom: 0.75rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .paper-card-roles {
     margin-top: auto;
@@ -290,18 +515,60 @@ body {
     color: var(--global-text-color-light);
   }
 }
+.person-avatar-fallback {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin-bottom: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--global-theme-color);
+  background: color-mix(in srgb, var(--global-theme-color) 14%, transparent);
+}
+.pending-people-list {
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
 
 // ------------------------------------------------------------- paper page ----
 .paper-kicker {
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--global-theme-color);
+  margin-bottom: 0.25rem;
 }
 .paper-authors {
   color: var(--global-text-color-light);
   margin-bottom: 0.75rem;
+}
+.paper-authors-collapsible {
+  margin-bottom: 0.75rem;
+  summary {
+    cursor: pointer;
+    list-style: none;
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+  .authors-more-pill {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--global-theme-color);
+    padding: 0.05em 0.55em;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--global-theme-color) 35%, transparent);
+    margin-left: 0.25rem;
+  }
+  &[open] summary {
+    display: none;
+  }
+  .authors-full-list {
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
 }
 .btn-pill {
   display: inline-block;
@@ -317,21 +584,22 @@ body {
   }
 }
 .tldr {
-  margin: 1.25rem 0;
-  padding: 1rem 1.25rem;
-  border-left: 4px solid var(--global-theme-color);
+  margin: 1.15rem 0;
+  padding: 0.9rem 1.15rem;
+  border-left: 3px solid var(--global-theme-color);
   border-radius: 0 var(--course-radius) var(--course-radius) 0;
-  background: color-mix(in srgb, var(--global-theme-color) 7%, transparent);
-  font-size: 1.1rem;
-  line-height: 1.55;
+  background: color-mix(in srgb, var(--global-theme-color) 6%, transparent);
+  font-size: 0.96rem;
+  line-height: 1.6;
 }
 .tldr-label {
   font-family: var(--course-sans);
   font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.06em;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--global-theme-color);
-  margin-right: 0.4em;
+  margin-right: 0.45em;
 }
 .paper-hero {
   margin: 1.5rem 0;
@@ -347,27 +615,158 @@ body {
     margin-top: 0.35rem;
   }
 }
-.section-title {
-  margin-top: 2.5rem;
-  font-weight: 700;
-  .count {
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: var(--global-text-color-light);
-    margin-left: 0.25rem;
+
+.start-here-box {
+  margin: 1.75rem 0 2rem;
+  padding: 1rem 1.15rem 0.25rem;
+  border-radius: var(--course-radius);
+  border: 1px solid color-mix(in srgb, var(--global-theme-color) 35%, var(--global-divider-color));
+  background: color-mix(in srgb, var(--global-theme-color) 5%, var(--global-card-bg-color));
+  .start-here-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.2rem;
+    font-size: 0.88rem;
+  }
+  .start-here-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 0.15em 0.6em;
+    border-radius: 999px;
+    background: var(--global-theme-color);
+    color: #fff;
+  }
+  .start-here-grid {
+    margin: 0.75rem 0 0.95rem;
   }
 }
+
 .role-group h3 {
-  color: var(--role-color);
-  font-size: 1.15rem;
+  font-family: var(--course-sans);
+  color: var(--role-color, var(--global-text-color));
+  font-size: 1.12rem;
   font-weight: 700;
-  margin-top: 1.25rem;
+  margin: 1.65rem 0 0.55rem;
+  .count {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--global-text-color-light);
+  }
 }
 .claims {
   list-style: none;
   padding-left: 0;
   li {
     margin: 0.35rem 0;
+  }
+}
+.other-papers-nav {
+  margin-top: 3rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--global-divider-color);
+}
+
+// ------------------------------------------------ filters & explore page ----
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.65rem 0 1.25rem;
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28em 0.75em;
+  border-radius: 999px;
+  font-family: var(--course-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  border: 1px solid var(--global-divider-color);
+  background: var(--global-card-bg-color);
+  color: var(--global-text-color);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+  .chip-count {
+    font-size: 0.74rem;
+    opacity: 0.65;
+  }
+  &:hover {
+    border-color: var(--role-color, var(--global-theme-color));
+  }
+  &.active {
+    background: var(--role-color, var(--global-theme-color));
+    border-color: var(--role-color, var(--global-theme-color));
+    color: #fff !important;
+    font-weight: 600;
+    .chip-count {
+      opacity: 0.9;
+    }
+  }
+}
+
+.explore-controls {
+  margin: 1rem 0 1.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: var(--course-radius);
+  background: var(--global-card-bg-color);
+  .explore-search-row {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+  .explore-search-input {
+    flex: 1;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 8px;
+    background: var(--global-bg-color);
+    color: var(--global-text-color);
+    font-size: 0.92rem;
+    &:focus {
+      outline: none;
+      border-color: var(--global-theme-color);
+    }
+  }
+  .explore-filter-group {
+    margin-top: 0.55rem;
+    .filter-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--global-text-color-light);
+      margin-bottom: 0.3rem;
+    }
+    .filter-bar {
+      margin: 0;
+    }
+  }
+}
+.explore-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.86rem;
+  color: var(--global-text-color-light);
+  margin-bottom: 0.5rem;
+  .reset-filters-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--global-theme-color);
+    font-weight: 600;
+    cursor: pointer;
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 
@@ -390,8 +789,7 @@ body {
 }
 .person-tagline {
   margin: 0.5rem 0;
-  font-family: var(--course-serif);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 .person-links a {
   font-size: 1.3rem;
@@ -400,21 +798,22 @@ body {
 
 // ------------------------------------------------------------------- home ----
 .home-hero {
-  padding: 2rem 0 1rem;
+  padding: 1.5rem 0 0.75rem;
   h1 {
-    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-size: clamp(1.95rem, 4.5vw, 2.65rem);
     font-weight: 800;
     letter-spacing: -0.03em;
-    line-height: 1.05;
+    line-height: 1.1;
   }
   .accent {
     color: var(--global-theme-color);
   }
 }
 .home-lede {
-  font-size: 1.25rem;
-  line-height: 1.55;
-  max-width: 40em;
+  font-size: 1.08rem;
+  font-weight: 400;
+  line-height: 1.58;
+  max-width: 42em;
   color: var(--global-text-color);
 }
 .home-cta a {
@@ -446,20 +845,21 @@ body {
   padding: 0.25rem 0 0.25rem 1.25rem;
   margin: 2rem 0;
   h2 {
+    font-family: var(--course-sans);
     color: var(--role-color);
+    font-size: 1.25rem;
     font-weight: 700;
-    margin-bottom: 0.25rem;
+    margin: 0.25rem 0 0.4rem;
   }
   .task {
     margin: 0.9rem 0;
   }
   .task-name {
-    font-weight: 650;
+    font-weight: 600;
   }
   .task-id {
     font-family: monospace;
     font-size: 0.8rem;
-    color: var(--global-text-color-light);
   }
 }
 
@@ -480,153 +880,14 @@ body {
     font-weight: 500;
     color: var(--global-text-color-light);
   }
-}
-
-
-/*******************************************************************************
- * Minimal look (overrides the rules above).
- * One typeface, two heading sizes, lists without bullet signs, little grey,
- * no italics or capitals for decoration. Delete this block for the busier look.
- ******************************************************************************/
-
-:root {
-  --course-serif: var(--course-sans); // one typeface everywhere
-}
-
-.post h2,
-.post-content h2 {
-  font-family: var(--course-sans);
-  font-size: 1.3rem;
-  font-weight: 650;
-  letter-spacing: 0;
-  color: var(--global-text-color);
-  margin: 2rem 0 0.5rem;
-}
-.section-title,
-.role-group h3,
-.role-section h2 {
-  font-family: var(--course-sans);
-  font-size: 1.15rem;
-  font-weight: 650;
-  letter-spacing: 0;
-  color: var(--global-text-color);
-  margin: 2rem 0 0.5rem;
-}
-.post h3,
-.post-content h3 {
-  font-family: var(--course-sans);
-  font-size: 1.2rem;
-  font-weight: 650;
-  letter-spacing: 0;
-  color: var(--global-text-color);
-  margin: 2rem 0 0.5rem;
-}
-.post h4,
-.post-content h4 {
-  font-family: var(--course-sans);
-  font-size: 1.1rem;
-  font-weight: 650;
-  letter-spacing: 0;
-  color: var(--global-text-color);
-  margin: 1.5rem 0 0.4rem;
-}
-.post h5,
-.post-content h5 {
-  font-family: var(--course-sans);
-  font-size: 1.02rem;
-  font-weight: 650;
-  letter-spacing: 0;
-  color: var(--global-text-color);
-  margin: 1.25rem 0 0.35rem;
-}
-.post-title {
-  font-size: 2rem;
-}
-
-// Lists: no bullet signs, just spacing. Numbered lists keep their numbers.
-.post ul {
-  list-style: none;
-  padding-left: 0;
-  li {
-    margin: 0.4rem 0;
+  &.is-current {
+    border: 2px solid #1a73e8;
+    box-shadow: 0 0 0 4px color-mix(in srgb, #1a73e8 15%, transparent);
   }
-  ul {
-    margin-top: 0.4rem;
-    padding-left: 1rem;
+  &.is-past {
+    opacity: 0.65;
   }
 }
-
-// Less grey, less italic, no decorative capitals.
-.post-subtitle,
-.paper-authors,
-.course-post-meta,
-.post-card .post-card-desc,
-.person-affiliation {
-  color: var(--global-text-color);
-  opacity: 0.75;
-}
-.muted,
-.task-id {
-  color: inherit;
-  opacity: 0.6;
-}
-.post-content em,
-.post-card .post-card-paper,
-.course-post-paper em {
-  font-style: normal;
-}
-.paper-kicker,
-.tldr-label,
-.before-after .label {
-  text-transform: none;
-  letter-spacing: 0;
-}
-.post-content,
-.tldr {
-  font-size: 1.02rem;
-}
-.section-title .count {
-  font-size: inherit;
-  font-weight: 400;
-  opacity: 0.5;
-}
-
-// "Write" links next to tasks, and the task picker on paper pages.
-.write-link {
-  margin-left: 0.4rem;
-  font-weight: 600;
-  white-space: nowrap;
-}
-.write-about select {
-  margin: 0 0.3rem;
-  padding: 0.15rem 0.3rem;
-  border: 1px solid var(--global-divider-color);
-  border-radius: 6px;
-  background: var(--global-bg-color);
-  color: var(--global-text-color);
-}
-
-// Shown on a post only when its header has a typo (see _includes/course/post_meta.liquid).
-.header-problems {
-  margin: 0.75rem 0;
-  padding: 0.6rem 0.9rem;
-  border-left: 3px solid #d6336c;
-  background: color-mix(in srgb, #d6336c 8%, transparent);
-  font-size: 0.92rem;
-  ul {
-    margin: 0.3rem 0 0;
-  }
-}
-
-// The upcoming meeting on the schedule page (set by a small script on that page).
-.schedule-week.is-current {
-  border: 2px solid #1a73e8;
-  box-shadow: 0 0 0 4px color-mix(in srgb, #1a73e8 15%, transparent);
-}
-.schedule-week.is-past {
-  opacity: 0.6;
-}
-// The read / upcoming meeting / after that / planned box at the top of the schedule page.
 .reading-status {
   display: grid;
   gap: 0.35rem;
@@ -640,20 +901,152 @@ body {
     font-weight: 700;
   }
 }
-.now-badge {
-  display: inline-block;
-  padding: 0.05em 0.6em;
-  margin-right: 0.35em;
-  border-radius: 999px;
-  background: #1a73e8;
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 700;
-  vertical-align: 0.1em;
+
+// ---------------------------------- contributor drawers, write & sharing ----
+.write-link {
+  margin-left: 0.4rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.write-about select {
+  margin: 0 0.3rem;
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 6px;
+  background: var(--global-bg-color);
+  color: var(--global-text-color);
 }
 
-/* Bold text. The base theme (MDB) sets body text to weight 300 and <strong>
-   to 500, so emphasis barely shows in posts. Make it visibly bold. */
-strong, b {
-  font-weight: 600;
+.course-drawer {
+  margin-top: 2.5rem;
+  border: 1px solid var(--global-divider-color);
+  border-radius: var(--course-radius);
+  background: color-mix(in srgb, var(--global-card-bg-color) 85%, var(--global-code-bg-color));
+  font-size: 0.92rem;
+  summary {
+    cursor: pointer;
+    padding: 0.7rem 1rem;
+    font-weight: 600;
+    color: var(--global-text-color-light);
+    user-select: none;
+    &:hover {
+      color: var(--global-theme-color);
+    }
+  }
+  .course-drawer-body {
+    padding: 0.25rem 1rem 0.9rem;
+    border-top: 1px solid var(--global-divider-color);
+  }
+}
+
+.share-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--global-divider-color);
+  font-family: var(--course-sans);
+  font-size: 0.8rem;
+  .share-label {
+    color: var(--global-text-color-light);
+    font-weight: 500;
+    margin-right: 0.15rem;
+  }
+  .share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.2em 0.65em;
+    border-radius: 999px;
+    border: 1px solid var(--global-divider-color);
+    background: transparent;
+    color: var(--global-text-color-light) !important;
+    font-size: 0.78rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none !important;
+    transition: border-color 0.12s ease, color 0.12s ease;
+    &:hover {
+      border-color: var(--global-theme-color);
+      color: var(--global-theme-color) !important;
+    }
+  }
+}
+
+// --------------------------------------- navbar, mobile menu & dark mode ----
+#navbar {
+  opacity: 1;
+  background-color: var(--global-bg-color);
+  .navbar-brand.title {
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+    font-size: 1.08rem;
+  }
+  .search-shortcut {
+    font-size: 0.78rem;
+    padding: 0.1em 0.45em;
+    border-radius: 5px;
+    border: 1px solid var(--global-divider-color);
+    background: var(--global-code-bg-color);
+    margin-right: 0.15rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  #navbar {
+    height: auto !important;
+    min-height: 56px;
+  }
+  #navbarNav.show,
+  #navbarNav.collapsing {
+    background-color: var(--global-bg-color);
+    max-height: calc(100vh - 58px);
+    overflow-y: auto;
+    padding: 0.5rem 0.25rem 1rem;
+    margin-top: 0.35rem;
+    border-top: 1px solid var(--global-divider-color);
+    text-align: left !important;
+    .navbar-nav {
+      flex-wrap: wrap !important;
+      align-items: flex-start;
+    }
+    .nav-item,
+    .toggle-container {
+      width: 100%;
+    }
+    .dropdown-menu {
+      position: static !important;
+      float: none;
+      border: none;
+      border-left: 2px solid var(--global-divider-color);
+      margin-left: 0.75rem;
+      padding: 0.15rem 0;
+      box-shadow: none;
+    }
+  }
+}
+
+html[data-theme="dark"] {
+  .role-badge {
+    color: color-mix(in srgb, var(--role-color, var(--global-theme-color)) 55%, #ffffff) !important;
+    background: color-mix(in srgb, var(--role-color, #888) 20%, transparent);
+    border-color: color-mix(in srgb, var(--role-color, #888) 45%, transparent);
+  }
+  .post-card .post-card-role,
+  .role-group h3,
+  .role-section h2 {
+    color: color-mix(in srgb, var(--role-color, var(--global-theme-color)) 58%, #ffffff);
+  }
+  .mini-badge {
+    background: color-mix(in srgb, var(--role-color, #888) 24%, transparent);
+  }
+  .paper-card .paper-card-img:not(.paper-card-img-empty) {
+    background-color: #f8f9fa;
+    border-bottom-color: var(--global-divider-color);
+  }
+  .navbar.navbar-light .navbar-brand {
+    color: var(--global-text-color) !important;
+  }
 }

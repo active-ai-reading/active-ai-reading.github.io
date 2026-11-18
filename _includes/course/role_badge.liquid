@@ -5,7 +5,12 @@
 {%- assign _role = site.data.roles | where: 'id', include.role | first -%}
 {%- if _role -%}
   {%- assign _task = _role.tasks | where: 'id', include.task | first -%}
-  <a class="role-badge" href="{{ '/roles/' | relative_url }}#{{ _role.id }}" style="--role-color: {{ _role.color }}"
+  {%- if _role.id == 'chill' -%}
+    {%- assign _badge_href = '/roles/#chill' | relative_url -%}
+  {%- else -%}
+    {%- assign _badge_href = '/posts/#role=' | append: _role.id | relative_url -%}
+  {%- endif -%}
+  <a class="role-badge" href="{{ _badge_href }}" style="--role-color: {{ _role.color }}"
     ><span class="role-badge-icon">{{ _role.icon }}</span> {{ _role.name -}}
     {%- if _task and include.short != true %} <span class="role-badge-task">· {{ _task.name }}</span>{% endif -%}
   </a>

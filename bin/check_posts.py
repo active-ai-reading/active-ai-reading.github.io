@@ -34,10 +34,20 @@ def main():
     roles = yaml.safe_load((ROOT / "_data" / "roles.yml").read_text(encoding="utf-8"))
     tasks = {t["id"] for r in roles for t in r.get("tasks", [])}
     found = 0
+    seen_urls = {}
     for path in sorted((ROOT / "_posts").glob("*.md")):
-        for p in problems(path.read_text(encoding="utf-8"), papers, tasks):
+        txt = path.read_text(encoding="utf-8")
+        for p in problems(txt, papers, tasks):
             print(f"_posts/{path.name}: {p}")
             found += 1
+        m = re.match(r"^(\d{4})-\d{2}-\d{2}-(.+)\.md$", path.name)
+        if m:
+            url_key = f"/posts/{m.group(1)}/{m.group(2)}/"
+            if url_key in seen_urls:
+                print(f"_posts/{path.name}: URL {url_key} collides with _posts/{seen_urls[url_key]} (rename file to include your username)")
+                found += 1
+            else:
+                seen_urls[url_key] = path.name
     return 1 if found else 0
 
 

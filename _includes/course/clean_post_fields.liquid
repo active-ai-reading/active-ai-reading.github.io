@@ -1,0 +1,34 @@
+{%- comment -%}
+  Computes clean_title, clean_desc, and is_placeholder_desc for include.post.
+{%- endcomment -%}
+{%- assign _cp_post = include.post -%}
+{%- assign _cp_paper = site.papers | where: 'slug', _cp_post.paper | first -%}
+{%- assign _cp_paper_name = _cp_paper.short | default: _cp_paper.title | default: 'the paper' -%}
+{%- assign _cp_role = site.data.roles | where: 'id', _cp_post.role | first -%}
+{%- assign _cp_task = nil -%}
+{%- if _cp_role and _cp_post.task -%}
+  {%- assign _cp_task = _cp_role.tasks | where: 'id', _cp_post.task | first -%}
+{%- endif -%}
+
+{%- assign clean_title = _cp_post.title | default: 'Untitled post' -%}
+{%- assign clean_title = clean_title | replace: '<paper>', _cp_paper_name | replace: '<Paper>', _cp_paper_name | replace: ' <N>', '' | replace: '<N>', '' -%}
+{%- if _cp_task -%}
+  {%- assign clean_title = clean_title | replace: '<Critique / literature review / follow-ups>', _cp_task.name -%}
+{%- endif -%}
+
+{%- assign _raw_desc = _cp_post.description | default: '' | strip -%}
+{%- assign _raw_desc = _raw_desc | replace: '<paper>', _cp_paper_name | replace: '<Paper>', _cp_paper_name -%}
+{%- assign is_placeholder_desc = false -%}
+{%- if _raw_desc == ''
+  or _raw_desc contains 'makes people want to click'
+  or _raw_desc == 'One sentence summary of your take.'
+  or _raw_desc == 'One sentence on what readers will learn.'
+  or _raw_desc == 'One sentence on what you found.'
+  or _raw_desc == 'What you reimplemented and whether it matched.'
+  or _raw_desc contains 'What the new figure makes obvious'
+-%}
+  {%- assign is_placeholder_desc = true -%}
+  {%- assign clean_desc = _cp_post.content | strip_html | strip_newlines | strip | truncatewords: 22 -%}
+{%- else -%}
+  {%- assign clean_desc = _raw_desc -%}
+{%- endif -%}
