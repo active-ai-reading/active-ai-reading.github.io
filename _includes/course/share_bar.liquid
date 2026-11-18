@@ -1,0 +1,26 @@
+{%- comment -%}
+  Discreet 1-click share & copy-link bar at the bottom of posts.
+{%- endcomment -%}
+{%- assign _share_url = page.url | remove_first: 'index.html' | absolute_url -%}
+{%- include course/clean_post_fields.liquid post=page -%}
+{%- assign _sp = site.papers | where: 'slug', page.paper | first -%}
+{%- capture _share_text -%}{{ clean_title }}{% if _sp %} (on "{{ _sp.short | default: _sp.title }}"){% endif %} — Active AI Reading{%- endcapture -%}
+{%- assign _enc_url = _share_url | uri_escape -%}
+{%- assign _enc_text = _share_text | strip_newlines | strip | uri_escape -%}
+{%- assign _enc_bsky = _share_text | strip_newlines | strip | append: ' ' | append: _share_url | uri_escape -%}
+
+<div class="share-bar" aria-label="Share this post">
+  <span class="share-label">Share:</span>
+  <a class="share-btn" href="https://bsky.app/intent/compose?text={{ _enc_bsky }}" target="_blank" rel="noopener" title="Share on Bluesky">
+    <i class="fa-brands fa-bluesky"></i> Bluesky
+  </a>
+  <a class="share-btn" href="https://twitter.com/intent/tweet?text={{ _enc_text }}&url={{ _enc_url }}" target="_blank" rel="noopener" title="Share on X">
+    <i class="fa-brands fa-x-twitter"></i> X
+  </a>
+  <a class="share-btn" href="https://www.linkedin.com/sharing/share-offsite/?url={{ _enc_url }}" target="_blank" rel="noopener" title="Share on LinkedIn">
+    <i class="fa-brands fa-linkedin"></i> LinkedIn
+  </a>
+  <button type="button" class="share-btn copy-url-btn" data-copy-url="{{ _share_url }}" onclick="navigator.clipboard.writeText(this.dataset.copyUrl).then(()=>{var s=this.querySelector('span');var old=s.textContent;s.textContent='Copied!';setTimeout(()=>{s.textContent=old;},1800);})">
+    <i class="fa-solid fa-link"></i> <span>Copy link</span>
+  </button>
+</div>

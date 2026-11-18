@@ -6,14 +6,12 @@
 (function () {
   const cfg = window.AAR_WRITE;
   if (!cfg) return;
-  // A meeting's date (YYYY-MM-DD), computed by the site from _config.yml (see _includes/course/class_date.liquid).
+
   function classDate(week) {
     const [y, m, d] = (cfg.dates[week] || "9999-12-31").split("-").map(Number);
     return new Date(y, m - 1, d);
   }
 
-  // The upcoming meeting's paper: the first week whose class day is today or later
-  // (so from the day after class it already points at the next week). After the last class: the last paper.
   function currentPaper() {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -46,16 +44,25 @@
     const role = a.dataset.role;
     const task = a.dataset.task;
     const paper = a.dataset.paper || currentPaper();
+    const paperLabel = (cfg.papers && cfg.papers[paper]) || paper;
+    const taskLabel = (cfg.tasks && cfg.tasks[task]) || task;
+
     let text = await template(role);
     text = text
       .split("\n")
       .filter((l) => !/^# Copy to /.test(l))
       .join("\n")
       .replace(/^paper:.*$/m, `paper: ${paper}`)
-      .replace(/^task:.*$/m, `task: ${task}`);
-    const suffix = Date.now().toString(36).slice(-4); // short unique tag to prevent url collisions 
-    location.href = editorUrl(`_posts/${today()}-${task}-${paper}-${suffix}.md`, text);
+      .replace(/^task:.*$/m, `task: ${task}`)
+      .replace(/<Critique \/ literature review \/ follow-ups>/g, taskLabel)
+      .replace(/<paper>|<Paper>/g, paperLabel)
+      .replace(/^title:\s*(.+)$/m, (_, raw) => {
+        const unquoted = raw.trim().replace(/^["']|["']$/g, "").replace(/"/g, '\\"');
+        return `title: "${unquoted}"`;
+      });
 
+    const suffix = Date.now().toString(36).slice(-4);
+    location.href = editorUrl(`_posts/${today()}-${task}-${paper}-${suffix}.md`, text);
   }
 
   async function openProfile() {
@@ -71,7 +78,7 @@
     if (!a) return;
     e.preventDefault();
     (a.classList.contains("profile-link") ? openProfile() : openPost(a)).catch(() => {
-      location.href = a.href; // fall back to the templates folder
+      location.href = a.href;
     });
   });
 })();

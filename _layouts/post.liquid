@@ -14,9 +14,12 @@ layout: default
 {% endif %}
 
 <div class="post">
+  {%- include course/clean_post_fields.liquid post=page -%}
   <header class="post-header">
-    <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.description %}<p class="post-subtitle">{{ page.description }}</p>{% endif %}
+    <h1 class="post-title">{{ clean_title | escape }}</h1>
+    {% unless is_placeholder_desc %}
+      <p class="post-subtitle">{{ clean_desc | escape }}</p>
+    {% endunless %}
     {% include course/post_meta.liquid %}
     {% if page.paper == nil %}
     <p class="post-meta">
@@ -74,6 +77,7 @@ layout: default
     <div id="markdown-content">
       {{ content }}
     </div>
+    {% include course/share_bar.liquid %}
   </article>
 
   {% if page.citation %}
