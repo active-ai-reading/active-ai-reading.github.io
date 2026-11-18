@@ -54,17 +54,22 @@ ninja.data = [
   {%- endfor -%}
   {%- if site.posts_in_search -%}
     {%- for post in site.posts -%}
+      {%- include course/clean_post_fields.liquid post=post -%}
+      {%- assign _s_role = site.data.roles | where: 'id', post.role | first -%}
+      {%- assign _s_paper = site.papers | where: 'slug', post.paper | first -%}
+      {%- capture _s_display_title -%}{% if _s_role %}{{ _s_role.icon }} {% endif %}{{ clean_title | truncatewords: 11 }}{% if _s_paper %} — {{ _s_paper.short | default: _s_paper.title | truncatewords: 5 }}{% endif %}{%- endcapture -%}
       {
-        {%- assign title = post.title | escape | strip -%}
-        id: "post-{{ title | slugify }}",
+        {%- assign title = _s_display_title | strip_newlines | escape | strip -%}
+        id: "post-{{ post.url | slugify }}",
         {% if post.redirect == blank %}
-          title: "{{ title | truncatewords: 13 }}",
+          title: "{{ title }}",
         {% elsif post.redirect contains '://' %}
-          title: '{{ title | truncatewords: 13 }} <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+          title: '{{ title }} <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
         {% else %}
-          title: "{{ title | truncatewords: 13 }}",
+          title: "{{ title }}",
         {% endif %}
-        description: "{{ post.description | strip_html | strip_newlines | escape | strip }}",
+        description: "{{ clean_desc | strip_html | strip_newlines | escape | strip }}",
+        keywords: "{{ post.by | join: ' ' | escape }} {{ _s_paper.title | escape }} {{ _s_role.name | escape }} {{ clean_desc | truncatewords: 16 | escape }}",
         section: "Posts",
         handler: () => {
           {% if post.redirect == blank %}
@@ -79,7 +84,7 @@ ninja.data = [
     {%- endfor -%}
   {%- endif -%}
   {%- for collection in site.collections -%}
-    {%- if collection.label != 'posts' -%}
+    {%- if collection.label != 'posts' and collection.label != 'showcase' -%}
       {%- for item in collection.docs -%}
         {
           {%- if item.inline -%}

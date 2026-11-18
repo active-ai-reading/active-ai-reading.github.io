@@ -1,15 +1,65 @@
 {%- comment -%} A compact card for a post. Usage: {% include course/post_card.liquid post=post show_paper=true %} {%- endcomment -%}
 {%- assign _post = include.post -%}
 {%- assign _role = site.data.roles | where: 'id', _post.role | first -%}
-<a class="post-card" href="{{ _post.url | relative_url }}" style="--role-color: {{ _role.color | default: '#888' }}">
+{%- assign _task = nil -%}
+{%- if _role and _post.task -%}
+  {%- assign _task = _role.tasks | where: 'id', _post.task | first -%}
+{%- endif -%}
+{%- assign _paper = site.papers | where: 'slug', _post.paper | first -%}
+{%- include course/clean_post_fields.liquid post=_post -%}
+
+{%- assign _first_handle = _post.by | first -%}
+{%- assign _author_person = nil -%}
+{%- if _first_handle and _first_handle != 'your-github-username' -%}
+  {%- assign _author_person = site.people | where: 'slug', _first_handle | first -%}
+  {%- assign _author_name = _author_person.name | default: _first_handle -%}
+  {%- if _author_person and _author_person.photo -%}
+    {%- assign _author_avatar = _author_person.photo | relative_url -%}
+  {%- else -%}
+    {%- assign _author_avatar = 'https://github.com/' | append: _first_handle | append: '.png?size=48' -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign _author_name = '' -%}
+  {%- assign _author_avatar = '' -%}
+{%- endif -%}
+
+{%- capture _search_blob -%}
+  {{ clean_title }} {{ clean_desc }} {{ _author_name }} {{ _post.by | join: ' ' }} {{ _role.name }} {{ _task.name }} {{ _paper.title }} {{ _paper.short }}
+{%- endcapture -%}
+
+<a
+  class="post-card"
+  href="{{ _post.url | relative_url }}"
+  style="--role-color: {{ _role.color | default: '#888' }}"
+  data-paper="{{ _post.paper | default: 'none' }}"
+  data-role="{{ _post.role | default: 'other' }}"
+  data-task="{{ _post.task | default: '' }}"
+  data-search="{{ _search_blob | strip_newlines | downcase | escape }}"
+>
   <div class="post-card-top">
-    {% if _role %}<span class="post-card-role">{{ _role.icon }} {{ _role.name }}</span>{% endif %}
-    <span class="post-card-date">{{ _post.date | date: '%b %-d, %Y' }}</span>
+    {% if _role %}
+      <span class="post-card-role">
+        {{- _role.icon }} {{ _role.name -}}
+        {%- if _task %} <span class="muted" style="font-weight:400">· {{ _task.name | truncate: 24 }}</span>{% endif -%}
+      </span>
+    {% endif %}
+    <span class="post-card-date">{{ _post.date | date: '%b %-d' }}</span>
   </div>
-  <div class="post-card-title">{{ _post.title }}</div>
-  {% if _post.description %}<div class="post-card-desc">{{ _post.description }}</div>{% endif %}
-  {% if include.show_paper and _post.paper %}
-    {%- assign _paper = site.papers | where: 'slug', _post.paper | first -%}
-    {% if _paper %}<div class="post-card-paper">{{ _paper.short | default: _paper.title }}</div>{% endif %}
+  <div class="post-card-title">{{ clean_title | escape }}</div>
+  {% if clean_desc != '' %}<div class="post-card-desc">{{ clean_desc | escape }}</div>{% endif %}
+  {% if _author_name != '' or (include.show_paper and _paper) %}
+    <div class="post-card-footer">
+      {% if _author_name != '' %}
+        <span class="post-card-author">
+          <img src="{{ _author_avatar }}" alt="" loading="lazy" onerror="this.style.display='none'">
+          <span>{{ _author_name | escape }}{% if _post.by.size > 1 %} +{{ _post.by.size | minus: 1 }}{% endif %}</span>
+        </span>
+      {% else %}
+        <span></span>
+      {% endif %}
+      {% if include.show_paper and _paper %}
+        <span class="post-card-paper-tag" title="{{ _paper.title | escape }}">{{ _paper.short | default: _paper.title | escape }}</span>
+      {% endif %}
+    </div>
   {% endif %}
 </a>

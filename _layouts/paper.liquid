@@ -6,21 +6,53 @@ layout: default
   says `paper: <this file's name>`, grouped by role in the order of _data/roles.yml.
 {%- endcomment -%}
 {%- assign paper_posts = site.posts | where: 'paper', page.slug -%}
+{%- assign paper_sched = site.data.schedule | where: 'paper', page.slug | first -%}
+
+{%- comment -%} Collect "Start Here" entry-point posts (compiled weekly blog + key points). {%- endcomment -%}
+{%- assign start_posts = '' | split: '' -%}
+{%- for _sp in paper_posts -%}
+  {%- if _sp.task == 'compile' -%}{%- assign start_posts = start_posts | push: _sp -%}{%- endif -%}
+{%- endfor -%}
+{%- for _sp in paper_posts -%}
+  {%- if _sp.task == 'key-points' and start_posts.size < 3 -%}{%- assign start_posts = start_posts | push: _sp -%}{%- endif -%}
+{%- endfor -%}
+
 <div class="post paper-page">
   <header class="paper-header">
+    {% if paper_sched %}
+      {%- capture _m_ts -%}{% include course/class_date.liquid week=paper_sched.week %}{%- endcapture -%}
+      <div class="paper-kicker">
+        Week {{ paper_sched.week }} · {{ _m_ts | date: "%a %-d %b %Y" }} · <a href="{{ '/papers/' | relative_url }}">All papers</a>
+      </div>
+    {% endif %}
     <h1 class="post-title">{{ page.title }}</h1>
-    {% if page.authors %}<p class="paper-authors">{{ page.authors }}{% if page.year %}, {{ page.year }}{% endif %}</p>{% endif %}
+    {% if page.authors %}
+      {%- assign _author_list = page.authors | split: ', ' -%}
+      {% if _author_list.size > 8 %}
+        {%- assign _first_authors = _author_list | slice: 0, 6 | join: ', ' -%}
+        {%- assign _more_count = _author_list.size | minus: 6 -%}
+        <details class="paper-authors paper-authors-collapsible">
+          <summary>{{ _first_authors }} <span class="authors-more-pill">+ {{ _more_count }} more</span>{% if page.year %} · {{ page.year }}{% endif %}</summary>
+          <div class="authors-full-list">{{ page.authors }}{% if page.year %} · {{ page.year }}{% endif %}</div>
+        </details>
+      {% else %}
+        <p class="paper-authors">{{ page.authors }}{% if page.year %}, {{ page.year }}{% endif %}</p>
+      {% endif %}
+    {% endif %}
     <div class="paper-links">
       {% if page.arxiv %}
         <a class="btn-pill" href="https://arxiv.org/abs/{{ page.arxiv }}">arXiv</a>
         <a class="btn-pill" href="https://arxiv.org/pdf/{{ page.arxiv }}">PDF</a>
         <a class="btn-pill" href="https://www.alphaxiv.org/abs/{{ page.arxiv }}">alphaXiv discussion</a>
+        <a class="btn-pill" href="https://huggingface.co/papers/{{ page.arxiv }}">HF Papers</a>
       {% endif %}
       {% if page.url_paper %}<a class="btn-pill" href="{{ page.url_paper }}">Paper</a>{% endif %}
       {% if page.code %}<a class="btn-pill" href="{{ page.code }}">Code</a>{% endif %}
     </div>
     {% if page.tldr %}
-      <div class="tldr"><span class="tldr-label">TL;DR</span> {{ page.tldr }}</div>
+      {% unless page.tldr contains 'To be written' %}
+        <div class="tldr"><span class="tldr-label">TL;DR</span> {{ page.tldr }}</div>
+      {% endunless %}
     {% endif %}
   </header>
 
@@ -33,15 +65,40 @@ layout: default
 
   <article class="post-content">{{ content }}</article>
 
+  {% if start_posts.size > 0 %}
+    <section class="start-here-box">
+      <div class="start-here-header">
+        <span class="start-here-badge">Start here</span>
+        <span class="muted">Synthesized overview &amp; key takeaways before diving into all {{ paper_posts.size }} posts</span>
+      </div>
+      <div class="post-grid start-here-grid">
+        {% for p in start_posts %}{% include course/post_card.liquid post=p %}{% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
   <h2 class="section-title">What the class wrote <span class="count">{{ paper_posts.size }}</span></h2>
   {% if paper_posts.size == 0 %}
-    <p class="muted">Nothing yet. Pick a task on the <a href="{{ '/roles/' | relative_url }}">roles page</a> and write the first post, see <a href="{{ '/guide/' | relative_url }}">how to post</a>.</p>
+    <p class="muted">No posts yet — student contributions will appear here as this week's meeting approaches.</p>
+  {% else %}
+    <div class="filter-bar paper-role-filters" role="tablist" aria-label="Filter posts by role">
+      <button type="button" class="filter-chip active" data-filter-role="all">All <span class="chip-count">{{ paper_posts.size }}</span></button>
+      {% for r in site.data.roles %}
+        {%- assign _rn = paper_posts | where: 'role', r.id | size -%}
+        {% if _rn > 0 %}
+          <button type="button" class="filter-chip" data-filter-role="{{ r.id }}" style="--role-color: {{ r.color }}">
+            {{ r.icon }} {{ r.name }} <span class="chip-count">{{ _rn }}</span>
+          </button>
+        {% endif %}
+      {% endfor %}
+    </div>
   {% endif %}
+
   {% for r in site.data.roles %}
     {%- assign role_posts = paper_posts | where: 'role', r.id -%}
     {% if role_posts.size > 0 %}
-      <section class="role-group" style="--role-color: {{ r.color }}">
-        <h3 id="{{ r.id }}"><span>{{ r.icon }}</span> {{ r.name }}</h3>
+      <section class="role-group" data-role-section="{{ r.id }}" style="--role-color: {{ r.color }}">
+        <h3 id="{{ r.id }}"><span>{{ r.icon }}</span> {{ r.name }} <span class="count">{{ role_posts.size }}</span></h3>
         <div class="post-grid">
           {% for p in role_posts %}{% include course/post_card.liquid post=p %}{% endfor %}
         </div>
@@ -50,7 +107,7 @@ layout: default
   {% endfor %}
   {%- assign other_posts = paper_posts | where_exp: 'p', 'p.role == nil' -%}
   {% if other_posts.size > 0 %}
-    <section class="role-group">
+    <section class="role-group" data-role-section="other">
       <h3>Other</h3>
       <div class="post-grid">
         {% for p in other_posts %}{% include course/post_card.liquid post=p %}{% endfor %}
@@ -58,25 +115,56 @@ layout: default
     </section>
   {% endif %}
 
-  {%- assign weeks = site.data.schedule | where: 'paper', page.slug -%}
-  {% for w in weeks %}
-    <h2 class="section-title">Who is doing what (week {{ w.week }})</h2>
-    {% include course/week_roles.liquid week=w.week %}
-  {% endfor %}
+  {% if site.papers.size > 1 %}
+    <section class="other-papers-nav">
+      <h2 class="section-title">Other papers in the course</h2>
+      {% include course/paper_grid.liquid exclude=page.slug limit=6 %}
+    </section>
+  {% endif %}
 
-  <p class="edit-footer">
-    <a href="https://github.com/{{ site.github_repo }}/edit/main/{{ page.path }}"><i class="fa-solid fa-pen fa-xs"></i> Edit this paper's page</a>
-  </p>
-  <p class="write-about">
-    Write about this paper:
-    <select class="write-select" aria-label="Task">
-      {%- for r in site.data.roles -%}{%- unless r.id == 'chill' -%}
-        <optgroup label="{{ r.name }}">
-          {%- for t in r.tasks -%}<option value="{{ r.id }}/{{ t.id }}">{{ t.name }}</option>{%- endfor -%}
-        </optgroup>
-      {%- endunless -%}{%- endfor -%}
-    </select>
-    {%- assign _r0 = site.data.roles | first -%}{%- assign _t0 = _r0.tasks | first -%}
-    {% include course/write_link.liquid role=_r0.id task=_t0.id paper=page.slug text="Write" %}
-  </p>
+  <details class="course-drawer">
+    <summary>In the course? Sign up, edit, or write a post for this paper</summary>
+    <div class="course-drawer-body">
+      {%- assign weeks = site.data.schedule | where: 'paper', page.slug -%}
+      {% for w in weeks %}
+        <p style="margin-bottom:0.5rem"><strong>Week {{ w.week }} sign-ups:</strong></p>
+        {% include course/week_roles.liquid week=w.week %}
+      {% endfor %}
+
+      <p class="write-about" style="margin:0.85rem 0 0.5rem">
+        Write about this paper:
+        <select class="write-select" aria-label="Task">
+          {%- for r in site.data.roles -%}{%- unless r.id == 'chill' -%}
+            <optgroup label="{{ r.name }}">
+              {%- for t in r.tasks -%}{%- if t.sheet -%}<option value="{{ r.id }}/{{ t.id }}">{{ t.name }}</option>{%- endif -%}{%- endfor -%}
+            </optgroup>
+          {%- endunless -%}{%- endfor -%}
+        </select>
+        {%- assign _r0 = site.data.roles | first -%}{%- assign _t0 = _r0.tasks | first -%}
+        {% include course/write_link.liquid role=_r0.id task=_t0.id paper=page.slug text="Write →" %}
+      </p>
+
+      <p style="margin:0.5rem 0 0; font-size:0.88rem">
+        <a href="https://github.com/{{ site.github_repo }}/edit/main/{{ page.path }}"><i class="fa-solid fa-pen fa-xs"></i> Edit this paper's page on GitHub</a>
+      </p>
+    </div>
+  </details>
 </div>
+
+<script>
+  (function () {
+    var bar = document.querySelector(".paper-role-filters");
+    if (!bar) return;
+    bar.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-filter-role]");
+      if (!btn) return;
+      var role = btn.getAttribute("data-filter-role");
+      bar.querySelectorAll(".filter-chip").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      document.querySelectorAll(".role-group[data-role-section]").forEach(function (sec) {
+        sec.hidden = role !== "all" && sec.getAttribute("data-role-section") !== role;
+      });
+    });
+  })();
+</script>

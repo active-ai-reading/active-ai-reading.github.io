@@ -31,8 +31,12 @@
 <div class="course-post-meta">
   {% if page.role %}{% include course/role_badge.liquid role=page.role task=page.task %}{% endif %}
   {% if _paper %}
+    {%- assign _paper_post_count = site.posts | where: 'paper', _paper.slug | size -%}
     <div class="course-post-paper">
-      on <a href="{{ _paper.url | relative_url }}"><em>{{ _paper.title }}</em></a>
+      on <a href="{{ _paper.url | relative_url }}">{{ _paper.title }}</a>
+      {% if _paper_post_count > 1 %}
+        <a class="paper-hub-pill" href="{{ _paper.url | relative_url }}">All {{ _paper_post_count }} posts →</a>
+      {% endif %}
     </div>
   {% endif %}
   <div class="course-post-byline">
