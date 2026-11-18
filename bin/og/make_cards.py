@@ -97,9 +97,10 @@ def main():
         paper_short = paper.get("short") or paper.get("title") or "the paper"
         clean_t = str(fm["title"]).replace("<paper>", paper_short).replace("<Paper>", paper_short).replace(" <N>", "").replace("<N>", "")
         if task.get("name"):
-            clean_t = clean_t.replace("<Critique / literature review / follow-ups>", task["name"])
+            clean_t = clean_t.replace("<Critique / literature review / follow-ups>", task["name"].replace(" (cancelled)", ""))
         footer = f"On: {paper['title']}" if paper.get("title") else ""
-        slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", p.stem)
+        raw_slug = re.sub(r"^\d{4}-\d{2}-\d{2}-", "", p.stem)
+        slug = re.sub(r"[^a-zA-Z0-9]+", "-", raw_slug).strip("-").lower()
         card(OUT / f"{slug}.png", clean_t, kicker, hex_rgb(role.get("color", "#c2410c")), footer)
         n += 1
     for slug, fm in papers.items():

@@ -4,7 +4,7 @@ name: Check posts
 on:
   push:
     branches: [main]
-    paths: ["_posts/**", "_papers/**", "_data/roles.yml", "bin/check_posts.py"]
+    paths: ["_posts/**", "_papers/**", "_people/**", "_data/roles.yml", "bin/check_posts.py"]
   pull_request:
 
 jobs:

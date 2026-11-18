@@ -13,12 +13,12 @@ layout: default
       {% if page.tagline %}<p class="person-tagline">{{ page.tagline }}</p>{% endif %}
       <div class="person-links">
         {% unless page.no_github %}<a href="https://github.com/{{ page.slug }}" title="GitHub"><i class="fa-brands fa-github"></i></a>{% endunless %}
-        {% if page.website %}<a href="{{ page.website }}" title="Website"><i class="fa-solid fa-globe"></i></a>{% endif %}
-        {% if page.scholar %}<a href="{{ page.scholar }}" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>{% endif %}
-        {% if page.bluesky %}<a href="{{ page.bluesky }}" title="Bluesky"><i class="fa-brands fa-bluesky"></i></a>{% endif %}
-        {% if page.x %}<a href="{{ page.x }}" title="X"><i class="fa-brands fa-x-twitter"></i></a>{% endif %}
-        {% if page.mastodon %}<a href="{{ page.mastodon }}" title="Mastodon" rel="me"><i class="fa-brands fa-mastodon"></i></a>{% endif %}
-        {% if page.linkedin %}<a href="{{ page.linkedin }}" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
+        {% if page.website %}{%- assign _u = page.website | strip -%}{% unless _u contains '://' %}{%- assign _u = 'https://' | append: _u -%}{% endunless %}<a href="{{ _u }}" title="Website"><i class="fa-solid fa-globe"></i></a>{% endif %}
+        {% if page.scholar %}{%- assign _u = page.scholar | strip -%}{% unless _u contains '://' %}{%- assign _u = 'https://' | append: _u -%}{% endunless %}<a href="{{ _u }}" title="Google Scholar"><i class="ai ai-google-scholar"></i></a>{% endif %}
+        {% if page.bluesky %}{%- assign _u = page.bluesky | strip | remove_first: '\@' | remove_first: '@' -%}{% unless _u contains '://' %}{% if _u contains '/' %}{%- assign _u = 'https://' | append: _u -%}{% else %}{%- assign _u = 'https://bsky.app/profile/' | append: _u -%}{% endif %}{% endunless %}<a href="{{ _u }}" title="Bluesky"><i class="fa-brands fa-bluesky"></i></a>{% endif %}
+        {% if page.x %}{%- assign _u = page.x | strip | remove_first: '\@' | remove_first: '@' -%}{% unless _u contains '://' %}{% if _u contains '/' %}{%- assign _u = 'https://' | append: _u -%}{% else %}{%- assign _u = 'https://x.com/' | append: _u -%}{% endif %}{% endunless %}<a href="{{ _u }}" title="X"><i class="fa-brands fa-x-twitter"></i></a>{% endif %}
+        {% if page.mastodon %}{%- assign _u = page.mastodon | strip -%}{% unless _u contains '://' %}{%- assign _u = 'https://' | append: _u -%}{% endunless %}<a href="{{ _u }}" title="Mastodon" rel="me"><i class="fa-brands fa-mastodon"></i></a>{% endif %}
+        {% if page.linkedin %}{%- assign _u = page.linkedin | strip -%}{% unless _u contains '://' %}{%- assign _u = 'https://' | append: _u -%}{% endunless %}<a href="{{ _u }}" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
       </div>
     </div>
   </header>

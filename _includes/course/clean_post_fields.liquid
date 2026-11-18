@@ -13,11 +13,13 @@
 {%- assign clean_title = _cp_post.title | default: 'Untitled post' -%}
 {%- assign clean_title = clean_title | replace: '<paper>', _cp_paper_name | replace: '<Paper>', _cp_paper_name | replace: ' <N>', '' | replace: '<N>', '' -%}
 {%- if _cp_task -%}
-  {%- assign clean_title = clean_title | replace: '<Critique / literature review / follow-ups>', _cp_task.name -%}
+  {%- assign _cp_task_clean = _cp_task.name | remove: ' (cancelled)' -%}
+  {%- assign clean_title = clean_title | replace: '<Critique / literature review / follow-ups>', _cp_task_clean -%}
 {%- endif -%}
 
 {%- assign _raw_desc = _cp_post.description | default: '' | strip -%}
 {%- assign _raw_desc = _raw_desc | replace: '<paper>', _cp_paper_name | replace: '<Paper>', _cp_paper_name -%}
+{%- assign _social_default = 'Social media posts for ' | append: _cp_paper_name | append: '.' -%}
 {%- assign is_placeholder_desc = false -%}
 {%- if _raw_desc == ''
   or _raw_desc contains 'makes people want to click'
@@ -25,10 +27,11 @@
   or _raw_desc == 'One sentence on what readers will learn.'
   or _raw_desc == 'One sentence on what you found.'
   or _raw_desc == 'What you reimplemented and whether it matched.'
+  or _raw_desc == _social_default
   or _raw_desc contains 'What the new figure makes obvious'
 -%}
   {%- assign is_placeholder_desc = true -%}
-  {%- assign clean_desc = _cp_post.content | strip_html | strip_newlines | strip | truncatewords: 22 -%}
+  {%- assign clean_desc = _cp_post.content | replace: '</', ' </' | replace: '<br', ' <br' | strip_html | normalize_whitespace | strip | truncatewords: 22 -%}
 {%- else -%}
-  {%- assign clean_desc = _raw_desc -%}
+  {%- assign clean_desc = _raw_desc | normalize_whitespace | strip -%}
 {%- endif -%}

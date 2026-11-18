@@ -112,6 +112,33 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+
+          <!-- Course internal pages dropdown (no dummy page generated) -->
+          {%- assign _in_course_menu = false -%}
+          {%- if page.url contains '/schedule/' or page.url contains '/roles/' or page.url contains '/guides/' or page.url contains '/guide/' -%}
+            {%- assign _in_course_menu = true -%}
+          {%- endif -%}
+          <li class="nav-item dropdown {% if _in_course_menu %}active{% endif %}">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="navbarCourseDropdown"
+              role="button"
+              data-toggle="dropdown"
+              aria-haspopup="true"
+              aria-expanded="false"
+            >
+              Course
+              {% if _in_course_menu %}<span class="sr-only">(current)</span>{% endif %}
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarCourseDropdown">
+              <a class="dropdown-item {% if page.url contains '/schedule/' %}active{% endif %}" href="{{ '/schedule/' | relative_url }}">Schedule</a>
+              <a class="dropdown-item {% if page.url contains '/roles/' %}active{% endif %}" href="{{ '/roles/' | relative_url }}">Roles &amp; tasks</a>
+              <a class="dropdown-item {% if page.url contains '/guides/' %}active{% endif %}" href="{{ '/guides/' | relative_url }}">Role guides</a>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item {% if page.url contains '/guide/' %}active{% endif %}" href="{{ '/guide/' | relative_url }}">How to post</a>
+            </div>
+          </li>
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">

@@ -11,6 +11,7 @@ sitemap: false
   <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html"/>
   <updated>{{ site.time | date_to_xmlschema }}</updated>
   <id>{{ '/' | absolute_url }}</id>
+{%- assign now_ts = site.time | date: '%s' | plus: 0 -%}
 {%- assign rev_sched = site.data.schedule | reverse -%}
 {%- for w in rev_sched -%}
   {%- if w.paper -%}
@@ -18,34 +19,42 @@ sitemap: false
     {%- if p -%}
       {%- assign p_posts = site.posts | where: 'paper', p.slug -%}
       {%- if p_posts.size > 0 -%}
-        {%- capture ts -%}{% include course/class_date.liquid week=w.week %}{%- endcapture -%}
+        {%- capture ts_raw -%}{% include course/class_date.liquid week=w.week %}{%- endcapture -%}
+        {%- assign ts_num = ts_raw | strip | plus: 0 -%}
         {%- assign compile_post = p_posts | where: 'task', 'compile' | first -%}
-        {%- capture entry_html -%}
-          <p><strong>Authors:</strong> {{ p.authors | escape }} ({{ p.year }})</p>
-          {% if p.tldr %}{% unless p.tldr contains 'To be written' %}<p><strong>TL;DR:</strong> {{ p.tldr | strip_html | escape }}</p>{% endunless %}{% endif %}
-          {% if compile_post %}
-            {%- include course/clean_post_fields.liquid post=compile_post -%}
-            <p><strong>Start here (5-min weekly synthesis):</strong> <a href="{{ compile_post.url | absolute_url }}">{{ clean_title | escape }}</a></p>
-          {% endif %}
-          <p><strong>Class contributions ({{ p_posts.size }}):</strong></p>
-          <ul>
-            {% for post in p_posts %}
-              {%- include course/clean_post_fields.liquid post=post -%}
-              {%- assign r = site.data.roles | where: 'id', post.role | first -%}
-              <li>{% if r %}[{{ r.name | escape }}] {% endif %}<a href="{{ post.url | absolute_url }}">{{ clean_title | escape }}</a> — {{ clean_desc | escape }}</li>
-            {% endfor %}
-          </ul>
-          <p><a href="{{ p.url | absolute_url }}">View full paper hub on Active AI Reading →</a></p>
-        {%- endcapture -%}
+        {%- if ts_num <= now_ts or compile_post -%}
+          {%- assign latest_post_ts = p_posts.first.date | date: '%s' | plus: 0 -%}
+          {%- assign pub_ts = ts_num -%}
+          {%- if pub_ts > now_ts -%}{%- assign pub_ts = now_ts -%}{%- endif -%}
+          {%- assign upd_ts = latest_post_ts -%}
+          {%- if upd_ts < pub_ts -%}{%- assign upd_ts = pub_ts -%}{%- endif -%}
+          {%- capture entry_html -%}
+            <p><strong>Authors:</strong> {{ p.authors | escape }} ({{ p.year }})</p>
+            {% if p.tldr %}{% unless p.tldr contains 'To be written' %}<p><strong>TL;DR:</strong> {{ p.tldr | replace: '</', ' </' | strip_html | normalize_whitespace | strip | escape }}</p>{% endunless %}{% endif %}
+            {% if compile_post %}
+              {%- include course/clean_post_fields.liquid post=compile_post -%}
+              <p><strong>Start here (5-min weekly synthesis):</strong> <a href="{{ compile_post.url | absolute_url }}">{{ clean_title | escape }}</a></p>
+            {% endif %}
+            <p><strong>Class contributions ({{ p_posts.size }}):</strong></p>
+            <ul>
+              {% for post in p_posts %}
+                {%- include course/clean_post_fields.liquid post=post -%}
+                {%- assign r = site.data.roles | where: 'id', post.role | first -%}
+                <li>{% if r %}[{{ r.name | escape }}] {% endif %}<a href="{{ post.url | absolute_url }}">{{ clean_title | escape }}</a> — {{ clean_desc | escape }}</li>
+              {% endfor %}
+            </ul>
+            <p><a href="{{ p.url | absolute_url }}">View full paper hub on Active AI Reading →</a></p>
+          {%- endcapture -%}
   <entry>
-    <title>Week {{ w.week }}: {{ p.title | xml_escape }} ({{ p_posts.size }} class posts)</title>
+    <title>Week {{ w.week }}: {{ p.title | xml_escape }} ({{ p_posts.size }} class post{% if p_posts.size != 1 %}s{% endif %})</title>
     <link href="{{ p.url | absolute_url }}" rel="alternate" type="text/html"/>
     <id>{{ p.url | absolute_url }}</id>
-    <published>{{ ts | date_to_xmlschema }}</published>
-    <updated>{{ p_posts.first.date | date_to_xmlschema }}</updated>
+    <published>{{ pub_ts | date_to_xmlschema }}</published>
+    <updated>{{ upd_ts | date_to_xmlschema }}</updated>
     <author><name>{{ site.title | xml_escape }}</name></author>
     <content type="html">{{ entry_html | xml_escape }}</content>
   </entry>
+        {%- endif -%}
       {%- endif -%}
     {%- endif -%}
   {%- endif -%}

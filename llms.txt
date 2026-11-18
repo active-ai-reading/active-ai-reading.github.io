@@ -5,22 +5,34 @@ sitemap: false
 ---
 # {{ site.title }}
 
-> {{ site.description | strip_newlines | strip }}
+> {{ site.description | normalize_whitespace | strip }}
 
 Graduate students at the Weizmann Institute of Science read one AI research paper per week and publish open (CC BY 4.0) researcher-style artifacts: rewritten abstracts and sections, peer-review critiques, redrawn figures, code reimplementations, literature maps, follow-up experiment proposals, and weekly digests.
 
-- [Full plain-text compilation of digests, critiques & key takeaways](/llms-full.txt)
-- [Weekly Paper Digest Atom Feed](/feed-weekly.xml)
-- [All Posts Feed](/feed.xml)
+- [Full plain-text compilation of paper digests & key takeaways]({{ '/llms-full.txt' | absolute_url }})
+- [Weekly Paper Digest Atom Feed]({{ '/feed-weekly.xml' | absolute_url }})
+- [All Posts Atom Feed]({{ '/feed.xml' | absolute_url }})
 
 ## Papers & Student Contributions
-{% for w in site.data.schedule %}{% if w.paper %}{% assign p = site.papers | where: 'slug', w.paper | first %}{% if p %}
+{%- assign _llms_seen = '' -%}
+{% for w in site.data.schedule %}{% if w.paper %}{% capture _lk %}|{{ w.paper }}|{% endcapture %}{% unless _llms_seen contains _lk %}{% assign _llms_seen = _llms_seen | append: _lk %}{% assign p = site.papers | where: 'slug', w.paper | first %}{% if p %}
 ### Week {{ w.week }}: [{{ p.title }}]({{ p.url | absolute_url }}){% if p.arxiv %} (arXiv:{{ p.arxiv }}){% endif %}
 Authors: {{ p.authors }} ({{ p.year }})
-{% assign _p_sum = '' %}{% if p.tldr %}{% unless p.tldr contains 'To be written' %}{% assign _p_sum = p.tldr | strip_html | strip_newlines | strip %}{% endunless %}{% endif %}{% if _p_sum != '' %}Summary: {{ _p_sum }}{% else %}{% assign _b = p.content | strip_html | strip_newlines | strip %}{% assign _bh = _b | slice: 0, 20 %}{% if _b != '' %}{% unless _bh contains 'For more reading' %}Overview: {{ _b | truncatewords: 45 }}{% endunless %}{% endif %}{% endif %}
+{% assign _p_sum = '' %}{% if p.tldr %}{% unless p.tldr contains 'To be written' %}{% assign _p_sum = p.tldr | replace: '</', ' </' | strip_html | normalize_whitespace | strip %}{% endunless %}{% endif %}{% if _p_sum != '' %}Summary: {{ _p_sum }}{% else %}{% assign _b = p.content | replace: '</', ' </' | strip_html | normalize_whitespace | strip %}{% assign _bh = _b | slice: 0, 20 %}{% if _b != '' %}{% unless _bh contains 'For more reading' %}Overview: {{ _b | truncatewords: 45 }}{% endunless %}{% endif %}{% endif %}
 {% assign p_posts = site.posts | where: 'paper', p.slug %}{% for post in p_posts %}{% assign r = site.data.roles | where: 'id', post.role | first %}{% include course/clean_post_fields.liquid post=post %}
-- [{{ clean_title }}]({{ post.url | absolute_url }}){% if r %} ({{ r.name }}){% endif %}: {{ clean_desc | strip_newlines }}{% endfor %}
-{% endif %}{% endif %}{% endfor %}
+- [{{ clean_title }}]({{ post.url | absolute_url }}){% if r %} ({{ r.name }}){% endif %}: {{ clean_desc }}{% endfor %}
+{% endif %}{% endunless %}{% endif %}{% endfor %}
+{% for p in site.papers %}{% capture _lk %}|{{ p.slug }}|{% endcapture %}{% unless _llms_seen contains _lk %}{% assign _llms_seen = _llms_seen | append: _lk %}
+### [{{ p.title }}]({{ p.url | absolute_url }}){% if p.arxiv %} (arXiv:{{ p.arxiv }}){% endif %}
+Authors: {{ p.authors }} ({{ p.year }})
+{% assign p_posts = site.posts | where: 'paper', p.slug %}{% for post in p_posts %}{% assign r = site.data.roles | where: 'id', post.role | first %}{% include course/clean_post_fields.liquid post=post %}
+- [{{ clean_title }}]({{ post.url | absolute_url }}){% if r %} ({{ r.name }}){% endif %}: {{ clean_desc }}{% endfor %}
+{% endunless %}{% endfor %}
+{% assign orphan_posts = site.posts | where_exp: 'p', 'p.paper == nil' %}{% if orphan_posts.size > 0 %}
+### General Posts
+{% for post in orphan_posts %}{% include course/clean_post_fields.liquid post=post %}
+- [{{ clean_title }}]({{ post.url | absolute_url }}): {{ clean_desc }}{% endfor %}
+{% endif %}
 
 ## About & Participation
 - [Explore all posts]({{ '/posts/' | absolute_url }})

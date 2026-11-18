@@ -5,9 +5,9 @@
 {%- include course/clean_post_fields.liquid post=page -%}
 {%- assign _sp = site.papers | where: 'slug', page.paper | first -%}
 {%- capture _share_text -%}{{ clean_title }}{% if _sp %} (on "{{ _sp.short | default: _sp.title }}"){% endif %} — Active AI Reading{%- endcapture -%}
-{%- assign _enc_url = _share_url | uri_escape -%}
-{%- assign _enc_text = _share_text | strip_newlines | strip | uri_escape -%}
-{%- assign _enc_bsky = _share_text | strip_newlines | strip | append: ' ' | append: _share_url | uri_escape -%}
+{%- assign _enc_url = _share_url | url_encode -%}
+{%- assign _enc_text = _share_text | normalize_whitespace | strip | url_encode -%}
+{%- assign _enc_bsky = _share_text | normalize_whitespace | strip | append: ' ' | append: _share_url | url_encode -%}
 
 <div class="share-bar" aria-label="Share this post">
   <span class="share-label">Share:</span>

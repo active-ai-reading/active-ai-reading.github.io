@@ -277,7 +277,7 @@ sass:
 
 jekyll-minifier:
   compress_javascript: false # set to false since we are using terser as the js minifier
-  exclude: ["robots.txt", "assets/js/search/*.js", "llms.txt", "schedule.csv", "roles.csv"]
+  exclude: ["robots.txt", "assets/js/search/*.js", "llms.txt", "llms-full.txt", "feed-weekly.xml", "schedule.csv", "roles.csv"]
 
 # -----------------------------------------------------------------------------
 # Terser
@@ -488,7 +488,7 @@ third_party_libraries:
     version: "5.5.0"
   google_fonts:
     url:
-      fonts: "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      fonts: "https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400..800;1,400..700&display=swap"
   highlightjs:
     integrity:
       css:

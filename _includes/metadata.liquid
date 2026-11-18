@@ -14,11 +14,6 @@
 {%- assign seo_url = page.url | prepend: seo_base | remove_first: 'index.html' -%}
 {%- assign seo_paper = site.papers | where: 'slug', page.paper | first -%}
 
-{%- comment -%}
-  Build contextualized SEO title & self-healing description.
-  For posts on a paper whose title doesn't already mention the paper, append " — <Paper Short Title>"
-  so search engines, LLM crawlers, and social cards always have paper context.
-{%- endcomment -%}
 {%- if page.collection == 'posts' -%}
   {%- include course/clean_post_fields.liquid post=page -%}
   {%- assign seo_title = clean_title -%}
@@ -38,7 +33,7 @@
   {%- if seo_desc == nil or seo_desc == '' -%}
     {%- if page.collection == 'papers' -%}
       {%- if page.tldr and page.tldr contains 'To be written' -%}
-        {%- assign _body_excerpt = page.content | strip_html | strip_newlines | strip | truncatewords: 28 -%}
+        {%- assign _body_excerpt = page.content | replace: '</', ' </' | strip_html | normalize_whitespace | strip | truncatewords: 28 -%}
         {%- assign _body_head = _body_excerpt | slice: 0, 20 -%}
         {%- if _body_excerpt != '' -%}{%- unless _body_head contains 'For more reading' -%}{%- assign seo_desc = _body_excerpt -%}{%- endunless -%}{%- endif -%}
         {%- if seo_desc == nil or seo_desc == '' -%}
@@ -57,15 +52,16 @@
 {%- endif -%}
 
 {%- if seo_desc == nil or seo_desc == '' -%}{%- assign seo_desc = site.description -%}{%- endif -%}
-{%- assign seo_desc = seo_desc | strip_html | strip_newlines | strip -%}
+{%- assign seo_desc = seo_desc | replace: '</', ' </' | strip_html | normalize_whitespace | strip -%}
 
 {%- assign seo_authors = '' | split: '' -%}
 {%- for h in page.by -%}
-  {%- unless h == 'your-github-username' -%}
-    {%- assign _p = site.people | where: 'slug', h | first -%}
-    {%- assign _n = _p.name | default: h -%}
+  {%- assign _hs = h | strip -%}
+  {%- if _hs != '' and _hs != 'your-github-username' -%}
+    {%- assign _p = site.people | where: 'slug', _hs | first -%}
+    {%- assign _n = _p.name | default: _hs -%}
     {%- assign seo_authors = seo_authors | push: _n -%}
-  {%- endunless -%}
+  {%- endif -%}
 {%- endfor -%}
 
 {%- if seo_desc.size < 110 -%}
@@ -91,19 +87,48 @@
 {%- endif -%}
 {%- assign seo_desc = seo_desc | strip | truncate: 200 -%}
 
-{%- assign seo_image = page.og_image -%}
+{%- comment -%} Verify local og_image exists on disk before trusting it; fall back to generated OG card. {%- endcomment -%}
+{%- assign seo_image = nil -%}
+{%- if page.og_image and page.og_image != '' -%}
+  {%- assign _og_cand = page.og_image | strip -%}
+  {%- if _og_cand contains seo_base -%}
+    {%- assign _og_rel = _og_cand | remove_first: seo_base -%}
+    {%- assign _og_fc = _og_rel | slice: 0, 1 -%}
+    {%- unless _og_fc == '/' -%}{%- assign _og_rel = '/' | append: _og_rel -%}{%- endunless -%}
+    {%- assign _og_disk = _og_rel | replace: '%20', ' ' -%}
+    {%- assign _og_ok = site.static_files | where: 'path', _og_disk | first -%}
+    {%- if _og_ok -%}{%- assign seo_image = _og_disk | replace: ' ', '%20' -%}{%- endif -%}
+  {%- elsif _og_cand contains '://' -%}
+    {%- assign seo_image = _og_cand | replace: ' ', '%20' -%}
+  {%- else -%}
+    {%- assign _og_rel = _og_cand -%}
+    {%- assign _og_fc = _og_rel | slice: 0, 1 -%}
+    {%- unless _og_fc == '/' -%}{%- assign _og_rel = '/' | append: _og_rel -%}{%- endunless -%}
+    {%- assign _og_disk = _og_rel | replace: '%20', ' ' -%}
+    {%- assign _og_ok = site.static_files | where: 'path', _og_disk | first -%}
+    {%- if _og_ok -%}{%- assign seo_image = _og_disk | replace: ' ', '%20' -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
 {%- if seo_image == nil or seo_image == '' -%}
-  {%- if page.collection == 'posts' -%}{%- capture _card %}/assets/og/{{ page.slug }}.png{% endcapture -%}
+  {%- if page.collection == 'posts' -%}{%- capture _card %}/assets/og/{{ page.slug | slugify: 'latin' }}.png{% endcapture -%}
   {%- elsif page.collection == 'papers' -%}{%- capture _card %}/assets/og/paper-{{ page.slug }}.png{% endcapture -%}
   {%- else -%}{%- assign _card = nil -%}{%- endif -%}
-  {%- if _card -%}{%- assign _found = site.static_files | where: 'path', _card | first -%}{%- if _found -%}{%- assign seo_image = _card -%}{%- endif -%}{%- endif -%}
+  {%- if _card -%}
+    {%- assign _found = site.static_files | where: 'path', _card | first -%}
+    {%- unless _found -%}
+      {%- capture _card_raw %}/assets/og/{{ page.slug }}.png{% endcapture -%}
+      {%- assign _found = site.static_files | where: 'path', _card_raw | first -%}
+      {%- if _found -%}{%- assign _card = _card_raw -%}{%- endif -%}
+    {%- endunless -%}
+    {%- if _found -%}{%- assign seo_image = _card -%}{%- endif -%}
+  {%- endif -%}
 {%- endif -%}
 {%- if seo_image == nil or seo_image == '' -%}{%- assign seo_image = site.og_image -%}{%- endif -%}
 {%- unless seo_image contains '://' -%}{%- assign seo_image = seo_image | prepend: seo_base -%}{%- endunless -%}
 
-{%- comment -%} Crawl hygiene: do not index showcase demos or empty 0-post student profile shells. {%- endcomment -%}
+{%- comment -%} Crawl hygiene: do not index showcase demos, redirects, or empty 0-post student shells. {%- endcomment -%}
 {%- assign should_noindex = false -%}
-{%- if page.collection == 'showcase' -%}
+{%- if page.collection == 'showcase' or page.dropdown or page.redirect -%}
   {%- assign should_noindex = true -%}
 {%- elsif page.collection == 'people' -%}
   {%- assign _my_count = site.posts | where_exp: 'post', 'post.by contains page.slug' | size -%}
@@ -126,12 +151,13 @@
 
 <meta name="description" content="{{ seo_desc | escape }}">
 {% if seo_authors.size > 0 %}<meta name="author" content="{{ seo_authors | join: ', ' | escape }}">{% endif %}
-{% if page.keywords or site.keywords %}
-  <meta name="keywords" content="{% if page.keywords %}{{ page.keywords }}{% elsif page.tags %}{{ page.tags | join: ', ' }}{% else %}{{ site.keywords }}{% endif %}">
+{% if page.keywords or site.keywords or page.tags %}
+  {%- capture _kw -%}{% if page.keywords %}{{ page.keywords }}{% elsif page.tags and page.tags.size > 0 %}{{ page.tags | join: ', ' }}{% else %}{{ site.keywords }}{% endif %}{%- endcapture -%}
+  <meta name="keywords" content="{{ _kw | escape }}">
 {% endif %}
 {% if should_noindex %}<meta name="robots" content="noindex">{% endif %}
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }} — Weekly Paper Digests" href="{{ '/feed-weekly.xml' | relative_url }}">
-<link rel="alternate" type="application/rss+xml" title="{{ site.title }} — All Posts" href="{{ '/feed.xml' | relative_url }}">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }} — All Posts" href="{{ '/feed.xml' | relative_url }}">
 <link rel="alternate" type="text/plain" title="{{ site.title }} — LLM Index" href="{{ '/llms.txt' | relative_url }}">
 
 {% if site.serve_og_meta %}
@@ -139,9 +165,9 @@
   <meta property="og:site_name" content="{{ site.title }}">
   <meta property="og:type" content="{% if page.collection == 'posts' %}article{% else %}website{% endif %}">
   <meta property="og:title" content="{{ seo_title | escape }}">
-  <meta property="og:url" content="{{ seo_url }}">
+  <meta property="og:url" content="{{ seo_url | escape }}">
   <meta property="og:description" content="{{ seo_desc | escape }}">
-  <meta property="og:image" content="{{ seo_image }}">
+  <meta property="og:image" content="{{ seo_image | escape }}">
   <meta property="og:image:alt" content="{{ seo_title | escape }}">
   <meta property="og:locale" content="en_US">
   {% if page.collection == 'posts' %}
@@ -153,7 +179,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="{{ seo_title | escape }}">
   <meta name="twitter:description" content="{{ seo_desc | escape }}">
-  <meta name="twitter:image" content="{{ seo_image }}">
+  <meta name="twitter:image" content="{{ seo_image | escape }}">
   <meta name="theme-color" content="#c2410c">
 {% endif %}
 
@@ -165,7 +191,7 @@
       {% if page.collection == 'posts' %}
       "@type": "BlogPosting",
       "headline": {{ seo_title | jsonify }},
-      "datePublished": "{{ page.date | date_to_xmlschema }}",
+      "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
       "author": [{% for a in seo_authors %}{"@type": "Person", "name": {{ a | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}],
       {% if seo_paper %}
       {%- assign _paper_ext_url = nil -%}
@@ -174,18 +200,18 @@
       "isPartOf": {
         "@type": "CollectionPage",
         "name": {{ seo_paper.title | append: ' — Active AI Reading' | jsonify }},
-        "url": "{{ seo_paper.url | prepend: seo_base }}"
+        "url": {{ seo_paper.url | prepend: seo_base | jsonify }}
       },
       "about": {
         "@type": "ScholarlyArticle",
         "name": {{ seo_paper.title | jsonify }},
         "author": {{ seo_paper.authors | jsonify }}{% if seo_paper.year %},
-        "datePublished": "{{ seo_paper.year }}"{% endif %}{% if seo_paper.arxiv %},
-        "identifier": "arXiv:{{ seo_paper.arxiv }}",
+        "datePublished": {{ seo_paper.year | append: '' | jsonify }}{% endif %}{% if seo_paper.arxiv %},
+        "identifier": {{ 'arXiv:' | append: seo_paper.arxiv | jsonify }},
         "sameAs": [
-          "https://arxiv.org/abs/{{ seo_paper.arxiv }}",
-          "https://www.alphaxiv.org/abs/{{ seo_paper.arxiv }}",
-          "https://huggingface.co/papers/{{ seo_paper.arxiv }}"
+          {{ 'https://arxiv.org/abs/' | append: seo_paper.arxiv | jsonify }},
+          {{ 'https://www.alphaxiv.org/abs/' | append: seo_paper.arxiv | jsonify }},
+          {{ 'https://huggingface.co/papers/' | append: seo_paper.arxiv | jsonify }}
         ]{% endif %}{% if _paper_ext_url %},
         "url": {{ _paper_ext_url | jsonify }}{% endif %}
       },
@@ -201,12 +227,12 @@
         "@type": "ScholarlyArticle",
         "name": {{ page.title | jsonify }},
         "author": {{ page.authors | jsonify }}{% if page.year %},
-        "datePublished": "{{ page.year }}"{% endif %}{% if page.arxiv %},
-        "identifier": "arXiv:{{ page.arxiv }}",
+        "datePublished": {{ page.year | append: '' | jsonify }}{% endif %}{% if page.arxiv %},
+        "identifier": {{ 'arXiv:' | append: page.arxiv | jsonify }},
         "sameAs": [
-          "https://arxiv.org/abs/{{ page.arxiv }}",
-          "https://www.alphaxiv.org/abs/{{ page.arxiv }}",
-          "https://huggingface.co/papers/{{ page.arxiv }}"
+          {{ 'https://arxiv.org/abs/' | append: page.arxiv | jsonify }},
+          {{ 'https://www.alphaxiv.org/abs/' | append: page.arxiv | jsonify }},
+          {{ 'https://huggingface.co/papers/' | append: page.arxiv | jsonify }}
         ]{% endif %}{% if _hub_ext_url %},
         "url": {{ _hub_ext_url | jsonify }}{% endif %}
       },
@@ -217,7 +243,7 @@
           {
             "@type": "BlogPosting",
             "headline": {{ clean_title | jsonify }},
-            "url": "{{ hp.url | prepend: seo_base }}"
+            "url": {{ hp.url | prepend: seo_base | jsonify }}
           }{% unless forloop.last %},{% endunless %}
         {% endfor %}
       ],
@@ -238,14 +264,14 @@
       "name": {{ seo_title | jsonify }},
       {% endif %}
       "description": {{ seo_desc | jsonify }},
-      "url": "{{ seo_url }}",
-      "image": "{{ seo_image }}",
+      "url": {{ seo_url | jsonify }},
+      "image": {{ seo_image | jsonify }},
       "license": "https://creativecommons.org/licenses/by/4.0/",
       "publisher": {
         "@type": "Organization",
         "name": {{ site.title | jsonify }},
-        "url": "{{ seo_base }}/",
-        "sameAs": ["https://github.com/{{ site.github_repo }}"]
+        "url": {{ seo_base | append: '/' | jsonify }},
+        "sameAs": [{{ 'https://github.com/' | append: site.github_repo | jsonify }}]
       }
     }
   </script>

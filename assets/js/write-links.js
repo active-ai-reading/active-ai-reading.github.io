@@ -7,6 +7,13 @@
   const cfg = window.AAR_WRITE;
   if (!cfg) return;
 
+  const TASK_DEFAULTS = {
+    copyedit: (p) => ({ title: `${p}: copyediting <section>`, desc: "What changed in this section and the writing rule behind it." }),
+    "key-points": (p) => ({ title: `The points that matter in ${p}`, desc: "The key takeaways readers should walk away with, and where the paper buries them." }),
+    compile: (p) => ({ title: `${p} in one page`, desc: `A synthesis of what the class found in ${p}.` }),
+    extras: (p) => ({ title: `${p}: <video / poster / explainer>`, desc: `Communicating the core ideas of ${p}.` }),
+  };
+
   function classDate(week) {
     const [y, m, d] = (cfg.dates[week] || "9999-12-31").split("-").map(Number);
     return new Date(y, m - 1, d);
@@ -45,7 +52,7 @@
     const task = a.dataset.task;
     const paper = a.dataset.paper || currentPaper();
     const paperLabel = (cfg.papers && cfg.papers[paper]) || paper;
-    const taskLabel = (cfg.tasks && cfg.tasks[task]) || task;
+    const taskLabel = ((cfg.tasks && cfg.tasks[task]) || task).replace(" (cancelled)", "");
 
     let text = await template(role);
     text = text
@@ -53,13 +60,23 @@
       .filter((l) => !/^# Copy to /.test(l))
       .join("\n")
       .replace(/^paper:.*$/m, `paper: ${paper}`)
-      .replace(/^task:.*$/m, `task: ${task}`)
-      .replace(/<Critique \/ literature review \/ follow-ups>/g, taskLabel)
-      .replace(/<paper>|<Paper>/g, paperLabel)
-      .replace(/^title:\s*(.+)$/m, (_, raw) => {
-        const unquoted = raw.trim().replace(/^["']|["']$/g, "").replace(/"/g, '\\"');
-        return `title: "${unquoted}"`;
-      });
+      .replace(/^task:.*$/m, `task: ${task}`);
+
+    if (TASK_DEFAULTS[task]) {
+      const custom = TASK_DEFAULTS[task](paperLabel);
+      text = text
+        .replace(/^title:.*$/m, `title: ${custom.title}`)
+        .replace(/^description:.*$/m, `description: ${custom.desc}`);
+    } else {
+      text = text
+        .replace(/<Critique \/ literature review \/ follow-ups>/g, taskLabel)
+        .replace(/<paper>|<Paper>/g, paperLabel);
+    }
+
+    text = text.replace(/^title:\s*(.+)$/m, (_, raw) => {
+      const unquoted = raw.trim().replace(/^["']|["']$/g, "").replace(/"/g, '\\"');
+      return `title: "${unquoted}"`;
+    });
 
     const suffix = Date.now().toString(36).slice(-4);
     location.href = editorUrl(`_posts/${today()}-${task}-${paper}-${suffix}.md`, text);

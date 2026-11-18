@@ -7,6 +7,7 @@ layout: default
 {%- endcomment -%}
 {%- assign paper_posts = site.posts | where: 'paper', page.slug -%}
 {%- assign paper_sched = site.data.schedule | where: 'paper', page.slug | first -%}
+{%- assign other_posts = paper_posts | where_exp: 'p', 'p.role == nil' -%}
 
 {%- comment -%} Collect "Start Here" entry-point posts (compiled weekly blog + key points). {%- endcomment -%}
 {%- assign start_posts = '' | split: '' -%}
@@ -32,7 +33,10 @@ layout: default
         {%- assign _first_authors = _author_list | slice: 0, 6 | join: ', ' -%}
         {%- assign _more_count = _author_list.size | minus: 6 -%}
         <details class="paper-authors paper-authors-collapsible">
-          <summary>{{ _first_authors }} <span class="authors-more-pill">+ {{ _more_count }} more</span>{% if page.year %} · {{ page.year }}{% endif %}</summary>
+          <summary>
+            <span class="authors-collapsed-text">{{ _first_authors }} <span class="authors-more-pill">+ {{ _more_count }} more</span>{% if page.year %} · {{ page.year }}{% endif %}</span>
+            <span class="authors-expanded-text"><span class="authors-more-pill">Show fewer</span></span>
+          </summary>
           <div class="authors-full-list">{{ page.authors }}{% if page.year %} · {{ page.year }}{% endif %}</div>
         </details>
       {% else %}
@@ -81,16 +85,21 @@ layout: default
   {% if paper_posts.size == 0 %}
     <p class="muted">No posts yet — student contributions will appear here as this week's meeting approaches.</p>
   {% else %}
-    <div class="filter-bar paper-role-filters" role="tablist" aria-label="Filter posts by role">
-      <button type="button" class="filter-chip active" data-filter-role="all">All <span class="chip-count">{{ paper_posts.size }}</span></button>
+    <div class="filter-bar paper-role-filters" role="group" aria-label="Filter posts by role">
+      <button type="button" class="filter-chip active" aria-pressed="true" data-filter-role="all">All <span class="chip-count">{{ paper_posts.size }}</span></button>
       {% for r in site.data.roles %}
         {%- assign _rn = paper_posts | where: 'role', r.id | size -%}
         {% if _rn > 0 %}
-          <button type="button" class="filter-chip" data-filter-role="{{ r.id }}" style="--role-color: {{ r.color }}">
+          <button type="button" class="filter-chip" aria-pressed="false" data-filter-role="{{ r.id }}" style="--role-color: {{ r.color }}">
             {{ r.icon }} {{ r.name }} <span class="chip-count">{{ _rn }}</span>
           </button>
         {% endif %}
       {% endfor %}
+      {% if other_posts.size > 0 %}
+        <button type="button" class="filter-chip" aria-pressed="false" data-filter-role="other">
+          Other <span class="chip-count">{{ other_posts.size }}</span>
+        </button>
+      {% endif %}
     </div>
   {% endif %}
 
@@ -105,10 +114,9 @@ layout: default
       </section>
     {% endif %}
   {% endfor %}
-  {%- assign other_posts = paper_posts | where_exp: 'p', 'p.role == nil' -%}
   {% if other_posts.size > 0 %}
     <section class="role-group" data-role-section="other">
-      <h3>Other</h3>
+      <h3>Other <span class="count">{{ other_posts.size }}</span></h3>
       <div class="post-grid">
         {% for p in other_posts %}{% include course/post_card.liquid post=p %}{% endfor %}
       </div>
@@ -160,7 +168,9 @@ layout: default
       if (!btn) return;
       var role = btn.getAttribute("data-filter-role");
       bar.querySelectorAll(".filter-chip").forEach(function (b) {
-        b.classList.toggle("active", b === btn);
+        var active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
       });
       document.querySelectorAll(".role-group[data-role-section]").forEach(function (sec) {
         sec.hidden = role !== "all" && sec.getAttribute("data-role-section") !== role;

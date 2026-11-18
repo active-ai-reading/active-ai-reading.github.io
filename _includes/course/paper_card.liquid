@@ -4,8 +4,19 @@
 {%- assign _pc_paper = include.paper -%}
 {%- assign _pc_posts = site.posts | where: 'paper', _pc_paper.slug -%}
 
-{%- comment -%} Pick explicit paper image, else auto-discover a verified student visualization image for this paper. {%- endcomment -%}
-{%- assign _pc_thumb = _pc_paper.image -%}
+{%- comment -%} Pick explicit paper image (if it exists), else auto-discover a verified student visualization image. {%- endcomment -%}
+{%- assign _pc_thumb = nil -%}
+{%- if _pc_paper.image and _pc_paper.image != '' -%}
+  {%- if _pc_paper.image contains '://' -%}
+    {%- assign _pc_thumb = _pc_paper.image -%}
+  {%- else -%}
+    {%- assign _pi = _pc_paper.image -%}
+    {%- assign _pifc = _pi | slice: 0, 1 -%}
+    {%- unless _pifc == '/' -%}{%- assign _pi = '/' | append: _pi -%}{%- endunless -%}
+    {%- assign _pi_found = site.static_files | where: 'path', _pi | first -%}
+    {%- if _pi_found -%}{%- assign _pc_thumb = _pi -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
 {%- if _pc_thumb == nil or _pc_thumb == '' -%}
   {%- assign _pc_vis = _pc_posts | where: 'role', 'visualization' -%}
   {%- assign _pc_cands = _pc_vis | concat: _pc_posts -%}
@@ -30,16 +41,18 @@
       {%- endfor -%}
     {%- endif -%}
     {%- if _try and _try != '' -%}
+      {%- assign _seo_base = site.url | append: site.baseurl -%}
+      {%- if _try contains _seo_base -%}{%- assign _try = _try | remove_first: _seo_base -%}{%- endif -%}
       {%- if _try contains '://' -%}
-        {%- assign _pc_thumb = _try -%}
+        {%- assign _pc_thumb = _try | replace: ' ', '%20' -%}
         {%- break -%}
       {%- else -%}
-        {%- assign _norm = _try -%}
+        {%- assign _norm = _try | replace: '%20', ' ' -%}
         {%- assign _fc = _norm | slice: 0, 1 -%}
         {%- unless _fc == '/' -%}{%- assign _norm = '/' | append: _norm -%}{%- endunless -%}
         {%- assign _check = site.static_files | where: 'path', _norm | first -%}
         {%- if _check -%}
-          {%- assign _pc_thumb = _norm -%}
+          {%- assign _pc_thumb = _norm | replace: ' ', '%20' -%}
           {%- break -%}
         {%- endif -%}
       {%- endif -%}
@@ -51,11 +64,11 @@
 {%- assign _pc_summary = '' -%}
 {%- if _pc_paper.tldr -%}
   {%- unless _pc_paper.tldr contains 'To be written' -%}
-    {%- assign _pc_summary = _pc_paper.tldr | strip_html | strip_newlines | strip -%}
+    {%- assign _pc_summary = _pc_paper.tldr | replace: '</', ' </' | strip_html | normalize_whitespace | strip -%}
   {%- endunless -%}
 {%- endif -%}
 {%- if _pc_summary == '' and _pc_paper.content -%}
-  {%- assign _body_text = _pc_paper.content | strip_html | strip_newlines | strip -%}
+  {%- assign _body_text = _pc_paper.content | replace: '</', ' </' | strip_html | normalize_whitespace | strip -%}
   {%- assign _body_start = _body_text | slice: 0, 20 -%}
   {%- unless _body_start contains 'For more reading' -%}
     {%- assign _pc_summary = _body_text -%}

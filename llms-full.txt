@@ -8,15 +8,16 @@ sitemap: false
 > Open-access (CC BY 4.0) active reading syntheses and key takeaways written by graduate students at the Weizmann Institute of Science.
 > Canonical index of all individual critiques, visualizations, and reimplementations: {{ '/llms.txt' | absolute_url }}
 
-{% assign rev_sched = site.data.schedule | reverse %}{% for w in rev_sched %}{% if w.paper %}{% assign p = site.papers | where: 'slug', w.paper | first %}{% if p %}
+{%- assign _lf_seen = '' -%}
+{% assign rev_sched = site.data.schedule | reverse %}{% for w in rev_sched %}{% if w.paper %}{% capture _lfk %}|{{ w.paper }}|{% endcapture %}{% unless _lf_seen contains _lfk %}{% assign _lf_seen = _lf_seen | append: _lfk %}{% assign p = site.papers | where: 'slug', w.paper | first %}{% if p %}
 ================================================================================
 # Week {{ w.week }}: {{ p.title }}
 URL: {{ p.url | absolute_url }}
 Authors: {{ p.authors }} ({{ p.year }})
 {% if p.arxiv %}arXiv: https://arxiv.org/abs/{{ p.arxiv }}{% elsif p.url_paper %}Paper URL: {{ p.url_paper }}{% endif %}
 
-{% unless p.tldr contains 'To be written' %}{% if p.tldr %}TL;DR: {{ p.tldr | strip_html | strip_newlines | strip }}
-{% endif %}{% endunless %}{% assign _pb = p.content | strip_html | strip %}{% if _pb != '' %}{{ _pb }}
+{% unless p.tldr contains 'To be written' %}{% if p.tldr %}TL;DR: {{ p.tldr | replace: '</', ' </' | strip_html | normalize_whitespace | strip }}
+{% endif %}{% endunless %}{% assign _pb = p.content | replace: '</', ' </' | strip_html | strip %}{% if _pb != '' %}{{ _pb }}
 {% endif %}
 {% assign p_posts = site.posts | where: 'paper', p.slug %}
 {% for post in p_posts %}{% if post.task == 'compile' or post.task == 'key-points' %}
@@ -24,6 +25,6 @@ Authors: {{ p.authors }} ({{ p.year }})
 --------------------------------------------------------------------------------
 ## {{ clean_title }} ({{ post.url | absolute_url }})
 
-{{ post.content | strip_html | strip }}
+{{ post.content | replace: '</', ' </' | strip_html | strip }}
 {% endif %}{% endfor %}
-{% endif %}{% endif %}{% endfor %}
+{% endif %}{% endunless %}{% endif %}{% endfor %}

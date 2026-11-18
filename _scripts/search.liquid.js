@@ -11,7 +11,7 @@ ninja.data = [
   {%- endfor -%}
   {
     id: "nav-{{ about_title | slugify }}",
-    title: "{{ about_title | truncatewords: 13 }}",
+    title: {{ about_title | truncatewords: 13 | jsonify }},
     section: "Navigation",
     handler: () => {
       window.location.href = "{{ '/' | relative_url }}";
@@ -19,63 +19,77 @@ ninja.data = [
   },
   {%- assign sorted_pages = site.pages | sort: "nav_order" -%}
   {%- for p in sorted_pages -%}
-    {%- if p.nav and p.autogen == null -%}
-      {%- if p.dropdown -%}
-        {%- for child in p.children -%}
-          {%- unless child.title == 'divider' -%}
-            {
-              {%- assign title = child.title | escape | strip -%}
-              {%- if child.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = child.permalink -%}{%- endif -%}
-              id: "dropdown-{{ title | slugify }}",
-              title: "{{ title | truncatewords: 13 }}",
-              description: "{{ child.description | strip_html | strip_newlines | escape | strip }}",
-              section: "Dropdown",
-              handler: () => {
-                window.location.href = "{{ url | relative_url }}";
-              },
-            },
-          {%- endunless -%}
-        {%- endfor -%}
-
-      {%- else -%}
-        {
-          {%- assign title = p.title | escape | strip -%}
-          {%- if p.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%} {%- else -%}{%- assign url = p.url -%}{%- endif -%}
-          id: "nav-{{ title | slugify }}",
-          title: "{{ title | truncatewords: 13 }}",
-          description: "{{ p.description | strip_html | strip_newlines | escape | strip }}",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "{{ url | relative_url }}";
-          },
+    {%- if p.nav and p.autogen == null and p.dropdown == nil -%}
+      {
+        {%- assign title = p.title | strip -%}
+        {%- if p.permalink contains "/blog/" -%}{%- assign url = "/blog/" -%}{%- else -%}{%- assign url = p.url -%}{%- endif -%}
+        id: "nav-{{ title | slugify }}",
+        title: {{ title | truncatewords: 13 | replace: '&', '&amp;' | replace: '<', '&lt;' | replace: '>', '&gt;' | jsonify }},
+        description: {{ p.description | default: '' | strip_html | normalize_whitespace | strip | jsonify }},
+        section: "Navigation",
+        handler: () => {
+          window.location.href = "{{ url | relative_url }}";
         },
-      {%- endif -%}
+      },
     {%- endif -%}
   {%- endfor -%}
+  {
+    id: "course-schedule",
+    title: "Schedule",
+    description: "Weekly paper schedule and sign-up status",
+    section: "Course",
+    handler: () => { window.location.href = "{{ '/schedule/' | relative_url }}"; },
+  },
+  {
+    id: "course-roles",
+    title: "Roles &amp; tasks",
+    description: "Weekly roles, tasks, and Write links",
+    section: "Course",
+    handler: () => { window.location.href = "{{ '/roles/' | relative_url }}"; },
+  },
+  {
+    id: "course-guides",
+    title: "Role guides",
+    description: "Living student-written guides for each role",
+    section: "Course",
+    handler: () => { window.location.href = "{{ '/guides/' | relative_url }}"; },
+  },
+  {
+    id: "course-how-to-post",
+    title: "How to post",
+    description: "Join, claim a task, and publish a post in 10 minutes",
+    section: "Course",
+    handler: () => { window.location.href = "{{ '/guide/' | relative_url }}"; },
+  },
   {%- if site.posts_in_search -%}
     {%- for post in site.posts -%}
       {%- include course/clean_post_fields.liquid post=post -%}
       {%- assign _s_role = site.data.roles | where: 'id', post.role | first -%}
       {%- assign _s_paper = site.papers | where: 'slug', post.paper | first -%}
-      {%- capture _s_display_title -%}{% if _s_role %}{{ _s_role.icon }} {% endif %}{{ clean_title | truncatewords: 11 }}{% if _s_paper %} — {{ _s_paper.short | default: _s_paper.title | truncatewords: 5 }}{% endif %}{%- endcapture -%}
+      {%- assign _s_authors = '' | split: '' -%}
+      {%- for _sh in post.by -%}
+        {%- assign _sp_doc = site.people | where: 'slug', _sh | first -%}
+        {%- assign _s_authors = _s_authors | push: _sh -%}
+        {%- if _sp_doc and _sp_doc.name -%}{%- assign _s_authors = _s_authors | push: _sp_doc.name -%}{%- endif -%}
+      {%- endfor -%}
+      {%- capture _s_raw_title -%}{{ clean_title | truncatewords: 11 | replace: '&', '&amp;' | replace: '<', '&lt;' | replace: '>', '&gt;' }}{% if _s_paper %} — {{ _s_paper.short | default: _s_paper.title | truncatewords: 5 | replace: '&', '&amp;' | replace: '<', '&lt;' | replace: '>', '&gt;' }}{% endif %}{%- endcapture -%}
+      {%- capture _s_display_title -%}{% if _s_role %}{{ _s_role.icon }} {% endif %}{{ _s_raw_title }}{%- endcapture -%}
+      {%- capture _s_search_desc -%}{{ _s_role.name }} {{ _s_paper.title }} {{ _s_authors | uniq | join: ' ' }} {{ clean_desc }}{%- endcapture -%}
       {
-        {%- assign title = _s_display_title | strip_newlines | escape | strip -%}
         id: "post-{{ post.url | slugify }}",
-        {% if post.redirect == blank %}
-          title: "{{ title }}",
-        {% elsif post.redirect contains '://' %}
-          title: '{{ title }} <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>',
+        {% if post.redirect contains '://' %}
+          {%- assign _ext_icon = ' <svg width="1.2rem" height="1.2rem" top=".5rem" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><path d="M17 13.5v6H5v-12h6m3-3h6v6m0-6-9 9" class="icon_svg-stroke" stroke="#999" stroke-width="1.5" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round"></path></svg>' -%}
+          title: {{ _s_display_title | normalize_whitespace | strip | append: _ext_icon | jsonify }},
         {% else %}
-          title: "{{ title }}",
+          title: {{ _s_display_title | normalize_whitespace | strip | jsonify }},
         {% endif %}
-        description: "{{ clean_desc | strip_html | strip_newlines | escape | strip }}",
-        keywords: "{{ post.by | join: ' ' | escape }} {{ _s_paper.title | escape }} {{ _s_role.name | escape }} {{ clean_desc | truncatewords: 16 | escape }}",
+        description: {{ _s_search_desc | normalize_whitespace | strip | jsonify }},
         section: "Posts",
         handler: () => {
           {% if post.redirect == blank %}
             window.location.href = "{{ post.url | relative_url }}";
           {% elsif post.redirect contains '://' %}
-            window.open("{{ post.redirect }}", "_blank");
+            window.open({{ post.redirect | jsonify }}, "_blank");
           {% else %}
             window.location.href = "{{ post.redirect | relative_url }}";
           {% endif %}
@@ -88,13 +102,15 @@ ninja.data = [
       {%- for item in collection.docs -%}
         {
           {%- if item.inline -%}
-            {%- assign title = item.content | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
+            {%- assign _it_title = item.content | replace: '</', ' </' | strip_html | normalize_whitespace | strip -%}
           {%- else -%}
-            {%- assign title = item.title | newline_to_br | replace: "<br />", " " | replace: "<br/>", " " | strip_html | strip_newlines | escape | strip -%}
+            {%- assign _it_title = item.name | default: item.title | replace: '</', ' </' | strip_html | normalize_whitespace | strip -%}
           {%- endif -%}
-          id: "{{ collection.label }}-{{ title | slugify }}",
-          title: '{{ title | escape | emojify | truncatewords: 13 }}',
-          description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
+          {%- assign _it_safe_title = _it_title | emojify | truncatewords: 13 | replace: '&', '&amp;' | replace: '<', '&lt;' | replace: '>', '&gt;' -%}
+          {%- capture _it_desc -%}{{ item.description }} {{ item.tldr }} {{ item.authors }} {{ item.slug }} {{ item.affiliation }} {{ item.tagline }}{%- endcapture -%}
+          id: "{{ collection.label }}-{{ item.url | default: _it_title | slugify }}",
+          title: {{ _it_safe_title | jsonify }},
+          description: {{ _it_desc | remove: 'To be written by the class' | strip_html | normalize_whitespace | strip | truncatewords: 30 | jsonify }},
           section: "{{ collection.label | capitalize }}",
           {%- unless item.inline -%}
             handler: () => {

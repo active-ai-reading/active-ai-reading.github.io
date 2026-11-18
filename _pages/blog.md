@@ -20,8 +20,8 @@ description: Critique, rewrite, visualize, and reimplement — explore everythin
 
   <div class="explore-filter-group">
     <span class="filter-label">Paper</span>
-    <div class="filter-bar" id="explore-paper-filters" role="tablist" aria-label="Filter by paper">
-      <button type="button" class="filter-chip active" data-paper="all">
+    <div class="filter-bar" id="explore-paper-filters" role="group" aria-label="Filter by paper">
+      <button type="button" class="filter-chip active" aria-pressed="true" data-paper="all">
         All papers <span class="chip-count">{{ site.posts.size }}</span>
       </button>
       {%- assign _shown_papers = '' -%}
@@ -33,7 +33,7 @@ description: Critique, rewrite, visualize, and reimplement — explore everythin
           {%- if _p -%}{%- unless _shown_papers contains _k -%}
             {%- assign _pn = site.posts | where: 'paper', _p.slug | size -%}
             {%- if _pn > 0 -%}
-              <button type="button" class="filter-chip" data-paper="{{ _p.slug }}">
+              <button type="button" class="filter-chip" aria-pressed="false" data-paper="{{ _p.slug }}">
                 {{ _p.short | default: _p.title }} <span class="chip-count">{{ _pn }}</span>
               </button>
             {%- endif -%}
@@ -41,19 +41,31 @@ description: Critique, rewrite, visualize, and reimplement — explore everythin
           {%- endunless -%}{%- endif -%}
         {%- endif -%}
       {%- endfor -%}
+      {%- for _up in site.papers -%}
+        {%- capture _k %}|{{ _up.slug }}|{% endcapture -%}
+        {%- unless _shown_papers contains _k -%}
+          {%- assign _pn = site.posts | where: 'paper', _up.slug | size -%}
+          {%- if _pn > 0 -%}
+            <button type="button" class="filter-chip" aria-pressed="false" data-paper="{{ _up.slug }}">
+              {{ _up.short | default: _up.title }} <span class="chip-count">{{ _pn }}</span>
+            </button>
+          {%- endif -%}
+          {%- assign _shown_papers = _shown_papers | append: _k -%}
+        {%- endunless -%}
+      {%- endfor -%}
     </div>
   </div>
 
   <div class="explore-filter-group">
     <span class="filter-label">Role</span>
-    <div class="filter-bar" id="explore-role-filters" role="tablist" aria-label="Filter by role">
-      <button type="button" class="filter-chip active" data-role="all">
+    <div class="filter-bar" id="explore-role-filters" role="group" aria-label="Filter by role">
+      <button type="button" class="filter-chip active" aria-pressed="true" data-role="all">
         All roles <span class="chip-count">{{ site.posts.size }}</span>
       </button>
       {% for r in site.data.roles %}
         {%- assign _rn = site.posts | where: 'role', r.id | size -%}
         {% if _rn > 0 %}
-          <button type="button" class="filter-chip" data-role="{{ r.id }}" style="--role-color: {{ r.color }}">
+          <button type="button" class="filter-chip" aria-pressed="false" data-role="{{ r.id }}" style="--role-color: {{ r.color }}">
             {{ r.icon }} {{ r.name }} <span class="chip-count">{{ _rn }}</span>
           </button>
         {% endif %}
@@ -89,14 +101,22 @@ description: Critique, rewrite, visualize, and reimplement — explore everythin
 
     var state = { paper: "all", role: "all", q: "" };
 
+    function safeDecode(s) {
+      try {
+        return decodeURIComponent(s);
+      } catch (_) {
+        return s;
+      }
+    }
+
     function parseHash() {
       var h = (window.location.hash || "").replace(/^#/, "");
       if (!h) return;
       h.split("&").forEach(function (pair) {
-        var kv = pair.split("=");
-        if (kv.length === 2) {
-          var k = decodeURIComponent(kv[0]);
-          var v = decodeURIComponent(kv[1]);
+        var idx = pair.indexOf("=");
+        if (idx > 0) {
+          var k = safeDecode(pair.slice(0, idx));
+          var v = safeDecode(pair.slice(idx + 1));
           if (k === "role" || k === "paper") state[k] = v;
           if (k === "q") {
             state.q = v;
@@ -117,21 +137,27 @@ description: Critique, rewrite, visualize, and reimplement — explore everythin
 
     function render() {
       var q = state.q.trim().toLowerCase();
+      var terms = q ? q.split(/\s+/) : [];
       var shown = 0;
       cards.forEach(function (c) {
         var okPaper = state.paper === "all" || c.getAttribute("data-paper") === state.paper;
         var okRole = state.role === "all" || c.getAttribute("data-role") === state.role;
-        var okQ = !q || (c.getAttribute("data-search") || "").indexOf(q) !== -1;
+        var blob = c.getAttribute("data-search") || "";
+        var okQ = !terms.length || terms.every(function (t) { return blob.indexOf(t) !== -1; });
         var match = okPaper && okRole && okQ;
         c.hidden = !match;
         if (match) shown++;
       });
 
       paperBar.querySelectorAll(".filter-chip").forEach(function (b) {
-        b.classList.toggle("active", b.getAttribute("data-paper") === state.paper);
+        var active = b.getAttribute("data-paper") === state.paper;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
       });
       roleBar.querySelectorAll(".filter-chip").forEach(function (b) {
-        b.classList.toggle("active", b.getAttribute("data-role") === state.role);
+        var active = b.getAttribute("data-role") === state.role;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
       });
 
       var filtered = state.paper !== "all" || state.role !== "all" || q !== "";
@@ -139,7 +165,7 @@ description: Critique, rewrite, visualize, and reimplement — explore everythin
         ? "Showing " + shown + " of " + cards.length + " posts"
         : "Showing all " + cards.length + " posts";
       resetBtn.hidden = !filtered;
-      emptyEl.hidden = shown > 0;
+      emptyEl.hidden = shown > 0 || !filtered;
     }
 
     paperBar.addEventListener("click", function (e) {
@@ -172,7 +198,8 @@ description: Critique, rewrite, visualize, and reimplement — explore everythin
     });
 
     window.addEventListener("hashchange", function () {
-      state = { paper: "all", role: "all", q: searchInput.value };
+      state = { paper: "all", role: "all", q: "" };
+      searchInput.value = "";
       parseHash();
       render();
     });
