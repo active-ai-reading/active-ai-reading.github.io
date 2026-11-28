@@ -146,6 +146,17 @@ ninja.data = [{
             window.location.href = "/posts/2026/hidden-gems-llm-jepa-43bm-adam/";
           
         },
+      },{id: "post-follow-ups-of-llm-jepa",
+        
+          title: "Follow-ups of LLM-JEPA",
+        
+        description: "Two experiments to explore whether LLM-JEPA helps models develop better understanding rather than simply improving accuracy.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/followups-llm-jepa-qkhy/";
+          
+        },
       },{id: "post-critique-of-llm-jepa-better-representations-or-better-regularization",
         
           title: "Critique of LLM-JEPA: Better Representations or Better Regularization?",
