@@ -2,7 +2,6 @@
 title: "Follow-ups of LLM-JEPA"
 description: Two experiments to explore whether LLM-JEPA helps models develop better understanding rather than simply improving accuracy.
 paper: llm-jepa
-role: research
 task: followups
 by: [shaharOssy]
 ---
