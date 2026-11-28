@@ -12,4 +12,4 @@ When I read the LLM-JEPA paper, one part I didn't understand was what the model 
 
 What helped me was seeing the same example from both sides. On one side, the model reads the full SQL query and turns it into a vector. On the other side, it sees only the English question and tries to predict that vector. During training, the model compares the two.
 
-Seeing those steps in the video is what made this part of the paper click for me. When I went back to the equation, I could point to each vector and explain where it came from.
+Seeing those steps in the video is what made this part of the paper click for me. When I went back to the equation, I could point to each vector and explain where it came from, Hope it helps!
