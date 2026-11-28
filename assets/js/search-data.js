@@ -91,6 +91,17 @@ ninja.data = [{
             window.location.href = "/posts/2026/scouting-week6-NA/";
           
         },
+      },{id: "post-how-a-three-minute-video-helped-me-understand-llm-jepa",
+        
+          title: "How a three-minute video helped me understand LLM-JEPA",
+        
+        description: "A visual example that helped me understand what LLM-JEPA predicts during training.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/llm-jepa-three-minute-video/";
+          
+        },
       },{id: "post-reimplementing-the-llm-jepa-custom-attention-mask",
         
           title: "Reimplementing the LLM-JEPA Custom Attention Mask",
