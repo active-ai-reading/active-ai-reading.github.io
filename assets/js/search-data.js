@@ -69,11 +69,11 @@ ninja.data = [{
             window.location.href = "/posts/2026/teach-llm-jepa-Representation_Collapse/";
           
         },
-      },{id: "post-teach-llm-jepa-1pxl",
+      },{id: "post-representation-collapse-when-a-perfect-loss-means-nothing-was-learned",
         
-          title: "Teach Llm Jepa 1pxl",
+          title: "Representation Collapse: When a Perfect Loss Means Nothing Was Learned",
         
-        description: "",
+        description: "Why predicting embeddings can lead to trivial solutions and how different learning methods deal with this problem.",
         section: "Posts",
         handler: () => {
           
