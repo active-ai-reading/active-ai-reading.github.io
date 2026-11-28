@@ -1,4 +1,3 @@
-
 ---
 title: "Representation Collapse: When a Perfect Loss Means Nothing Was Learned"
 description: Why predicting embeddings can lead to trivial solutions and how different learning methods deal with this problem.
