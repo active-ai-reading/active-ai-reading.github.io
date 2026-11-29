@@ -58,7 +58,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/guide/";
           },
-        },{id: "post-representation-collapse-when-a-perfect-loss-means-a-useless-model",
+        },{id: "post-llm-jepa-39-s-doesn-39-t-know-when-to-stop",
+        
+          title: "LLM-JEPA&#39;s doesn&#39;t know when to stop",
+        
+        description: "I reran the official code to read its hidden JEPA positions with a logit lens. The regex gain comes mostly from the baseline not stopping, because the official code never trains the end-of-turn token. Training it lets plain fine-tuning catch up.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/reimplement-llm-jepa-eos/";
+          
+        },
+      },{id: "post-representation-collapse-when-a-perfect-loss-means-a-useless-model",
         
           title: "Representation Collapse: When a Perfect Loss Means a Useless Model",
         
