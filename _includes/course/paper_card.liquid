@@ -60,19 +60,20 @@
   {%- endfor -%}
 {%- endif -%}
 
-{%- comment -%} Clean TL;DR fallback: never display "To be written by the class..." placeholder text. {%- endcomment -%}
+{%- comment -%} Clean TL;DR fallback: use paper TL;DR when written, else the paper's compiled/key-points post summary (never raw reading lists). {%- endcomment -%}
 {%- assign _pc_summary = '' -%}
 {%- if _pc_paper.tldr -%}
   {%- unless _pc_paper.tldr contains 'To be written' -%}
     {%- assign _pc_summary = _pc_paper.tldr | replace: '</', ' </' | strip_html | normalize_whitespace | strip -%}
   {%- endunless -%}
 {%- endif -%}
-{%- if _pc_summary == '' and _pc_paper.content -%}
-  {%- assign _body_text = _pc_paper.content | replace: '</', ' </' | strip_html | normalize_whitespace | strip -%}
-  {%- assign _body_start = _body_text | slice: 0, 20 -%}
-  {%- unless _body_start contains 'For more reading' -%}
-    {%- assign _pc_summary = _body_text -%}
-  {%- endunless -%}
+{%- if _pc_summary == '' and _pc_posts.size > 0 -%}
+  {%- assign _pc_lead = _pc_posts | where: 'task', 'compile' | first -%}
+  {%- unless _pc_lead -%}{%- assign _pc_lead = _pc_posts | where: 'task', 'key-points' | first -%}{%- endunless -%}
+  {%- if _pc_lead -%}
+    {%- include course/clean_post_fields.liquid post=_pc_lead -%}
+    {%- assign _pc_summary = clean_desc -%}
+  {%- endif -%}
 {%- endif -%}
 
 <a class="paper-card" href="{{ _pc_paper.url | relative_url }}"{% if include.date %} data-date="{{ include.date | date: '%Y-%m-%d' }}"{% endif %}>

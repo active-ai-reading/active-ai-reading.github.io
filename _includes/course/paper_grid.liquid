@@ -1,37 +1,94 @@
 {%- comment -%}
-  Paper cards, latest week first, so upcoming and newest papers sit at the top.
-  Papers not on the schedule come last, newest first. Optional `limit` and `exclude` (paper slug).
+  Paper cards:
+  1) Active papers (with >= 1 published post), latest week first, so visitors immediately see the newest published work.
+  2) Upcoming scheduled papers (0 posts yet), in chronological order (soonest week first), under "Coming up next".
+  3) Any unscheduled papers come last, newest year first.
+  Optional `limit` and `exclude` (paper slug).
   Usage: {% include course/paper_grid.liquid limit=6 exclude=page.slug %}
 {%- endcomment -%}
 {%- assign _shown = '' -%}
 {%- if include.exclude -%}{%- capture _shown %}|{{ include.exclude }}|{% endcapture -%}{%- endif -%}
 {%- assign _count = 0 -%}
 {%- assign _limit = include.limit | default: 1000 -%}
-{%- assign _weeks = site.data.schedule | reverse -%}
-<div class="paper-grid">
-  {%- for w in _weeks -%}
-    {%- assign _p = site.papers | where: 'slug', w.paper | first -%}
-    {%- capture _key %}|{{ w.paper }}|{% endcapture -%}
-    {%- if _p and _count < _limit -%}
+{%- assign _rev_weeks = site.data.schedule | reverse -%}
+{%- assign _rest = site.papers | sort: 'year' | reverse -%}
+
+{%- assign _has_active = false -%}
+{%- capture _active_cards -%}
+  {%- for w in _rev_weeks -%}
+    {%- if w.paper -%}
+      {%- assign _p = site.papers | where: 'slug', w.paper | first -%}
+      {%- capture _key %}|{{ w.paper }}|{% endcapture -%}
+      {%- if _p and _count < _limit -%}
+        {%- unless _shown contains _key -%}
+          {%- assign _p_n = site.posts | where: 'paper', _p.slug | size -%}
+          {%- if _p_n > 0 -%}
+            {%- capture _ts %}{% include course/class_date.liquid week=w.week %}{% endcapture -%}
+            {% include course/paper_card.liquid paper=_p week=w.week date=_ts %}
+            {%- assign _shown = _shown | append: _key -%}
+            {%- assign _count = _count | plus: 1 -%}
+            {%- assign _has_active = true -%}
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- for _p in _rest -%}
+    {%- capture _key %}|{{ _p.slug }}|{% endcapture -%}
+    {%- if _count < _limit -%}
       {%- unless _shown contains _key -%}
-        {%- capture _ts %}{% include course/class_date.liquid week=w.week %}{% endcapture -%}
-        {% include course/paper_card.liquid paper=_p week=w.week date=_ts %}
-        {%- assign _shown = _shown | append: _key -%}
-        {%- assign _count = _count | plus: 1 -%}
+        {%- assign _p_n = site.posts | where: 'paper', _p.slug | size -%}
+        {%- if _p_n > 0 -%}
+          {% include course/paper_card.liquid paper=_p %}
+          {%- assign _shown = _shown | append: _key -%}
+          {%- assign _count = _count | plus: 1 -%}
+          {%- assign _has_active = true -%}
+        {%- endif -%}
       {%- endunless -%}
     {%- endif -%}
   {%- endfor -%}
-  {%- assign _rest = site.papers | sort: 'year' | reverse -%}
+{%- endcapture -%}
+
+{% if _has_active %}
+  <div class="paper-grid">{{ _active_cards }}</div>
+{% endif %}
+
+{%- comment -%} Collect 0-post upcoming papers in chronological order (soonest week first). {%- endcomment -%}
+{%- assign _has_upcoming = false -%}
+{%- capture _upcoming_cards -%}
+  {%- for w in site.data.schedule -%}
+    {%- if w.paper -%}
+      {%- assign _p = site.papers | where: 'slug', w.paper | first -%}
+      {%- capture _key %}|{{ w.paper }}|{% endcapture -%}
+      {%- if _p and _count < _limit -%}
+        {%- unless _shown contains _key -%}
+          {%- capture _ts %}{% include course/class_date.liquid week=w.week %}{% endcapture -%}
+          {% include course/paper_card.liquid paper=_p week=w.week date=_ts %}
+          {%- assign _shown = _shown | append: _key -%}
+          {%- assign _count = _count | plus: 1 -%}
+          {%- assign _has_upcoming = true -%}
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
   {%- for _p in _rest -%}
     {%- capture _key %}|{{ _p.slug }}|{% endcapture -%}
     {%- if _count < _limit -%}
       {%- unless _shown contains _key -%}
         {% include course/paper_card.liquid paper=_p %}
+        {%- assign _shown = _shown | append: _key -%}
         {%- assign _count = _count | plus: 1 -%}
+        {%- assign _has_upcoming = true -%}
       {%- endunless -%}
     {%- endif -%}
   {%- endfor -%}
-</div>
+{%- endcapture -%}
+
+{% if _has_upcoming %}
+  {% if _has_active %}<h3 class="upcoming-papers-heading">Coming up next</h3>{% endif %}
+  <div class="paper-grid upcoming-paper-grid">{{ _upcoming_cards }}</div>
+{% endif %}
+
 <script>
   // Mark the upcoming meeting, the one after it, and any further planned papers.
   (function () {

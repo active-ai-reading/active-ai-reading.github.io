@@ -1,8 +1,11 @@
 # Normalizes post & person metadata at build time:
-# 1. Derives each post's `role` from its `task` (_data/roles.yml), so headers need only `task:`.
-# 2. Normalizes `by:` (scalar string or comma-separated string -> Array of strings) and matches
+# 1. Skips completely empty post stubs (0 body content) from `site.posts` (exposing them under
+#    `site.config["empty_post_stubs"]` for the contributor drawer on paper pages) so unfinished
+#    blank reservations never pollute paper hubs, `/posts/`, `/feed.xml`, or `sitemap.xml`.
+# 2. Derives each post's `role` from its `task` (_data/roles.yml), so headers need only `task:`.
+# 3. Normalizes `by:` (scalar string or comma-separated string -> Array of strings) and matches
 #    case-insensitively against `_people/<slug>.md` so `p.by contains slug` and `p.by | first` always work.
-# 3. Marks 0-post non-staff `_people` profiles `sitemap: false` to match `<meta name="robots" content="noindex">`.
+# 4. Marks 0-post non-staff `_people` profiles `sitemap: false` to match `<meta name="robots" content="noindex">`.
 
 module Jekyll
   class RoleFromTask < Generator
@@ -19,6 +22,23 @@ module Jekyll
         s = (doc.data["slug"] || File.basename(doc.path, ".*")).to_s
         people_slugs[s.downcase] = s
       end
+
+      empty_stubs = []
+      site.posts.docs.reject! do |post|
+        stripped = post.content.to_s.gsub(/<!--.*?-->/m, "").strip
+        if stripped.empty?
+          empty_stubs << {
+            "paper" => post.data["paper"].to_s,
+            "task" => post.data["task"].to_s,
+            "title" => post.data["title"].to_s,
+            "path" => post.relative_path.to_s.sub(/\A\//, ""),
+          }
+          true
+        else
+          false
+        end
+      end
+      site.config["empty_post_stubs"] = empty_stubs
 
       authored = {}
       site.posts.docs.each do |post|

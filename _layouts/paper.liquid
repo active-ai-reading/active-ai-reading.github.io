@@ -139,6 +139,16 @@ layout: default
         {% include course/week_roles.liquid week=w.week %}
       {% endfor %}
 
+      {%- assign paper_stubs = site.empty_post_stubs | where: 'paper', page.slug -%}
+      {% if paper_stubs and paper_stubs.size > 0 %}
+        <p style="margin:0.75rem 0 0.35rem"><strong>Empty draft files started (hidden until content is added):</strong></p>
+        <ul style="margin:0 0 0.75rem; padding-left:1.2rem; font-size:0.88rem">
+          {% for st in paper_stubs %}
+            <li><a href="https://github.com/{{ site.github_repo }}/edit/main/{{ st.path }}">{{ st.path | split: '/' | last }}</a>{% if st.task != '' %} (<code>{{ st.task }}</code>){% endif %}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
       <p class="write-about" style="margin:0.85rem 0 0.5rem">
         Write about this paper:
         <select class="write-select" aria-label="Task">

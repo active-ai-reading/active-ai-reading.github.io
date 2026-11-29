@@ -681,6 +681,13 @@ b {
   padding-top: 0.5rem;
   border-top: 1px solid var(--global-divider-color);
 }
+.upcoming-papers-heading {
+  font-family: var(--course-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--global-text-color-light);
+  margin: 0.75rem 0 0.65rem;
+}
 
 // ------------------------------------------------ filters & explore page ----
 .filter-bar {

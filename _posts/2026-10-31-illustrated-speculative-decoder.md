@@ -2,6 +2,7 @@
 title: "The Illustrated Speculative Decoder"
 description: "Speculative decoding in four pictures."
 paper: matryoshka-lm-suites
+task: teach
 by: [liadber]
 ---
 

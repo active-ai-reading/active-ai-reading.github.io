@@ -27,11 +27,11 @@ The right plot is the hardest to read. It has 3 runs × 6 recurrence depths = 18
 
 ## The redesign
 
-![Redrawn Figure 5 with one validation-perplexity panel per training run.](/assets/img/posts/recurrent-depth-figure5/fig5-redo.png)
+![Redrawn Figure 5 with one validation-perplexity panel per training run.](/assets/img/posts/fig5-redo.png)
 
 *(a) Training loss. (b) Hidden-state correlation; the bold line is a 15-point moving average of the raw curve (faint). (c) Validation perplexity for 1 to 64 recurrences; thick coloured line = 1 recurrence, thin dark lines = 4 to 64.*
 
-*A scalable version is also available: [open the SVG](/assets/img/posts/recurrent-depth-figure5/fig5-redo.svg).*
+*A scalable version is also available: [open the SVG](/assets/img/posts/fig5-redo.svg).*
 
 The right plot is now three small plots, one per run, and run names are written next to the curves instead of in a legend. In each small plot the 1-recurrence line is thick and the 4 to 64 recurrence lines are thin, dark, and drawn on top of it.
 
