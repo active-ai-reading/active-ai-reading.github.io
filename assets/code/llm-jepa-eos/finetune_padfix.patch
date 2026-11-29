@@ -1,0 +1,33 @@
+analysis
+hf_cache
+job_queue.csv
+llm-jepa
+logs
+NOTES.md
+runs
+slurm
+train
+uv_cache
+--- a/finetune.py
++++ b/finetune.py
+@@ -814,6 +814,7 @@
+     parser.add_argument("--same_flop", action="store_true", help="When set, Use same number of flops per epoch.")
+     parser.add_argument("--jepa_ratio", type=float, default=-1.0, help="When >0, randomly select this ratio of batches to apply JEPA. This implments Random JEPA-Loss Dropout (LD). If LD = alpha, jepa_ratio = 1 - alpha")
+     parser.add_argument("--use_default_data_collator", action="store_true", help="When set, Use `default_data_collator`.")
++    parser.add_argument("--pad_token", type=str, default=None, help="[padfix] Override pad token (e.g. <|finetune_right_pad_id|>) so the collator stops masking <|eot_id|>.")
+     parser.add_argument("--unmask_assistant_special_tokens", action="store_true", help="When set, unmask assistant special tokens.")
+ 
+     args = parser.parse_args()
+@@ -861,6 +862,12 @@
+         args.model_name, use_lora=args.lora, lora_rank=args.lora_rank, pretrain=args.pretrain,
+         debug=args.debug, seed=args.finetune_seed)
+     
++    if args.pad_token is not None:  # [padfix]
++        assert args.pad_token in tokenizer.vocab, args.pad_token
++        tokenizer.pad_token = args.pad_token
++        if torch.cuda.current_device() == 0:
++            print(f'[padfix] pad_token={tokenizer.pad_token} id={tokenizer.pad_token_id} eos={tokenizer.eos_token}')
++
+     # Load and prepare dataset
+     if torch.cuda.current_device() == 0:
+         print("\n2. Loading and preparing dataset...")
