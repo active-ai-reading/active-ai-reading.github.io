@@ -58,7 +58,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/guide/";
           },
-        },{id: "post-llm-jepa-39-s-doesn-39-t-know-when-to-stop",
+        },{id: "post-reimplementing-the-margin-to-spread-ratio-of-gd-and-muon",
+        
+          title: "Reimplementing the margin-to-spread ratio of GD and Muon",
+        
+        description: "I reimplemented the linear associative memory of Section 4: the one-step result (Theorem 4.2) matches the paper closely, the extended-training result does not.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/reimplement-muon-adamw-finetuning-gap-30uc/";
+          
+        },
+      },{id: "post-llm-jepa-39-s-doesn-39-t-know-when-to-stop",
         
           title: "LLM-JEPA&#39;s doesn&#39;t know when to stop",
         
