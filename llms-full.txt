@@ -1,0 +1,921 @@
+# Active AI Reading — Compiled Paper Digests & Key Takeaways
+
+> Open-access (CC BY 4.0) active reading syntheses and key takeaways written by graduate students at the Weizmann Institute of Science.
+> Canonical index of all individual critiques, visualizations, and reimplementations: https://active-ai-reading.github.io/llms.txt
+================================================================================
+# Week 9: Diffusion Language Models are Super Data Learners
+URL: https://active-ai-reading.github.io/papers/diffusion-super-data-learners/
+Authors: Jinjie Ni, Qian Liu, Longxu Dou, Chao Du, Zili Wang, Hang Yan, Tianyu Pang, Michael Qizhe Shieh (2025)
+arXiv: https://arxiv.org/abs/2511.03276
+
+Background 
+
+
+  How autoregressive and diffusion LMs imitate each other, and why it is inefficient : a post from this class, with pictures of how the two model types relate. 
+ 
+
+For more reading 
+
+
+  Diffusion Beats Autoregressive in Data-Constrained Settings : the earlier paper on the same crossover, with a formula for how much compute it takes before diffusion pulls ahead. 
+  Language Diffusion Models are Associative Memories Capable of Retrieving Unseen Data : diffusion models behave like Hopfield networks and switch sharply from memorizing to generalizing as the dataset grows. 
+  Theoretical Benefit and Limitation of Diffusion Language Model : parallel decoding gets fluency in a fixed number of steps, but a fully correct sequence needs steps that grow with its length. 
+  Scaling Beyond Masked Diffusion Language Models : scaling laws for the other kinds of discrete diffusion, and why perplexity misleads when comparing them.
+
+
+
+
+================================================================================
+# Week 8: Is this machine playing?
+URL: https://active-ai-reading.github.io/papers/machine-playing/
+Authors: Nathan Cloos, Antonio Norelli, Daniel Durbin, Jacob Andreas, Daniela Rus, Phillip Isola (2026)
+arXiv: https://arxiv.org/abs/2610.07130
+
+Thanks to Tamar Rott Shaham for suggesting this paper.
+
+
+
+
+================================================================================
+# Week 7: Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap
+URL: https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/
+Authors: Catherine Li, Jingchu Gai, Andrej Risteski, Jacob Mitchell Springer, Aditi Raghunathan (2026)
+arXiv: https://arxiv.org/abs/2611.03633
+
+Tentative for week 7: that day (13 Dec) has a guest lecture on visualization, so this paper might be postponed. 
+
+Background: what Muon and Adam are doing 
+
+The paper treats Muon as a given. To understand why the two optimizers end up so different, read first: 
+
+
+  Old Optimizer, New Norm: An Anthology : Adam (without its moving averages) is steepest descent under one norm and Muon under another, the spectral norm. This explains why Muon orthogonalizes its updates and what Adam does to each coordinate. 
+  Muon: An optimizer for hidden layers in neural networks : the blog post that introduced Muon. 
+ 
+
+For more reading 
+
+
+  Muon Outperforms Adam in Tail-End Associative Memory Learning : the same toy model (one linear associative memory layer), used to show Muon’s advantage: it learns rare facts as well as frequent ones. 
+  Overtrained Language Models Are Harder to Fine-Tune : the earlier finding from the same group that more pretraining can make a model worse after fine-tuning, which this paper revisits from the optimizer side. 
+  Week 5’s spurious forgetting  paper and its reading list on forgetting and plasticity.
+
+
+
+
+================================================================================
+# Week 6: LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures
+URL: https://active-ai-reading.github.io/papers/llm-jepa/
+Authors: Hai Huang, Yann LeCun, Randall Balestriero (2025)
+arXiv: https://arxiv.org/abs/2509.14252
+
+For more reading 
+
+
+  Semantic Tube Prediction: Beating LLM Data Efficiency with JEPA : the same lab’s follow-up. It needs no paired views and claims the same accuracy with 16x less data on NL-RX-SYNTH. 
+ 
+
+The arguments against: 
+
+
+  Representation Without Reward: A JEPA Audit for LLM Fine-Tuning : 22 JEPA-style auxiliary losses change the hidden-state geometry, but none improves task accuracy beyond seed noise. 
+  The JEPA Paradox in Language: The Geometry of Linguistic Alternatives : text often has several valid completions, so predicting a single embedding averages them into a point that matches none.
+
+
+
+
+--------------------------------------------------------------------------------
+## The points that matter in LLM-JEPA (https://active-ai-reading.github.io/posts/2026/key-points-llm-jepa-adam-gabet/)
+
+Most readers will look at the abstract, Figure 1 and maybe the intro. Here is what I think they should leave with, where the paper says it, and what is missing. 
+
+The three points 
+
+1. JEPA is a new way of training, invented by Yann LeCun, where part of the training happens in the latent space. 
+You encode your signal (here it is text and code), and try to predict the target embeddings one from the other. In LLM-JEPA this is added on top of the usual next-token loss (Eq. 2): the embedding of the Text, passed through a predictor, should match the embedding of the Code under cosine similarity, so the model keeps its generative abilities. 
+
+2. Their way of training allows for better results, and they show a few reasons for it. 
+Their latent space has a nicer geometry, the top singular values are better and their t-SNE plots look nice. On NL-RX-SYNTH with Llama-3.2-1B, accuracy goes from 51.95% to 71.10% while the next-token loss stays the same (Figure 3), so the gain comes from the JEPA term. The singular values of Enc(Text) − Enc(Code) are orders of magnitude lower (Figure 3), and the Text and Code clusters line up in t-SNE (Figure 4). 
+
+3. JEPA is more efficient for the same compute. 
+In the paper, efficiency shows up as more accuracy for the same compute: LLM-JEPA beats regular fine-tuning at equal PFLOPs, and dropping the JEPA loss on 50–75% of batches makes it even better (Figure 5, Table 6). It also keeps improving over 6 epochs while regular fine-tuning overfits (Figure 1, right). The price is about 2× compute per training step, because of one extra forward pass. 
+
+Suggestions 
+
+LLM-JEPA is still an LLM: it keeps next-token prediction and only adds the JEPA term, so the question is not “JEPA or LLMs” but when the extra term is worth 2× training compute. The paper’s answer is: when the data comes in natural pairs. The big gain (about +20 points) is on NL-RX, where Text and Code are two clean views of the same thing. Without such pairs the gains shrink to about 1 point (NQ-Open 20.1 → 21.6, HellaSwag 69.4 → 70.5, GSM8K on Qwen3-1.7B 44.3 → 45.0; Tables 4, 5), and a later audit of 22 JEPA-style losses (Representation Without Reward ) found no gain beyond seed noise. Everything is also at 1–8B and mostly fine-tuning; pretraining is tested only on small datasets. The paper should say this up front: name paired-view tasks (text-to-code, text-to-SQL, issue-to-diff) as the use case, and leave “better LLM training in general” as an open question until it is tested at pretraining scale.
+
+
+================================================================================
+# Week 5: When Forgetting is not Catastrophic: On the Mechanics of Spurious Forgetting
+URL: https://active-ai-reading.github.io/papers/spurious-forgetting/
+Authors: Vedant Palit, Florent Draye, Nicolas Zucchet, Zhijing Jin, Bernhard Schölkopf (2026)
+arXiv: https://arxiv.org/abs/2610.08718
+
+For more reading 
+
+How training in one place changes what the model can do, or learn, somewhere else: 
+
+
+  Learning Dynamics of Continual Learning: A Unified View of Data Attribution, Forgetting, and Plasticity Loss : how learning one token changes another prediction, and how updates slowly reduce what the model can learn later. 
+  Can Scale Save Us From Plasticity Loss in Large Language Models? : a quick read. GPT-style models lose plasticity in a multilingual continual-learning setup, and larger models only delay when it starts. 
+  Weight Decay Improves Language Model Plasticity : a base model that looks worse after pretraining can be better after fine-tuning. 
+  Pre-training LLM without Learning Rate Decay Enhances Supervised Fine-Tuning  and (How) Learning Rates Regulate Catastrophic Overtraining : learning-rate decay gives sharper minima that adapt and retain worse. 
+  Sharpness-Aware Pretraining Mitigates Catastrophic Forgetting : flatter pretraining minima forget less after post-training. 
+  Replaying pre-training data improves fine-tuning : replaying generic data helps the target task itself, not only retention. 
+  Early Data Exposure Improves Robustness to Subsequent Fine-Tuning : how a capability is learned decides whether it survives later fine-tuning. 
+  The Piggyback Hypothesis of Generalization : narrow fine-tuning spreads to unrelated prompts through the chat-template tokens.
+
+
+
+
+--------------------------------------------------------------------------------
+## Week 5 in one page: Spurious Forgetting (https://active-ai-reading.github.io/posts/2026/compile-spurious-forgetting/)
+
+About the paper 
+
+Finetune an LLM on new facts and it often seems to forget what it knew before. Previous work showed that some of this forgetting is spurious: the old knowledge is still in the model, just hidden, and can be recovered. This paper asks when and why that happens. It finds that recall of old facts can collapse, then come back on its own as training continues, before a slower, permanent erosion sets in. The authors identify three ingredients for the spurious part: old facts queried in similar ways, new answers concentrated in one part of the vocabulary, and a normalization layer. 
+
+Our posts: 
+
+✍️ Writing.  Rewriting the abstract  puts the paper’s main point first, that forgetting during finetuning is two processes and only one is permanent, and replaces unexplained jargon with plain language. A copyedit of Section 2  introduces the two settings and the experiment before the results, shows the evidence that the old knowledge is hidden, not erased, and ends with the questions the experiment raises. 
+
+🧠 Learning.  To understand how a model can lose access to facts without erasing them, we first look at where facts are stored . The post summarizes work showing that a transformer’s feed-forward layers act like key-value memories: each neuron detects a pattern in the input and pushes the model toward certain next words, and the final prediction combines many such memories. 
+
+📊 Visualization.  A better Figure 1  removes redundancy: since one finetuning scenario is a special case of the other, it keeps a single panel and cleans up the rest, labeling the lines directly and shading the pretraining phase as context. Two redesigns of Figure 3 then explain why old facts come back: a schematic of the three phases , with and without normalization, showing where old and new facts land and which are answered, and an interactive story  in which a shared shortcut helps the model learn the new facts but hides the old ones, then becomes harmful, so training pulls it back and the old facts reappear without being retrained. Two redesigns of Figure 5 show the evidence that removing a single direction restores old facts: grouped bars  make the size of the recovery easy to compare against a random-direction control, and a redesign with one panel per experiment  draws ordinary finetuning and the edit side by side, and adds the cost of the edit on the new facts, which the original left out. 
+
+🔬 Research.  A literature review  places the paper where four lines of work meet, from catastrophic forgetting to recoverable forgetting, and points to the paper that coined “spurious forgetting” as the one to read first. Two posts follow the authors’ path, one on Palit and Schölkopf  and one on all five authors , from interpretability, causality and the study of how models learn facts to this paper. Two critiques ask how far the results go: one on the toy model  questions whether the simplified model and synthetic data match real LLMs, and the other on the OLMo results  asks why OLMo recovered old facts in only one of two experiments and proposes a cleaner test. Three follow-ups  propose experiments on semantic structure, abilities beyond facts, and preventing the shift through training order. 
+
+💻 Coding.  A ten-seed reproduction of Figure 2  rebuilds the paper’s toy memory and shows that the more the facts share, the sharper the collapse of old facts, followed by recovery and erosion. A rerun of Figure 1  reproduces the paper’s two finetuning scenarios, then rewrites the new facts in a different phrasing and finds that the wording changes what gets forgotten, and that the paper’s explanation does not cover every case. 
+
+🔭 Scouting.  The scouting posts look for recent work on the paper’s question: when is lost knowledge really gone? Five papers on forgetting during finetuning  start from the paper that named spurious forgetting and cover why reinforcement learning forgets less, when replay is enough, and how pretraining length matters. Two posts find the same pattern of hidden, not erased knowledge elsewhere: facts removed by editing a model  can still be read from inside it, and information supposedly removed by unlearning  hides in intermediate layers. Two more look at ways to forget less , such as deleting a tiny fraction of weights, and at a trend where much of “training” turns out to be a single shift , which echoes the paper’s shared shift. 
+
+📣 Communication.  An eight-post X thread  explains spurious forgetting, its mechanism and the class’s experiments, and connects it to machine unlearning, with an earlier X post  inviting discussion. A post on AIDA  shows how to structure slide posts (attention, interest, desire, action), with a Canva template, and the slides were also posted on Instagram and TikTok.
+
+
+================================================================================
+# Week 4: Tokenization: A Survey for Modern NLP
+URL: https://active-ai-reading.github.io/papers/tokenization-survey/
+Authors: Marco Cognetta, Christopher Akiki, Pawan Sasanka Ammanamanchi, Catherine Arnett, Thomas Bauwens, Pavel Chizhov, Pieter Delobelle, Konstantin Dobler, Desmond Elliott, Omer Goldman, Tatsuya Hiraoka, Valentin Hofmann, Eugene Jang, Julie Kallini, İlker Kesen, Sachin Kumar, Sander Land, Jindřich Libovický, Tomasz Limisiewicz, Alisa Liu, Clara Meister, Benjamin Minixhofer, Sangwhan Moon, Tiago Pimentel, David Pohl, Suchir Salhan, Tomohiro Sawada, Pavel Stepachev, Gianluca Vico, Philip Whittington, Xiulin Yang, Yuval Pinter (2026)
+Paper URL: https://www.alphaxiv.org/abs/2609.tokenization-survey-modern-nlp
+
+TL;DR: Tokenization is the fundamental step where text is split into the building blocks an LLM digests. It has implications for efficiency, multilingual balance, and security; this survey is both a high-level map of the field and a detailed reference for those who want to go deeper.
+
+
+
+
+--------------------------------------------------------------------------------
+## Week 4 in one page: all about Tokenization (https://active-ai-reading.github.io/posts/2026/compile-tokenization-survey-sqat/)
+
+About the paper 
+Text is both the input and the output of an LLM, but before a model can process it, the text has to be split into tokens and converted into numerical values. 
+Although this step is central, and is behind popular failures like miscounting the r’s in “strawberry”, it rarely gets the spotlight. 
+The 32 authors aim to bring it to the surface, covering algorithms, multilingual challenges, evaluation, theory and more. 
+
+Our posts: 
+
+✍️ Writing.  Rewriting the abstract  skips some background and jumps right ahead to why we should care about the topic. 
+Our beginner-friendly copy edits suggested some context for the Unigram algorithm  in the Tokenization Algorithms section (3), 
+explaining what it means to assign tokens probabilities, and a simplified opening of 4.1 normalization  in the Pretokenization section.
+This is a long survey, so we send you home with key points through a TL;DR : 
+Tokenizers can be compared, updated without retraining from scratch, and if you learn only one algorithm, make it BPE. 
+
+🧠 Learning.  One of the reasons tokenization matters: security . It is also the barrier between the model and natural language, 
+leading to some of the popular failures .
+To work through BPE, we introduce it first intuitively , using an example.
+More on BPE later. 
+
+📊 Visualization.  We visualize the numbers behind the significance of tokenization research: how much of a model’s parameters the vocabulary takes up , 
+and, in contrast, how little spotlight  the topic gets.
+Expanding on the overview in Figure 1.1, we emphasize the many-to-one  
+probability mapping of token sequences to a sentence. 
+Diving into token allocation bias between languages, a revisited Figure 6.1  highlights English as the reference and compares different tokenizers. 
+We add a comparative visualization  to chapter 9 (Byte and Character Representations), showing different approaches to grouping bytes into latent tokens. 
+
+🔬 Research.  Building on the described algorithms, a follow-up on the paper   proposes combining SuperBPE’s merging of words into 
+superword tokens with SPLINTER’s morphological templates, allowing sentence-level templates to form superwords from non-adjacent words. 
+Inspired by work on arithmetic, a second follow-up questions 
+why models read and write with the same tokenizer and proposes experiments that separate the two. 
+
+💻 Coding.  Back to BPE: we put the code for BPE provided in the paper to the test .
+On the variants: PickyBPE  reimplements and compares PickyBPE vs. BPE,
+exploring the “junk” tokens pruning threshold. BPE-Dropout  explores the rate of merge skipping.
+Greedy vs. Shortest-Path Tokenization  tackles the survey’s comparison of
+MaxMatch and PathPiece. While the paper gives an example of MaxMatch using more tokens, an experiment on a synthetic vocabulary shows this happens in about 25% of tested strings. 
+
+🔭 Scouting.  Papers challenging the survey  raise questions about the bits-per-byte metric for comparing tokenizers. 
+After tokenization , attention and MLP layers relate tokenized fragments back to full words.
+Two posts look beyond fixed tokenization: one on how the optimal token size depends on the compute budget ,
+and the other suggesting adaptive tokenization . 
+
+📣 Communication.  An X thread  walks through the main challenges of tokenization and briefly covers the survey’s sections.
+
+
+--------------------------------------------------------------------------------
+## TL;DR (https://active-ai-reading.github.io/posts/2026/tldr-tokenization-survey/)
+
+The field is stuck 
+
+Surveys like this are long, but this one has an important goal: to move tokenization research forward. 
+
+The authors start by explaining why there is so little research on tokenization. Two reasons stand out: 
+
+
+  It’s hard to tell whether one tokenizer is better than another. 
+  Trying a new tokenizer is too expensive, because every experiment means training a full model from scratch. 
+ 
+
+The survey does offer ways around both problems, but they show up dozens of pages later. If you only read the beginning, you leave with the problems and none of the solutions. 
+
+So this post gives you 3 points you should walk away with. Two of them are those solutions, and the third is the one basic you need to know. (Maybe a few of these answers could have made it into the introduction, too.) 
+
+Point 1 · You can compare tokenizers 
+
+The standard way to score a language model is perplexity: how surprised the model is, on average, by each token. The catch is the “per token” part. Two tokenizers split the same text into different numbers of tokens, so their scores are not measuring the same thing. A tokenizer that produces more tokens spreads the same total surprisal over more of them, and looks better even though the model is not. 
+
+
+  
+    
+    
+    
+      
+        
+      
+    
+    
+   
+
+  
+    Both rows are the same sentence with the same total surprisal. Tokenization B looks twice as good only because it divides that total by more tokens. Numbers are made up for illustration. 
+  
+ 
+
+The fix is simple: divide the total surprisal by the number of bytes in the text instead of the number of tokens. This is called bits-per-byte. The byte count does not depend on how the text was split, so the scores become comparable. 
+
+
+  
+    
+    
+    
+      
+        
+      
+    
+    
+   
+
+  
+    The text is 100 bytes no matter how it is tokenized, so both get 0.2. Now it is clear that they are equally good. 
+  
+ 
+
+Across languages, this still is not fair, because scripts differ in how many bytes a letter takes. For that case the survey suggests something else: take the same sentence translated into each language, and compare the total surprisal of the whole sentence, without dividing by anything. 
+
+
+  
+    
+    
+    
+      
+        
+      
+    
+    
+   
+
+  
+    Dividing by bytes would give 18 ÷ 22 = 0.82 for English and 24 ÷ 33 = 0.73 for Hebrew. Hebrew would look better only because each Hebrew letter takes two bytes. Numbers are made up for illustration. 
+  
+ 
+
+You can even measure without training a model at all. Some metrics are computed on the tokenizer alone, such as how many tokens it produces for a given text. They take seconds to compute, so you can use them to tune the tokenizer’s settings before any training. The survey is careful here: it is still unclear how well these metrics predict model quality, and the evidence is mixed. 
+
+Point 2 · You can change the tokenizer without starting over 
+
+Trying a new tokenizer sounds like starting from zero. The model’s embedding table is tied to the vocabulary, with one row per token. Change the vocabulary and the table no longer fits, so people usually retrain the whole model. 
+
+The survey shows you don’t have to. You can take a trained model and add new tokens to its vocabulary, say for a new language or domain. 
+
+Each new token needs a vector, and that vector starts out random. To make it meaningful, you feed the model text that contains the new tokens and let it predict the next token, just like regular training. The difference is that only the new tokens’ vectors are allowed to change. The rest of the model is frozen. 
+
+
+  
+    
+    
+    
+      
+        
+      
+    
+    
+   
+
+  
+    The model predicts the next token, and the error flows back down. It passes through the model layers, but they are frozen and stay as they are. Of all the token vectors, only the new ones change. The snowflake marks what is frozen. 
+  
+ 
+
+You can go further and swap out the entire tokenizer. Only two parts of the model depend on the vocabulary: the embedding table at the input, and the output layer that scores every token. Both get rebuilt for the new vocabulary. Everything in between, which is where the model’s knowledge of language lives, stays frozen. 
+
+
+  
+    
+    
+    
+      
+        
+      
+    
+    
+   
+
+  
+    The tokenizer only touches the model at the input and the output. The colored parts are rebuilt and briefly trained. The middle, where the model's knowledge of language lives, stays frozen. 
+  
+ 
+
+The new vectors don’t have to start out random, either. Each one can be built from the old vectors. Say the new tokenizer has a single token for tokenization , which the old one split into token  and ization . The new vector starts as the average of those two. It still needs a little training afterwards, but nowhere near training from scratch. 
+
+Point 3 · BPE is the one algorithm you need to know 
+
+The third point is different. It is not a solution to a problem. It is the foundation the rest is built on. 
+
+Almost every large model today uses BPE, and the idea fits in two sentences. Start from single characters, and keep merging the most frequent adjacent pair into a new token. To tokenize new text, replay the same merges in the same order. 
+
+
+  
+    
+    
+    
+      
+        
+      
+    
+    
+   
+
+  
+    Each step merges the most frequent adjacent pair in the text. The sequence gets shorter and the vocabulary grows by one token. Example for illustration. 
+  
+ 
+
+The survey explains BPE, but the abstract and introduction never mention it. Only much later does it say that almost every model uses it. One sentence up front would tell readers which part of the survey everything else builds on. 
+
+Bonus 
+
+Some languages pay more.  The abstract and introduction say that languages with less data get split into more tokens, which makes the model more expensive to use in them. The actual number only comes much later: generating the same document with GPT-4o costs 3.8 times more in Burmese than in English. A fix shows up there too: a BPE variant that, at every step, prioritizes whichever language is currently compressed worst. 
+
+Training the tokenizer together with the model.  The introduction asks whether this can be done. The answer comes much later: some models read raw bytes and learn on their own how to group them into units. The cost is speed, and that is still an open problem. 
+
+Bottom line 
+
+The opening chapters of the survey explain why tokenization research is stuck. The ways forward come much later. A one-sentence pointer to the solution next to each problem, right at the start, would give even readers who stop early something they can use. 
+
+To be fair, you can’t really TL;DR this survey. There is much more in it than these three points.
+
+
+================================================================================
+# Week 3: Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach
+URL: https://active-ai-reading.github.io/papers/recurrent-depth-latent-reasoning/
+Authors: Jonas Geiping, Sean McLeish, Neel Jain, John Kirchenbauer, Siddharth Singh, Brian R. Bartoldson, Bhavya Kailkhura, Abhinav Bhatele, Tom Goldstein (2025)
+arXiv: https://arxiv.org/abs/2502.05171
+
+TL;DR: This paper suggests an efficient approach towards test-time compute scaling. While Chain-of-Thought has proven effective, it is wasteful in memory and compute by design, the authors suggest a latent reasoning approach instead, demonstrating its gains at scale.
+
+
+
+
+--------------------------------------------------------------------------------
+## Key points regarding Latenct reasoning (https://active-ai-reading.github.io/posts/2026/week3-The-points-that-matter/)
+
+Key Points 
+
+1. Latent Reasoning as an Alternative to Verbalized Reasoning 
+
+The paper proposes reasoning through recurrent computations in a continuous latent space rather than generating explicit Chain-of-Thought tokens. This approach is motivated by the idea that human thinking is not entirely verbal and may involve complex internal processes. It could also enable forms of non-verbal reasoning, such as spatial thinking, physical intuition, and planning, which are difficult to express through language alone. 
+
+2. Demonstrating that Recurrent Depth Can Scale 
+
+The researchers train a 3.5B-parameter language model consisting of three main components: a Prelude that embeds input tokens into latent space, a Recurrent Block that repeatedly updates the hidden state using shared parameters, and a Coda that produces the output predictions. By increasing the number of recurrent iterations at inference time, the model can perform deeper computations without increasing its parameter count. The results demonstrate improvements, particularly on reasoning tasks. However, due to limited computational resources, the researchers trained only one medium-scale model, and the results remain a proof of concept rather than evidence of superiority over all larger models. 
+
+3. Computational Flexibility Without Additional Training 
+
+Recurrent depth naturally supports several inference-time techniques, including zero-shot adaptive computation, KV-cache sharing, and self-speculative decoding. These capabilities can improve computational flexibility and reduce unnecessary computation or memory usage without additional task-specific training.
+
+
+================================================================================
+# Week 2: Multi-Stream Attention Residuals
+URL: https://active-ai-reading.github.io/papers/multi-stream-attention-residuals/
+Authors: Xiaohan Qin, Xiangdong Zhang, Tuo Dai, Sunan Zou, Huaijin Wu, Yebin Yang, Zhuo Xia, Lin Yao, Yuliang Liu, Junchi Yan (2026)
+arXiv: https://arxiv.org/abs/2610.13630
+
+TL;DR: Instead of a plain residual connection, each layer attends over the outputs of earlier layers, with several heads that each look at the past through a different context window. At 18B and 28B MoE scale it beats standard residuals, Hyper-Connections and Attention Residuals on 12 benchmarks, for a 1.58x compute speedup at equal loss.
+
+
+
+
+--------------------------------------------------------------------------------
+## Multi-Head Depth Attention Is Not Just Multiple Queries (https://active-ai-reading.github.io/posts/2026/key-points-multi-stream-attention-residuals/)
+
+I think the main challenge in reading this paper is understanding what exactly MSAR adds to previous residual methods. The paper has several design choices, and I think it would be easier to follow if the motivation for each one was explained separately. 
+
+1. From residual connections to multi-head depth attention 
+
+In standard residual connections, each layer adds its output to the accumulated hidden state, with a fixed weight of 1. 
+
+AttnRes changes this by using softmax attention to decide how much information to retrieve from previous layers, instead of simply adding their outputs. 
+
+MSAR extends this idea to multiple depth-attention heads, inspired by multi-head attention in regular Transformers. 
+
+But this brings us to an important question: what exactly does it mean to have multiple heads over depth? 
+
+2. Multi-head depth attention is not just multiple queries 
+
+This is the point I think deserves more attention in the paper. 
+
+The most straightforward idea would be to use different queries for different heads. Each head could then focus on different previous layers. 
+
+But if all heads use the same source vectors, and we combine their outputs with scalar weights, the final result is still a weighted sum of the original sources. The weights may be computed in a more complicated way, but we are still combining the same vectors. 
+
+MSAR goes one step further by giving each head a different representation of the sources themselves. 
+
+The authors do this using causal depthwise convolutions. One stream keeps the original source, while the others combine information from the current and previous tokens using different window sizes. 
+
+So there are two operations on different axes: convolution across tokens creates different source representations, and attention across layers decides which historical sources to retrieve. 
+
+The retrieved streams are then combined using learned, input-dependent weights. 
+
+I think this separation between different attention distributions and different source representations is important for understanding the contribution. 
+
+3. The efficiency and experimental results are also part of the contribution 
+
+A natural concern is that multiple streams could require much more memory. MSAR addresses this by storing only single-stream sources. The additional streams are computed from these sources when depth attention needs them, rather than being stored permanently. 
+
+Like AttnRes, it also supports block summaries instead of storing every layer output separately. This allows Block MSAR to match Block AttnRes in persistent source storage and pipeline communication costs. 
+
+The experimental results support the design. MSAR outperforms Vanilla residual connections, mHC, and AttnRes on all 12 benchmarks at both the 18B and 28B model scales. The scaling-law experiments also report a 1.58× iso-loss compute speedup over Vanilla, compared to 1.35× for AttnRes. 
+
+I think one particularly important result is the ablation without convolution. On a 10B model, using four queries over identical sources gives a loss of 1.862, compared to 1.867 for AttnRes. With convolution, MSAR reaches 1.847. 
+
+This helps show that the improvement is not simply from adding more queries. The convolutional source expansion is an important part of the method. 
+
+What I would change in the presentation 
+
+I would make the steps from AttnRes to MSAR clearer before introducing the equations in Section 3.2: 
+
+
+  First, explain what we gain from having multiple depth-attention heads. 
+  Then explain why using different queries over the same sources is limited, and why the authors also want different source representations. 
+  Finally, explain why convolution is used to create these representations efficiently. 
+ 
+
+I would also make the two axes more visible in Figure 2. The figure shows the causal convolutions, but not how they combine information from different token positions. I think showing this would help readers understand the connection between the two axes. 
+
+I would also mention the result without convolution (1.862 vs. 1.847) right after the method, not only in Table 2, because it is the clearest evidence that the source expansion matters. 
+
+For me, this would make it easier to understand not only how MSAR works, but also why the authors chose this architecture.
+
+
+--------------------------------------------------------------------------------
+## Week 2 in one page: Multi-Stream Attention (https://active-ai-reading.github.io/posts/2026/compile-multi-stream-attention-residuals/)
+
+The Paper’s Main Points 
+The paper discusses residual connections in LLMs, it builds upon and improves a line of literature that has seeked to replace the standard skip connection. The standard skip connection has a major flaw — information dilution, all previous layer representations are compressed into a single vector. Previous works like mHC  and AttnRes  have improved on this by suggesting an attention-like mechanism for selectively and dynamically attending to previous layer representations. Multi-Stream Attention Residuals (MSAR) wishes to extend this into a multi-head(stream) attention, the challenge presented is doing so without additional linear projections or presistent memory. The authours solve this using causal convolutions along the sequence dimension, expanding previous layer hidden states into multiple representations (streams), for which they apply depth-wise attention like in AttnRes then fuse represntations back into a single vector like in mHC. 
+
+What we made 
+
+✍️ Writing: clearing up jurgon and notations 
+Writing this week focused on clarity. Many in class felt the paper requires a strong background that wasn’t clearly presented (expressed in the main points post ); the abstract rewrite  focused on fixing this and making the paper more accessible. The methods section rewrite  improved clarity by replacing the difficult-to-follow formal notation with a simple table that summarizes the method. Another abstract rewrite  chose to highlight the most compelling result (1.58x iso-loss compute speedup) earlier in the abstract, where reader attention is at its peak. 
+
+🧠 Learning: strengthening our base 
+Explaing HC and mHC post  provides an in-depth overview of a key advancement in the modern residual connections lien of work. It walks the reader through one of the more mathematically complex solutions in this field, explaining the rational behind it and providing clear examples — a must-read for anyone looking to dive deeper into this research area. What are these evals anyway?  is a high-level and comprehensive review of LLM evaluations, including the different categories of evaluations, their meaning, and even some very helpful examples from popular evals, very valuable information for approaching any paper across the LLMs domain and trying to decide what “being better” actually means. 
+
+📊 Visualization: choose the explanation that clicks 
+Some of this week`s visualizations focused on conveying the paper’s main mechanism and which hidden states contribute to the residual connection of each layer, suggesting an alternative to the paper’s figure2  and designing an interactive interface  that allows playing with diffrent configurations. Another suggestion was A better Figure 1 , tweaking its presentation to suggest a better first impression. Finally, A Better Figure 1(c)  suggests a revisualization of the evaluation comparision results, adding the dynamics of these results across scales. 
+
+🔬 Research: the missing control 
+The author background  helps us understand the paper is part of the authors’ current work towards perfecting residual connections (More recent work xHC ) as part of their overall research theme of improving LLM pretraining by optimizing aspects of the architecture design. The literature review  provides context that came up again and again in class as essential for understanding this paper. 
+
+This week’s critiques (1 , 2 , 3 , 4 ) while mostly positive emphsizing the impressive empirical gains and the succesfull effort to minimize the cost they come at, all boil down to the same question: is the mechanism nessecary or are the gains coming from somewhere else? Critique 1  praised the w/o convolution control in this context while the other critiques mentioned “Canon layers” that improve performance via a causal convolution before attention and before the MLP alone (Allen-Zhu, 2025), suggesting the authors conflated the local context bias from the convolutions with their multihead attention. Critique 4  provides a suggestion for a control to test this theory: “AttnRes plus a single causal convolution on the sources, one head. Add Vanilla plus Canon-A/C. If these match MSAR, the contribution is token mixing.” 
+
+The proposed follow-up  tests an asymmetric design using multi-stream retrieval for Attention sublayers and standard residual connectionss for the subsequent MLPs. The rational lies within the depth-wise attention maps visualizations from the paper appendix which show MLPs primarily rely on the immediate preceding sublayer anyway, this approach could drastically cut memory I/O overhead without sacrificing performance. 
+
+🔭 Scouting: depth scaling and more 
+The scouting posts (1 , 2 , 3 ) presented a few complementary directions as well as unrelated interesting developments. Recurrent Looped Transformer  and Skip a Layer or Loop It? Learning Program-of-Layers in LLMs  presented in scouting posts 1  and 2  both tackle dynamic scaling of LLM depth, perhaps suggesting an alternative solution to the residual dilution problem when increasing depth. 
+
+📣 Communication: from the article to a feed 
+The LinkedIn post  presents the rationale for adapting a familiar idea like multi-head attention to AttnRes. There is also a video explainer .
+
+
+--------------------------------------------------------------------------------
+## Key points of Multi Stream Attention (https://active-ai-reading.github.io/posts/2026/Key-points-week2/)
+
+The general rule 
+
+Using technical jargon might make your abstract shorter - but it’ll take twice as long to read.
+Start the paper (abstract, intro) giving the readers some context on the problem you are trying to solve and on what is the state of solutions today, and USE VISUALIZATIONS . 
+
+
+  
+    
+    
+    
+      
+        
+      
+    
+    
+   
+
+  
+    Relevant XKCD: xkcd #2501, Average Familiarity  by Randall Munroe (CC BY-NC 2.5). 
+  
+ 
+
+Reading the abstract, a reader with no sufficient context on the innovations in the field (like myself) will be lost quickly (after being attacked by “content-dependent retrieval” and “single-stream softmax attention” in the first sentence, and the first architecture figure in page 7). 
+
+After doing some catching up, I think the main points of the paper could be described like so: 
+
+1. Residual streams could be upgraded to be non-uniform with attention 
+This is not  a new contribution by the paper, but it is the main important context I was missing, and it’s one of the more interesting things I learned going over this paper.
+The credit for this idea (as far as I could tell) goes to Attention Residuals (AttnRes) (Kimi Team, 2026) , which builds on earlier ways of letting a layer read all previous layers directly (Huang et al., 2017; Pagliardini et al., 2024; Xiao et al., 2025) . 
+
+2. Attention over both depth AND tokens (/time) 
+A previous architecture - AttnRes - used attention on the residual stream of this same token. In this paper they expand this to both look across the different network layers as well as across each layer’s reaction to the previous tokens (here - up to 12 previous tokens). Another expansion of this idea is the use of multi-headed attention here.
+In this paper they use the convolution over the token history as the way to combine these. Here as well the idea isn’t novel (Mixture-of-Depths Attention attends over both tokens and earlier layers (Zhu et al., 2026) , and short convolutions over previous tokens appear in Primer and Canon layers (So et al., 2021; Allen-Zhu, 2025) ), but the use of convolutions for inter-token mixing in the depth attention is new as far as I could tell. 
+
+
+  
+    
+    
+    
+      
+        
+      
+    
+    
+   
+
+  
+    Figure 2c of the paper (CC BY 4.0): Block MSAR. 
+  
+ 
+
+3. We made it work properly on production-sized models 
+Maybe the biggest contribution of the paper, in my view, is showing how they combined the first two points and using clever parametrization and caching they made it work on a large scale model, showing improvements over both vanilla architecture and previous attempts that scale to large models (not the biggest, but 18B and 28B are respectable models and not a model organism (even though this is the MoE total parameter count, not active)).
+Caveat that should be stated here - this is a properly sized  model but the compute budget for training is much much smaller than that of a “proper” production size LLM. 
+
+How they could have done better 
+Maybe the paper isn’t aimed at outsiders, but as one trying to read it - bringing me “up to speed” wouldn’t have taken more than a few lines, written in simple english, and creating a more in depth view of their architectural suggestion (i.e figure 2, with a bit more focus on the architectural changes and most importantly - much earlier in the paper).
+Additionally, I thing the framing of attention over both depth (of the network) and over previous tokens jointly is more helpful (at least to me). 
+
+The main contribution of this paper are it’s results, which the paper presents in a very forward manner (abstract, first figure). They would be easier to understand given the context of the architectural changes.
+
+
+================================================================================
+# Week 1: Matryoshka Language Model Suites
+URL: https://active-ai-reading.github.io/papers/matryoshka-lm-suites/
+Authors: Nathan Godey, Yoav Artzi (2026)
+arXiv: https://arxiv.org/abs/2608.09703
+
+TL;DR: Releasing models in a suite with various scales has become standard. This paper suggests a nested architecture instead of separate training for each scale, providing gains in compute and memory.
+
+
+
+
+--------------------------------------------------------------------------------
+## Week 1 in one page: three models, one Matryoshka suite (https://active-ai-reading.github.io/posts/2026/week-1-matryoshka-collective-compilation/)
+
+Week 1’s collective reading of Matryoshka Language Model Suites , by Nathan Godey and Yoav Artzi.  
+
+The paper in three sentences 
+
+A conventional language-model suite trains models at different sizes separately; Matryoshka instead nests 500M, 1.5B, and 3B  models in shared Transformer blocks, with a deployable exit at each size. The paper reports 36% less suite-training compute  at near-parity benchmark accuracy, with joint training and online distillation from the largest exit to the smaller ones. In its evaluated 500M-draft/3B-verifier setting, the nested suite also improves speculative-decoding throughput by 14–26%  versus a separately trained pair, though several factors contribute to the gain. 
+
+What we made 
+
+✍️ Writing: making the claims intelligible 
+
+The writing contributions tackled different bottlenecks. The methods copyedit  clarifies that each block  has its own width and fresh embedding channels, while each sub-model  is the composition of blocks up to an exit. The introduction copyedit  works on the opening narrative. Three abstract rewrites approach accessibility from different directions: why suites matter , what the baselines are , and making technical terms accessible . The three points that matter  collects the headline takeaways: how the model suite is nested, what training costs are saved, and why this may help speculative decoding. 
+
+A recurring lesson is to explain what is being compared : 3.2B versus 5.2B is a reduction in total suite parameters, not the same number as 36% less training FLOPs; and the reported decoding gain compares particular draft–verifier implementations, not every possible speculative-decoding system. 
+
+🧠 Learning: distillation beyond this paper 
+
+The learning from reasoning traces  goes beyond this week’s model-suite paper to ask when a teacher’s intermediate reasoning steps  make a task easier for a small student to learn. That connection is worth exploring, but should not be confused with a result of Matryoshka itself, which distills next-token predictions rather than demonstrating chain-of-thought transfer. 
+
+📊 Visualization: choose the explanation that clicks 
+
+Several classmates drew different pictures of the same nested architecture . The diagrams highlight different aspects of the same mechanism: shared blocks, model exits, and the width-changing junction. 
+
+  
+
+Figure 1 — Independent suites versus nested exits  
+
+
+  
+ 
+
+independent-versus-nested overview : a direct comparison of three separate models with one shared nested suite.  
+
+  
+
+Figure 2 — Architecture, distillation, and efficiency at a glance  
+
+
+  
+ 
+
+five-panel core-ideas visualization : a denser view of the same mechanism and its reported savings.  
+
+  
+
+Figure 3 — Interactive model flows  
+
+
+   
+ 
+
+Select 500M, 1.5B, or 3B  inside the diagram to trace each model’s path. Open the interactive architecture at full size . Created for the class’s interactive model-flow and junction visualization .  
+
+  
+
+Figure 4 — Junction close-up  
+
+
+  
+ 
+
+The complementary static diagram from the interactive model-flow and junction visualization  shows how the hidden-width mismatch is resolved.  
+
+The same principle—show the trade-off, not just the mechanism —guided two redesigns of the paper’s architecture-search figure. The original uses ternary plots; the Figure 2 with readable layer counts  makes layer counts and possible hidden dimensions explicit, while the memory–FLOPs scatter redesign  switches to a memory-versus-FLOPs scatter plot. 
+
+  
+
+Figure 5 — Original paper architecture-search plot  
+
+
+  
+ 
+
+  
+
+Figure 6 — Annotated architecture-search plot  
+
+
+  
+ 
+
+Figure 6 makes the chosen (24, 10, 5)  layer split easier to read. Scalable SVG .  
+
+  
+
+Figure 7 — KV-cache memory versus FLOPs  
+
+
+  
+    
+   
+ 
+
+This static SVG was reconstructed from the memory–FLOPs scatter redesign ’s Chart.js data. Click the figure for the original interactive chart and its hover details.  These are theoretical resource estimates, not measured decoding-throughput curves.  
+
+🔬 Research: where the paper fits, what to challenge 
+
+The two literature reviews approach the surrounding ideas from complementary angles. The research foundations  maps speculative decoding, knowledge distillation, and elastic architectures. The historical and architectural connections  traces Matryoshka Representation Learning → MatFormer → this suite , including why a width- and depth-changing layer-prefix architecture matters for KV-cache use. Together, they help distinguish the paper’s integration of established ingredients  from the ingredients themselves. 
+
+Two author-background contributions connect the paper to the authors’ research interests  and the authors’ prior architectures : work on representations, architecture, training efficiency, and language-model bottlenecks. 
+
+The two critiques also emphasize different points. The critique on the central efficiency claim  asks whether distillation is essential and whether the paper’s central efficiency story could be framed more simply. The critique of inference comparisons and experimental scope  raises a more extensive list of experimental limitations, notably training duration, baseline selection, repeated runs and uncertainty, post-training, and whether better draft–verifier agreement comes from nesting or from distillation . The paper has partial distillation ablations, but it does not fully isolate those factors with a distilled independent  draft–verifier baseline. 
+
+The class’s follow-up proposals turn these limitations into possible research. follow-ups on training and inference efficiency  prioritizes longer training, fixed-batch and multi-draft decoding comparisons, train-big-then-prune, and draft optimization. follow-ups on interpretability and post-training  instead asks what the upper blocks add , whether their input channels can be interpreted, and how post-training affects smaller exits. 
+
+A classmate’s question to the authors  asked how much of the speculative-decoding throughput gain survives when the two systems use the same batch size . According to the student’s account of their reply, Matryoshka was 10–15% faster at matched batch sizes  in additional experiments on different hardware, rising to about 33%  when allowed its larger maximum batch. These are author-reported follow-up results , distinct from the paper’s original headline measurements; they suggest that both efficiency at a fixed batch and additional memory headroom matter. 
+
+💻 Coding: does a toy reproduce the pattern? 
+
+The toy reimplementation  trains three nested exits against independently trained toy Transformers with matched model sizes. It uses a small synthetic grammar with long-range dependencies: useful for probing the shape of the result , not for reproducing the paper’s 3B benchmark or measured speedups. 
+
+  
+
+Figure 8 — Nested versus independent models at toy scale  
+
+
+  
+ 
+
+The toy implementation’s validation-loss curves; these are not the paper’s production-scale results.  
+
+🔭 Scouting: two directions beyond the assigned paper 
+
+The newer distillation and decoding directions  surfaces recent work on on-policy distillation and parallel speculative decoding in looped models. The KL and cache-sharing questions  asks what forward versus reverse KL may do to student confidence and whether cross-model cache sharing  raises alignment concerns. Those concerns come from a different cache-sharing setup and should be investigated, not assumed to hold for Matryoshka’s exactly shared lower layers. 
+
+📣 Communication: from the article to a feed 
+
+The social-media versions  adapt the result for X, Bluesky, Mastodon and LinkedIn—a useful exercise in preserving the core comparison at different lengths. There is also a video explainer . 
+
+  
+
+Video 1 — Matryoshka Language Model Suites: class explainer  
+
+
+  
+    
+    Your browser does not support embedded video. Open the MP4 .
+   
+ 
+
+What we discussed in class 
+
+The live discussion focused especially on how speculative decoding actually works . A small draft model proposes tokens sequentially; a larger verifier can evaluate those already proposed  positions together in a causally masked pass. This is compatible with autoregressive language modeling: the verifier is evaluating known candidates, not magically generating unknown future tokens in parallel. 
+
+In Matryoshka, the draft and verifier share initial layers and the corresponding KV cache. Their joint training can also increase agreement, while shared memory may permit larger batches. As the critiques and follow-ups emphasize, the measured speedup combines these effects . A classmate’s reported exchange with the authors  provides additional fixed-batch evidence, while a comparison with independent models also trained through distillation  remains important for isolating distillation from architectural sharing. 
+
+All contributions at a glance 
+
+Visualizations:  Nested suite and junction  · Visualizing nested models  · Figure 2 with layer annotations  · A better Figure 2  · Visualizing core ideas . 
+
+Writing and explanations:  Methods copyedit  · Introduction copyedit  · Abstract rewrite A  · Abstract rewrite B  · Abstract rewrite C  · The points that matter  · Learning to learn: chain of thought . 
+
+Research and critique:  Critique A  · Critique B  · Follow-ups: efficiency  · Follow-ups: interpretability  · Literature review A  · Literature review B  · Authors’ paths A  · Authors’ paths B  · Question to the authors: matched batches . 
+
+Experiments and scouting:  Toy reimplementation  · Hidden gems: speculation and distillation  · Scouting: KV sharing and KL . 
+
+Communication:  Social posts  · Video explainer . 
+
+Source paper: Godey &amp; Artzi (2026), Matryoshka Language Model Suites .
+
+
+--------------------------------------------------------------------------------
+## The points that matter about Matryoshka suites. (https://active-ai-reading.github.io/posts/2026/week1-The-points-that-matter/)
+
+For key-points: list the 3 points most readers should leave with, where the paper currently says them, and how they could be emphasized better (title? figure 1? first sentence of the intro?). 
+
+Point 1 - The Matryoshka architecture and how it is built. 
+The main contribution of the paper is a new approach to creating language model suites. Instead of training multiple independent models of different sizes, the authors introduce the Matryoshka architecture, in which smaller sub-models are nested within larger ones, sharing parameters while retaining their own widths, depths, and the ability to be deployed independently. 
+
+In their experiments, the authors construct a suite of three models of increasing sizes (500M, 1.5B, and 3B parameters). The 1.5B model builds upon the 500M model by reusing its Transformer layers and adding new layers with additional parameters. Similarly, the 3B model contains the 1.5B model and extends it with further layers. This means that all three models are part of a single nested architecture, allowing them to be trained jointly in one training run, rather than training each model separately. 
+
+Where is this point currently emphasized? 
+
+The main idea is introduced in the abstract, which provides a clear and concise explanation of the nested architecture while also highlighting its advantages, such as reducing the total parameter count of the suite. 
+
+The introduction further develops this idea, particularly in the first paragraph of page 2, where the authors explain how larger models are built by adding parameters to smaller ones, rather than training each model independently. 
+
+Figure 1a also illustrates the nested architecture, showing the different sub-model sizes and their outputs. 
+
+Finally, Section 2 (Method) provides a more mathematical explanation of the architecture, introducing the parameter nesting relationship and the inter-model junction mechanism that allows sub-models with different hidden dimensions to be connected. 
+
+How could this point be emphasized better? 
+
+Although the abstract and introduction communicate the main idea effectively, I think Figure 1a could be improved to make the architecture easier to understand at first glance. 
+
+One possibility would be to show a side-by-side comparison between a traditional suite, consisting of three independent models, and a Matryoshka suite. The Matryoshka diagram could explicitly display the Transformer layers belonging to each sub-model, how their outputs are passed to the next stage, and where each sub-model produces its predictions. This would make the parameter sharing and nesting structure more intuitive. 
+
+Additionally, the explanation of the inter-model junction in Section 2 could be clearer about where the fresh input embeddings come from. In particular, the authors could explicitly state that these embeddings are obtained from the original input tokens using learned embedding parameters, and that they provide the additional dimensions needed by the next sub-model. A small diagram illustrating this process could make the mechanism easier to follow. 
+
+Point 2 - More efficient speculative decoding 
+
+Another important contribution of the paper is improving speculative decoding efficiency. Because the smaller sub-models (used as drafts) and the larger model (used as the verifier) share parameters and are part of the same architecture, they can be jointly trained using knowledge distillation. This encourages the draft and verifier to produce more similar predictions. 
+
+This improved agreement allows the verifier to accept more draft tokens, making text generation faster. Additionally, since the draft model is nested within the verifier, they can share their KV cache instead of maintaining separate caches, reducing memory overhead and redundant computation. Together, these advantages lead to higher throughput, with the authors reporting a 26% improvement compared to Vanilla speculative decoding in one experimental configuration. 
+
+Where is this point currently emphasized? 
+
+It is briefly mentionned in the abstract, where it is said that they improved the througput by 14-26%.
+Also in the introduction where they reference this improvement and in Section 2 where they go more into detail about how the shared parameters, the KV cache sharing and the improved agreement between draft and verifier improve speculative decoding efficiency. With Fig 4 and 5 that shows the improvements. 
+
+How could this point be emphasized better? 
+
+I think the graphs from Figure 4 really show well the improvement done in a good way, by showing the token-level agreement (Fig 4.c) and graphs in Fig 5 that represent the accepted length from the draft proposal with two different methods greedy and nucleus.
+Generally, I think the authors explained well how it improved speculative decoding and showed relevant figures.
+However, they could help the reader link between Figures 4 and 5 to understand more easily how improved agreement leads to higher acceptance rates and ultimately contributes to higher throughput. 
+
+Point 3 - More efficient training while maintaining performance 
+
+One other important contribution from this paper is that while training this Matryoshka suite they succeeded in maintaining the performance compared to models trained independently while reducing training costs by 36%.
+Because the sub-models are nested in the bigger models and share parameters, they can be trained at the same time in one pass instead of training each model separately.
+There is a difference in performance of a maximum of 0.5% for each model size in average benchmark accuracy. 
+
+Where is this point currently emphasized? 
+
+It is mentionned in the abstract, where they mentionned the 36% reduction in training compute while keeping the performance.
+There is also a graph in Figure 1b showing the 36% improvement, and in section 3 with table 2 and figure 3 that shows that they achieve almost the same perplexity and accuracy while needing less training compute. 
+
+How could this point be emphasized better? 
+
+I think the authors emphasized the contributions in a good way. With Figure 1.b showing us the 36% reduction in training compute while keeping same level validation perplexity. And on top of that, Table 2 and Figure 2 gives us evidence that Matryoshka achieves similar performance with less training compute. 
+
+The general rule 
+
+What rule did you apply that others could use in their own writing? (e.g. “Lead with the finding, not the method.”) 
+
+I think diving deep in the paper and really taking the time to read it and understand the most you can in the time given is 80% of the work, then going over what you noted to yourself during the reading to see what maybe seemed more important to you during reading.
+
+
+================================================================================
+# Week 0: Why Pretraining Fails to Share Cross-Lingual Knowledge
+URL: https://active-ai-reading.github.io/papers/cross-lingual-knowledge-pretraining/
+Authors: Adam Gaber, Uriel Dolev, Elisabeth Fittschen, Bobby Cheng, Yuval Marton, Leshem Choshen (2026)
+arXiv: https://arxiv.org/abs/2609.19291
+
+TL;DR: Bilingual LLMs learn the same fact twice, once per language, and the cause is largely tokenization: two copies of English with disjoint token IDs already fail to share knowledge. Mapping Arabic words into English tokens (word-wise translation) makes knowledge transfer 14× better.
+We read this paper together in the first class. Every post below was written as an example  of what a task can look like, so you can copy its structure (and see how citations, figures, charts and code work on this site).
+
+
+
+
+--------------------------------------------------------------------------------
+## Week 0 in one page: tokens keep knowledge apart (https://active-ai-reading.github.io/posts/2026/week-1-in-one-page/)
+
+Figure 1 of the paper (CC BY 4.0). Left: knowledge transfer (CLeq) for English–Arabic models under different methods. Right: English perplexity. 
+  
+ 
+
+The paper in three sentences 
+
+LLMs that learn a fact in one language mostly don’t know it in another, and Gaber et al. show this starts during pretraining (Gaber et al., 2026) . Their cleanest experiment trains on two identical copies of English that differ only in token IDs, and finds the copies share essentially no knowledge. Mapping Arabic word by word into English tokens raises transfer 14×, but only when the mapping preserves meaning. 
+
+What we wrote 
+
+✍️ Writing.  The abstract buries its best result in sentence six; our rewrite  leads with it and puts numbers up front. Three things to remember  checks whether the abstract, Figure 1 and the intro actually deliver the main points (the most original one, clone languages, is missing from Figure 1). 
+
+🧠 Learning.  Fictive facts  explains the trick that makes the whole paper possible: invent facts so you know exactly how often the model saw them. 
+
+📊 Visualization.  A better Figure 2  plots the appendix’s soft-mapping sweep as curves, revealing that natural languages need far more embedding sharing than clones before knowledge flows. The core idea in one picture  draws the three setups token by token. 
+
+🔬 Research.  The critique : accept, with a clean diagnosis but framing stronger than the evidence. The literature map  places it among cloned-language studies, fictive-fact injection, and the vocabulary-overlap debate. Five follow-ups  range from a weekend simulation to a thesis chapter. 
+
+💻 Coding.  Reimplementing CLeq  simulates the metric with a known answer: exact at 0% and 100%, generous in between, about ±2 points of noise per run. 
+
+📣 Communication.  The paper in four feeds : ready-to-post versions for X, Bluesky, Mastodon and LinkedIn. 
+
+What we argued about in class 
+
+(Fill in after class: the disagreements are the most interesting part.)  
+
+
+  Is “disjoint tokens are sufficient” the same as “disjoint tokens are the cause”? 
+  Should Figure 1 show the diagnosis or the fix? 
+  How literally should we read a CLeq of 12.6%?
+
+
+--------------------------------------------------------------------------------
+## Three things to remember, and where the paper hides them (https://active-ai-reading.github.io/posts/2026/three-things-to-remember/)
+
+Most readers will skim the abstract, look at Figure 1, and maybe read the intro. So the question for this task is: what should they leave with, and do those places deliver it?  
+
+The three points 
+
+1. A model that learns a fact in one language mostly does not know it in the other, and this starts in pretraining. 
+One exposure in Arabic is worth about 1% of one in English for recalling a fact in English (CLeq = 0.9% at 360M, 5.9% at 7B). Standard fixes (code-switching, activation alignment) stay below 3%. 
+
+2. Disjoint tokens alone are enough to cause it. 
+Two identical  copies of English, differing only in token IDs, share nothing (CLeq = −2.6%, and −0.1% even when both copies see the same text). The models learn matching structures in both embedding spaces but never connect them. 
+
+3. Sharing tokens helps, but only if the shared tokens mean the same thing. 
+Writing Arabic word by word in English tokens raises CLeq to 12.6%. Shuffling the dictionary (shared tokens, wrong meanings) drops it to 3.0%, and transliteration alone to −0.3%. 
+
+Where they currently live 
+
+
+  
+    
+      Point 
+      Abstract 
+      Figure 1 
+      Intro 
+     
+   
+  
+    
+      1. It starts in pretraining 
+      ✓ (no numbers) 
+      ✓ (left panel, baseline bar) 
+      ✓ 
+     
+    
+      2. Disjoint tokens suffice 
+      ✓ (sentence 6) 
+      ✗ 
+      ✓ (bold) 
+     
+    
+      3. Meanings, not just tokens 
+      ✗ 
+      ✗ 
+      ✗ 
+     
+   
+ 
+
+Point 2 is the paper’s most original result, but Figure 1 is about point 3’s intervention (WWT) , not about the cause. And point 3’s “meaning matters” half appears only in Section 6.4. 
+
+Suggestions 
+
+
+  Make Figure 1 tell the causal story.  Left: CLeq for En–Ar baseline, En₁–En₂ (clone), and En–WWT-Ar side by side. That one panel says “natural pairs fail, identical clones fail too, merging tokens helps”. The perplexity panel can move to Section 6. 
+  Add the controls to the WWT bar chart.  A bar for “shuffled dictionary (3.0%)” and “transliteration (−0.3%)” next to WWT (12.6%) makes point 3 visible at a glance. 
+  Put a number in the first paragraph.  “Exposure in a second language is worth about 1% of a native one” is memorable in a way “surprisingly limited transfer” is not. 
+  Say what CLeq is in one human sentence wherever it first appears in a caption.  Figure 1’s caption says it “measures cross-lingual knowledge learning efficiency”, which a skimmer can’t decode.
+
+
