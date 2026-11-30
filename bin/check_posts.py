@@ -35,6 +35,10 @@ def post_problems(text, papers, tasks):
     return out
 
 
+WARN_ASSET_BYTES = 25 * 1024 * 1024  # 25 MiB: emit a non-blocking GitHub Actions warning
+MAX_ASSET_BYTES = 50 * 1024 * 1024   # 50 MiB: fail before bloating git history toward GitHub's 100 MB limit
+
+
 def main():
     papers = {p.stem for p in (ROOT / "_papers").glob("*.md")}
     roles = yaml.safe_load((ROOT / "_data" / "roles.yml").read_text(encoding="utf-8"))
@@ -66,6 +70,21 @@ def main():
         else:
             print(f"_posts/{path.name}: filename must start with YYYY-MM-DD- (e.g. 2026-11-18-{path.name}) or the site skips it")
             found += 1
+
+    assets_dir = ROOT / "assets"
+    if assets_dir.exists():
+        for asset in sorted(assets_dir.rglob("*")):
+            if not asset.is_file():
+                continue
+            size = asset.stat().st_size
+            rel = asset.relative_to(ROOT).as_posix()
+            mb = size / (1024 * 1024)
+            if size > MAX_ASSET_BYTES:
+                print(f"::error file={rel}::{rel} is {mb:.1f} MiB (> 50 MiB limit). Compress it or host large videos/datasets externally (YouTube / GitHub Releases).")
+                found += 1
+            elif size > WARN_ASSET_BYTES:
+                print(f"::warning file={rel}::{rel} is {mb:.1f} MiB (> 25 MiB). Consider compressing or hosting large videos/datasets externally so git clone stays fast.")
+
     return 1 if found else 0
 
 
