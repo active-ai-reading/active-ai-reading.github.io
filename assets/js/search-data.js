@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-extras-muon-adamw-finetuning-gap-y6tf",
+        
+          title: "📣 Muon vs AdamW after fine-tuning: poster — Muon vs AdamW after fine-tuning...",
+        
+        description: "Communicate to the world Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap gilk717 Gil Karin Communicating the core ideas of Muon vs AdamW after fine-tuning.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/extras-muon-adamw-finetuning-gap-y6tf/";
+          
+        },
+      },{
         id: "post-posts-2026-reimplement-muon-adamw-finetuning-gap-30uc",
         
           title: "💻 Reimplementing the margin-to-spread ratio of GD and Muon — Muon vs AdamW after fine-tuning...",
