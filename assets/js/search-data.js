@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-hidden-gems-muon-adamw-finetuning-gap",
+        
+          title: "🔭 Optimizer gains that do not survive the next stage: three recent... — Muon vs AdamW after fine-tuning...",
+        
+        description: "Paper scouting Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap Tomeratia Tomer Atia Three November 2026 papers that, like this week's, find that what an optimizer buys you in pretraining can vanish or flip later.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/hidden-gems-muon-adamw-finetuning-gap/";
+          
+        },
+      },{
         id: "post-posts-2026-extras-muon-adamw-finetuning-gap-y6tf",
         
           title: "📣 Muon vs AdamW after fine-tuning: poster — Muon vs AdamW after fine-tuning...",
