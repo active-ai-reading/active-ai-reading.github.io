@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-reimplement-muon-adamw-finetuning-gap-dw9i",
+        
+          title: "💻 Reimplementing MSR experiment — Muon vs AdamW after fine-tuning...",
+        
+        description: "Coding Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap ohad-agadi ohad A simpliefied associative-memory experiment reproduces the results of the paper.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/reimplement-muon-adamw-finetuning-gap-dw9i/";
+          
+        },
+      },{
         id: "post-posts-2026-hidden-gems-muon-adamw-finetuning-gap",
         
           title: "🔭 Optimizer gains that do not survive the next stage: three recent... — Muon vs AdamW after fine-tuning...",
