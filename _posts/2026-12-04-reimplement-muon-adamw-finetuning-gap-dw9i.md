@@ -20,7 +20,7 @@ for i, alpha in enumerate(levels):
         curves[name][i] += retention / repeats
 ```
 
-Full code: <link>
+Full code: <https://github.com/active-ai-reading/active-ai-reading.github.io/blob/a88552498617df05ee110a179c25f8c1f1c2584f/assets/code/msr-experiment/exp.py#L1>
 
 ## Results
 
