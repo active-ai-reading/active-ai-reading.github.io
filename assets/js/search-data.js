@@ -298,6 +298,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-compile-llm-jepa-k9fk",
+        
+          title: "📣 Week 6 in one page: LLM-JEPA — LLM-JEPA",
+        
+        description: "Communicate to the world LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures Reuvenspitz How LLM-JEPA works, what it might be learning, and a reproduction in which the regex gain disappears once the baseline learns to stop.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/compile-llm-jepa-k9fk/";
+          
+        },
+      },{
         id: "post-posts-2026-abstract-llm-jepa-7vhf",
         
           title: "✍️ Rewriting the abstract of LLM-JEPA — LLM-JEPA",

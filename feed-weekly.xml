@@ -4,9 +4,9 @@
   <subtitle>One weekly digest per AI paper read by the class: critiques, rewritten sections, redrawn figures, and code.</subtitle>
   <link href="https://active-ai-reading.github.io/feed-weekly.xml" rel="self" type="application/atom+xml"/>
   <link href="https://active-ai-reading.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-04T09:20:06+00:00</updated>
+  <updated>2026-12-04T13:33:44+00:00</updated>
   <id>https://active-ai-reading.github.io/</id><entry>
-    <title>Week 6: LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures (22 class posts)</title>
+    <title>Week 6: LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures (23 class posts)</title>
     <link href="https://active-ai-reading.github.io/papers/llm-jepa/" rel="alternate" type="text/html"/>
     <id>https://active-ai-reading.github.io/papers/llm-jepa/</id>
     <published>2026-11-29T12:00:00+00:00</published>
@@ -14,8 +14,9 @@
     <author><name>Active AI Reading</name></author>
     <content type="html">&lt;p&gt;&lt;strong&gt;Authors:&lt;/strong&gt; Hai Huang, Yann LeCun, Randall Balestriero (2025)&lt;/p&gt;
             
+            &lt;p&gt;&lt;strong&gt;Start here (5-min weekly synthesis):&lt;/strong&gt; &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/compile-llm-jepa-k9fk/&quot;&gt;Week 6 in one page: LLM-JEPA&lt;/a&gt;&lt;/p&gt;
             
-            &lt;p&gt;&lt;strong&gt;Class contributions (22):&lt;/strong&gt;&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Class contributions (23):&lt;/strong&gt;&lt;/p&gt;
             &lt;ul&gt;
               &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/reimplement-llm-jepa-eos/&quot;&gt;LLM-JEPA&amp;#39;s doesn&amp;#39;t know when to stop&lt;/a&gt; — I reran the official code to read its hidden JEPA positions with a logit lens. The regex gain comes mostly from the baseline not stopping, because the official code never trains the end-of-turn token. Training it lets plain fine-tuning catch up.&lt;/li&gt;
               &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/teach-llm-jepa-Representation_Collapse/&quot;&gt;Representation Collapse: When a Perfect Loss Means a Useless Model&lt;/a&gt; — Understanding why learning in embedding space can lead to trivial solutions and how modern self-supervised learning methods prevent them.&lt;/li&gt;
@@ -31,6 +32,7 @@
               &lt;li&gt;[Writing] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/copyedit-llm-jepa-9ucd/&quot;&gt;Rewriting the abstract of LLM-JEPA&lt;/a&gt; — The abstract spends five sentences clearing its throat before telling you what it did — here&amp;#39;s a version that leads with the finding, the mechanism, and a number.&lt;/li&gt;
               &lt;li&gt;[Writing] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/abstract-llm-jepa-roey-magen/&quot;&gt;Making the LLM-JEPA abstract clearer&lt;/a&gt; — Introduce JEPA, make its application to language concrete, and clarify what the experiments show.&lt;/li&gt;
               &lt;li&gt;[Writing] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/week-6-copyedit-section-3-1/&quot;&gt;Copyediting LLM-JEPA&amp;#39;s 3.1 section&lt;/a&gt; — Simpler explanation of the LLM-JEPA main points&lt;/li&gt;
+              &lt;li&gt;[Communicate to the world] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/compile-llm-jepa-k9fk/&quot;&gt;Week 6 in one page: LLM-JEPA&lt;/a&gt; — How LLM-JEPA works, what it might be learning, and a reproduction in which the regex gain disappears once the baseline learns to stop.&lt;/li&gt;
               &lt;li&gt;[Writing] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/abstract-llm-jepa-7vhf/&quot;&gt;Rewriting the abstract of LLM-JEPA&lt;/a&gt; — What I changed and why The original abstract was good overall and conveyed the main message clearly. I added a brief explanation...&lt;/li&gt;
               &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/reimplement-llm-jepa-figure-3/&quot;&gt;Does learning to write a regex also align its embedding?&lt;/a&gt; — A CPU reimplementation of Figure 3’s training-loss comparison on NL-RX-SYNTH.&lt;/li&gt;
               &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/trending-llm-jepa-zu30/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — two papers ont the use of hidden representation on the training.&lt;/li&gt;
