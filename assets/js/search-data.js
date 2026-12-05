@@ -70,6 +70,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-critique-muon-adamw-finetuning-gap-4r7v",
+        
+          title: "🔬 Critique of Muon vs AdamW after fine-tuning — Muon vs AdamW after fine-tuning...",
+        
+        description: "Research skills Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap TalSokolov Tal Sokolov Extensive empirical evidence that Muon's pretraining advantage reverses at fine-tuning, but the GD-based theory might not fully explain the gap.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/critique-muon-adamw-finetuning-gap-4r7v/";
+          
+        },
+      },{
         id: "post-posts-2026-reimplement-muon-adamw-finetuning-gap-dw9i",
         
           title: "💻 Reimplementing MSR experiment — Muon vs AdamW after fine-tuning...",
