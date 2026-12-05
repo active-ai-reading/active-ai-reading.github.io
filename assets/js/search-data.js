@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-trending-muon-adamw-finetuning-gap-7dsq",
+        
+          title: "🔭 When does Muon have the edge? — Muon vs AdamW after fine-tuning...",
+        
+        description: "Paper scouting Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap deamir Amir Deitch Two recent papers look at why Muon can speed up pretraining and how a Muon variant performs during fine-tuning.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/trending-muon-adamw-finetuning-gap-7dsq/";
+          
+        },
+      },{
         id: "post-posts-2026-reimplement-muon-adamw-finetuning-gap-4d-golombi",
         
           title: "💻 Reimplementing Figure 4d: One-step margin-to-spread ratio — Muon vs AdamW after fine-tuning...",
