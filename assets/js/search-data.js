@@ -94,6 +94,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-week-7-muon-all-learning",
+        
+          title: "🧠 Discarding the low singular values to improve Muon's speed — Muon vs AdamW after fine-tuning...",
+        
+        description: "Learning to learn Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap shachar731945 Shahar Avni Muon scales even tiny singular values to one. Preserving only the larger ones can reduce computation while preserving performance.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/week-7-muon-all-learning/";
+          
+        },
+      },{
         id: "post-posts-2026-extras-muon-adamw-finetuning-gap-y6tf",
         
           title: "📣 Muon vs AdamW after fine-tuning: poster — Muon vs AdamW after fine-tuning...",
