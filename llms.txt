@@ -218,6 +218,7 @@ Authors: Hai Huang, Yann LeCun, Randall Balestriero (2025)
 Authors: Catherine Li, Jingchu Gai, Andrej Risteski, Jacob Mitchell Springer, Aditi Raghunathan (2026)
 Overview: Tentative for week 7: that day (13 Dec) has a guest lecture on visualization, so this paper might be postponed. Background: what Muon and Adam are doing The paper treats Muon as a given. To understand why the two optimizers end up so different, read...
 
+- [Reimplementing Figure 4d: One-step margin-to-spread ratio](https://active-ai-reading.github.io/posts/2026/reimplement-muon-adamw-finetuning-gap-4d-golombi/) (Coding): Reproduced the crossover from Muon to gradient descent. All 20 seeds favored Muon at four facts per dimension and gradient descent at five.
 - [Reimplementing MSR experiment](https://active-ai-reading.github.io/posts/2026/reimplement-muon-adamw-finetuning-gap-dw9i/) (Coding): A simpliefied associative-memory experiment reproduces the results of the paper.
 - [Optimizer gains that do not survive the next stage: three recent papers nobody is sharing](https://active-ai-reading.github.io/posts/2026/hidden-gems-muon-adamw-finetuning-gap/) (Paper scouting): Three November 2026 papers that, like this week's, find that what an optimizer buys you in pretraining can vanish or flip later.
 - [Muon vs AdamW after fine-tuning: poster](https://active-ai-reading.github.io/posts/2026/extras-muon-adamw-finetuning-gap-y6tf/) (Communicate to the world): Communicating the core ideas of Muon vs AdamW after fine-tuning.

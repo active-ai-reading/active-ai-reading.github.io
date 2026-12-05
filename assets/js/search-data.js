@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-reimplement-muon-adamw-finetuning-gap-4d-golombi",
+        
+          title: "💻 Reimplementing Figure 4d: One-step margin-to-spread ratio — Muon vs AdamW after fine-tuning...",
+        
+        description: "Coding Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap golombi Reproduced the crossover from Muon to gradient descent. All 20 seeds favored Muon at four facts per dimension and gradient descent at five.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/reimplement-muon-adamw-finetuning-gap-4d-golombi/";
+          
+        },
+      },{
         id: "post-posts-2026-reimplement-muon-adamw-finetuning-gap-dw9i",
         
           title: "💻 Reimplementing MSR experiment — Muon vs AdamW after fine-tuning...",
