@@ -70,6 +70,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-authors-path-muon-adamw-finetuning-gap-yak0v",
+        
+          title: "🔬 The authors' path: pretraining for post-training — Muon vs AdamW after fine-tuning...",
+        
+        description: "Research skills Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap yak0v How the Muon-AdamW paper continues a line of work from Aditi Raghunathan's group at CMU on why the best pretrained model is not always the easiest one to fine-tune.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/authors-path-muon-adamw-finetuning-gap-yak0v/";
+          
+        },
+      },{
         id: "post-posts-2026-trending-muon-adamw-finetuning-gap-7dsq",
         
           title: "🔭 When does Muon have the edge? — Muon vs AdamW after fine-tuning...",
