@@ -1394,7 +1394,7 @@ ninja.data = [{
         
           title: "📊 Visualizing Core ideas — Recurrent-depth latent reasoning",
         
-        description: "Visualization Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach gilk717 Gil Karin Visualizing how recurrent depth scales test-time compute in latent space without generating extra output tokens.",
+        description: "Visualization Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach achi-or Achi-Or Visualizing how recurrent depth scales test-time compute in latent space without generating extra output tokens.",
         section: "Posts",
         handler: () => {
           
