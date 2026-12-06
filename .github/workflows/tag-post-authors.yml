@@ -1,0 +1,25 @@
+name: Tag post authors
+
+# A comment under a post opens a Discussions thread that notifies no one. On the first comment
+# from someone other than the post's author, bin/tag_post_authors.py mentions the authors once,
+# which notifies them and subscribes them to the rest of the thread.
+on:
+  discussion_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  discussions: write
+
+jobs:
+  tag:
+    if: github.event.discussion.category.name == 'Announcements'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 bin/tag_post_authors.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCUSSION_ID: ${{ github.event.discussion.node_id }}
+          DISCUSSION_TITLE: ${{ github.event.discussion.title }}
+          COMMENTER: ${{ github.event.comment.user.login }}
