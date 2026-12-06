@@ -19,6 +19,15 @@ Yours to write. Some questions to start from:
 
 ## Critique
 
+A critique is a review, so it helps to read the paper as different reviewers would. The [paper-sharpener](https://github.com/borgr/paper-sharpener) reviews every paper through three readers, a senior researcher from an adjacent area, a researcher from the same subfield and a PhD student, and pays most attention to where they disagree.
+
+- **Confusion that only the outsider or the junior reader reports is almost always real.** Experienced readers fill gaps from what they already know. The paper should not rely on that.
+- **A missing baseline that only the insider notices still matters.** The others' silence means they do not know the landscape, not that the baseline is unnecessary.
+- **"Not novel" next to "technically sound" usually means correct but incremental.** The interesting question is then whether better positioning could save it.
+- **"Important problem" next to "weak experiments" means the right idea needs more rigorous evidence.** That is usually fixable, so say what evidence would do it.
+
+Whatever you claim about the paper should also be checkable. Point to the section, table or figure, and where you can, say what experiment would settle the doubt.
+
 ## Literature Review
 
 - **The goal.** A literature review serves the paper it reviews. It explains the concepts the paper rests on, shows where the paper departs from earlier work, and shows what it builds on.

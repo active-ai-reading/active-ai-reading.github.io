@@ -16,6 +16,15 @@ Yours to write. Some questions to start from:
 <!-- Add sections with ## and ### headings; the contents sidebar builds itself from them.
      Mid-semester we reread this guide as a newcomer would and cut it back to what helps. -->
 
+## Principles that make a figure work
+
+From the graphics section of the [paper-sharpener writing guide](https://github.com/borgr/paper-sharpener/blob/main/skills/paper-review/references/writing-guide.md).
+
+- **Saliency should equal importance.** Name the largest, highest-contrast and most central element of your figure. If it is not the message, the figure is pointing the reader at the wrong thing. Keep everything else boringly the same, because when too much stands out nothing is remembered.
+- **Imagine the path the eye makes.** Count how many places the eye has to visit to get the message and how far apart they are. Put related things next to each other, and remove whatever adds a stop without adding information.
+- **Pop-up is best, easy is second, slow is worthless.** The best message is visible in one second, before the reader starts thinking about the figure. If it cannot pop up, it should at least be fast.
+- **A figure should stand on its own.** Readers jump to figures first. Start the caption with the claim the figure makes ("Training helps"), use full words instead of variable names, and avoid terms defined only in the text.
+
 ## How to spot a good/bad visualization?
 
 ### Bad Figure tell: Requires effort from the reader
