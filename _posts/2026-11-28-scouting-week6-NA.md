@@ -2,7 +2,7 @@
 title: "Interesting papers that came out 3 days ago!"
 description: "AI agents beat the experts at research, AI ghost-reviewers get caught, and LLMs learn to tidy up their own memory."
 paper: llm-jepa # the upcoming meeting's paper (from _papers/), or delete the line
-task: trending # trending | hidden-gems
+task: hidden-gems # trending | hidden-gems
 by: [NathanAdda]
 ---
 

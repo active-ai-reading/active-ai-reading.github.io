@@ -2,7 +2,7 @@
 title: "Papers worth knowing this week"
 description: "Five recent papers on forgetting during finetuning, each answering a different part of the question this week's paper raises: when is lost knowledge really gone?"
 paper: spurious-forgetting
-task: hidden-gems
+task: trending
 by: [EylonKrause]
 ---
 

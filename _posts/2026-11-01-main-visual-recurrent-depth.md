@@ -4,7 +4,7 @@ description: "Visualizing how recurrent depth scales test-time compute in latent
 paper: recurrent-depth-latent-reasoning
 role: visualization
 task: key-visual
-by: [gilk717]
+by: [achi-or]
 ---
 
 ## Core idea
