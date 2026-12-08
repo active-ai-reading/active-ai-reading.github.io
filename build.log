@@ -339,6 +339,12 @@ Terser: Minifying /home/runner/work/active-ai-reading.github.io/active-ai-readin
        Imagemagick: Adding static file /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/msar-scaling-redesign-chenshani-droid/msar_small_multiples_slopegraph-800.webp
        Imagemagick: Generating image "/home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/msar-scaling-redesign-chenshani-droid/msar_small_multiples_slopegraph-1400.webp"
        Imagemagick: Adding static file /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/msar-scaling-redesign-chenshani-droid/msar_small_multiples_slopegraph-1400.webp
+       Imagemagick: Generating image "/home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/muon-figure-4/fig4-original-480.webp"
+       Imagemagick: Adding static file /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/muon-figure-4/fig4-original-480.webp
+       Imagemagick: Generating image "/home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/muon-figure-4/fig4-original-800.webp"
+       Imagemagick: Adding static file /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/muon-figure-4/fig4-original-800.webp
+       Imagemagick: Generating image "/home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/muon-figure-4/fig4-original-1400.webp"
+       Imagemagick: Adding static file /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/muon-figure-4/fig4-original-1400.webp
        Imagemagick: Generating image "/home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/recurrent-depth-exit-and-trajectories/answer_if_stopped_at_trip-480.webp"
        Imagemagick: Adding static file /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/recurrent-depth-exit-and-trajectories/answer_if_stopped_at_trip-480.webp
        Imagemagick: Generating image "/home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/posts/recurrent-depth-exit-and-trajectories/answer_if_stopped_at_trip-800.webp"
@@ -549,7 +555,7 @@ Terser: Minifying /home/runner/work/active-ai-reading.github.io/active-ai-readin
        Imagemagick: Adding static file /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/tokenization_comparison-800.webp
        Imagemagick: Generating image "/home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/tokenization_comparison-1400.webp"
        Imagemagick: Adding static file /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site/assets/img/tokenization_comparison-1400.webp
-       Imagemagick: Generated 255 file(s)
+       Imagemagick: Generated 258 file(s)
          AutoPages: Disabled/Not configured in site.config.
 [33m        Pagination: Is enabled, but I couldn't find any pagination page. Skipping pagination. Pages must have 'pagination: enabled: true' in their front-matter for pagination to work.[0m
         Pagination: Complete, processed pagination page(s)
@@ -672,14 +678,14 @@ More info and automated migrator: https://sass-lang.com/d/import
     /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/assets/css/main.scss 21:3                   root stylesheet
 WARNING: 41 repetitive deprecation warnings omitted.
 Run in verbose mode to see all warnings.
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261206-3361-ujvh8p.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261208-3346-obaq5z.ipynb to html
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/nbconvert/filters/highlight.py:71: UserWarning: IPython3 lexer unavailable, falling back on Python 3
   return _pygments_highlight(
 [NbConvertApp] WARNING | Alternative text is missing on 1 image(s).
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261206-3361-i23opu.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261208-3346-frct98.ipynb to html
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/nbconvert/filters/highlight.py:71: UserWarning: IPython3 lexer unavailable, falling back on Python 3
   return _pygments_highlight(
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261206-3361-osdh4e.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261208-3346-l8b8cz.ipynb to html
 [NbConvertApp] WARNING | Alternative text is missing on 1 image(s).
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261206-3361-npab88.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261208-3346-6hhh5u.ipynb to html
 [NbConvertApp] WARNING | Alternative text is missing on 1 image(s).

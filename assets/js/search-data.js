@@ -58,15 +58,15 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
-        id: "post-posts-2026-social-muon-adamw-finetuning-gap-idoravid",
+        id: "post-posts-2026-redo-graph-muon-adamw-finetuning-gap-idoravid",
         
-          title: "📣 Muon vs AdamW in a thread — Muon vs AdamW after fine-tuning...",
+          title: "📊 A better Figure 4 — Muon vs AdamW after fine-tuning...",
         
-        description: "Communicate to the world Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap IdoRavid Ido Ravid Social media posts for Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap.",
+        description: "Visualization Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap IdoRavid Ido Ravid Putting GD and Muon on one ratio scale shows where each measure flips, and that they don't flip together.",
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/posts/2026/social-muon-adamw-finetuning-gap-idoravid/";
+            window.location.href = "/posts/2026/redo-graph-muon-adamw-finetuning-gap-idoravid/";
           
         },
       },{
