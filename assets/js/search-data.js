@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-literature-muon-adamw-finetuning-gap-ac59",
+        
+          title: "🔬 Literature review of Muon vs AdamW after fine-tuning — Muon vs AdamW after fine-tuning...",
+        
+        description: "Research skills Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap matan2001 4 cruical topics that precced the article",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/literature-muon-adamw-finetuning-gap-ac59/";
+          
+        },
+      },{
         id: "post-posts-2026-redo-graph-muon-adamw-finetuning-gap-idoravid",
         
           title: "📊 A better Figure 4 — Muon vs AdamW after fine-tuning...",
