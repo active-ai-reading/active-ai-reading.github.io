@@ -62,7 +62,7 @@ ninja.data = [{
         
           title: "🔬 Literature review of Muon vs AdamW after fine-tuning — Muon vs AdamW after fine-tuning...",
         
-        description: "Research skills Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap matan2001 4 cruical topics that precced the article",
+        description: "Research skills Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap matan2001 4 crucial topics that precede the article",
         section: "Posts",
         handler: () => {
           

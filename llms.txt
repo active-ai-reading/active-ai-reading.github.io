@@ -218,7 +218,7 @@ Authors: Hai Huang, Yann LeCun, Randall Balestriero (2025)
 Authors: Catherine Li, Jingchu Gai, Andrej Risteski, Jacob Mitchell Springer, Aditi Raghunathan (2026)
 Overview: Tentative for week 7: that day (13 Dec) has a guest lecture on visualization, so this paper might be postponed. Background: what Muon and Adam are doing The paper treats Muon as a given. To understand why the two optimizers end up so different, read...
 
-- [Literature review of Muon vs AdamW after fine-tuning](https://active-ai-reading.github.io/posts/2026/literature-muon-adamw-finetuning-gap-ac59/) (Research skills): 4 cruical topics that precced the article
+- [Literature review of Muon vs AdamW after fine-tuning](https://active-ai-reading.github.io/posts/2026/literature-muon-adamw-finetuning-gap-ac59/) (Research skills): 4 crucial topics that precede the article
 - [A better Figure 4](https://active-ai-reading.github.io/posts/2026/redo-graph-muon-adamw-finetuning-gap-idoravid/) (Visualization): Putting GD and Muon on one ratio scale shows where each measure flips, and that they don't flip together.
 - [The authors' path: pretraining for post-training](https://active-ai-reading.github.io/posts/2026/authors-path-muon-adamw-finetuning-gap-yak0v/) (Research skills): How the Muon-AdamW paper continues a line of work from Aditi Raghunathan's group at CMU on why the best pretrained model is not always the easiest one to fine-tune.
 - [When does Muon have the edge?](https://active-ai-reading.github.io/posts/2026/trending-muon-adamw-finetuning-gap-7dsq/) (Paper scouting): Two recent papers look at why Muon can speed up pretraining and how a Muon variant performs during fine-tuning.
