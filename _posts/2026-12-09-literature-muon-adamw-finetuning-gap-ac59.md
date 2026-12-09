@@ -1,6 +1,6 @@
 ---
 title: "Literature review of Muon vs AdamW after fine-tuning"
-description: 4 cruical topics that precced the article
+description: 4 crucial topics that precede the article
 paper: muon-adamw-finetuning-gap
 task: literature
 by: [matan2001]
