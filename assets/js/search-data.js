@@ -82,6 +82,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-reducing-forgetting-in-muon-through-momentum-reset",
+        
+          title: "🧠 Reducing Forgetting in Muon Through Momentum Reset — Muon vs AdamW after fine-tuning...",
+        
+        description: "Learning to learn Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap NettaShemesh103 Netta Shemesh How Muon's stale momentum contributes to forgetting and why a simple momentum reset can help preserve previously learned knowledge.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/Reducing-Forgetting-in-Muon-Through-Momentum-Reset/";
+          
+        },
+      },{
         id: "post-posts-2026-extras-muon-adamw-finetuning-gap-3ruu",
         
           title: "📣 Muon vs AdamW after fine-tuning: poster — Muon vs AdamW after fine-tuning...",
