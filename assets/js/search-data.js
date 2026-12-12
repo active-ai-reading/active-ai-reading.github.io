@@ -70,6 +70,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-figure-2-redrawn",
+        
+          title: "📊 A better Figure 2: bigger models hand the win to AdamW... — Muon vs AdamW after fine-tuning...",
+        
+        description: "Visualization Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap liadber Liad Bercovitch One chart that shows at a glance what the four original panels say together.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/figure-2-redrawn/";
+          
+        },
+      },{
         id: "post-posts-2026-extras-muon-adamw-finetuning-gap-adam-gabet",
         
           title: "📣 Muon vs AdamW Explainer Video — Muon vs AdamW after fine-tuning...",
