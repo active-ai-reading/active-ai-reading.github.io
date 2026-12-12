@@ -74,7 +74,7 @@ ninja.data = [{
         
           title: "✍️ When AdamW overtakes Muon after fine-tuning — Muon vs AdamW after fine-tuning...",
         
-        description: "Writing Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap yakovafgin Yakov Levi Afgin A rewritten abstract that opens with the reversal and shows how model size shifts the crossover.",
+        description: "Writing Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap yakovafgin Yakov Levi Afgin How much pretraining data does it take for AdamW to overtake Muon?",
         section: "Posts",
         handler: () => {
           
