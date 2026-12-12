@@ -1,7 +1,7 @@
 ---
 title: "follow-ups of Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap"
 description: One sentence summary of your take.
-paper: muon-adamw-fintuning-gap
+paper: muon-adamw-finetuning-gap
 task: followups # critique | literature | followups | authors
 by: achi-or
 ---
