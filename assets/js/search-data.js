@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-reimplement-muon-adamw-dimension-sweep",
+        
+          title: "💻 Does Embedding Dimension Affect the One-Step MSR Crossover? — Muon vs AdamW after fine-tuning...",
+        
+        description: "Coding Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap chenshani-droid Chen Shani Investigating how embedding dimension affects the one-step MSR comparison between GD, Muon and AdamW.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/reimplement-muon-adamw-dimension-sweep/";
+          
+        },
+      },{
         id: "post-posts-2026-key-visual-muon-adamw-finetuning-gap-itamarfruchter",
         
           title: "📊 Three ways downhill: building intuition for SGD, AdamW and Muon — Muon vs AdamW after fine-tuning...",
