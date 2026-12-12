@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-key-visual-muon-adamw-finetuning-gap-itamarfruchter",
+        
+          title: "📊 Three ways downhill: building intuition for SGD, AdamW and Muon — Muon vs AdamW after fine-tuning...",
+        
+        description: "Visualization Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap ItamarFruchter Itamar Throw balls on loss landscapes and watch SGD, AdamW and Muon hop down step by step, then train a 2×2 weight matrix to see what real Muon does that a 2-D map can't show.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/key-visual-muon-adamw-finetuning-gap-itamarfruchter/";
+          
+        },
+      },{
         id: "post-posts-2026-extras-muon-adamw-finetuning-gap-3ruu",
         
           title: "📣 Muon vs AdamW after fine-tuning: poster — Muon vs AdamW after fine-tuning...",

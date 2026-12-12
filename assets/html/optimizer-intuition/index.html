@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three ways downhill: intuition for SGD, AdamW and Muon</title>
+<style>
+  :root { --sgd: #d97706; --adam: #2563eb; --muon: #db2777; --ink: #1f2937; --ink2: #6b7280; --line: #e5e7eb; --bg2: #f9fafb; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Inter, system-ui, sans-serif; color: var(--ink); margin: 0; background: #fff; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 20px 40px; }
+  .kicker { font-size: 12px; letter-spacing: .08em; color: var(--ink2); text-transform: uppercase; font-weight: 600; }
+  h1 { font-size: 26px; margin: 4px 0 6px; }
+  h2 { font-size: 18px; margin: 0 0 6px; }
+  p { line-height: 1.5; margin: 6px 0; }
+  .lead { color: #374151; max-width: 920px; }
+  .sgd { color: var(--sgd); font-weight: 700; } .adam { color: var(--adam); font-weight: 700; } .muon { color: var(--muon); font-weight: 700; }
+  .bar { display: flex; gap: 8px 14px; align-items: center; flex-wrap: wrap; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; margin: 14px 0; }
+  .seg { display: inline-flex; border: 1px solid #d1d5db; border-radius: 9px; overflow: hidden; }
+  .seg button { border: 0; border-right: 1px solid #d1d5db; background: #fff; padding: 6px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+  .seg button:last-child { border-right: 0; }
+  .seg button.on { background: #111827; color: #fff; }
+  button.btn { border: 1px solid #d1d5db; border-radius: 8px; padding: 6px 11px; background: #fff; font: inherit; font-size: 13px; cursor: pointer; }
+  button.btn:hover { background: #f3f4f6; }
+  button.primary { background: #111827; color: #fff; border-color: #111827; }
+  button.primary:hover { background: #374151; }
+  button:disabled { opacity: .45; cursor: default; }
+  label.tog { font-size: 13px; display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+  .main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 18px; align-items: start; }
+  .card { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; background: #fff; }
+  .mapbox { position: relative; }
+  canvas { display: block; width: 100%; border-radius: 10px; }
+  #map { cursor: crosshair; }
+  .hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(17,24,39,.82); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; pointer-events: none; text-align: center; }
+  .maptitle { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 10px; }
+  .note { font-size: 12.5px; color: var(--ink2); line-height: 1.45; }
+  .opt { border-radius: 10px; padding: 9px 11px; margin-bottom: 9px; border: 1px solid var(--line); }
+  .opt .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .opt .rule { font-size: 12.5px; color: #374151; margin: 2px 0 6px; }
+  .opt .stats { font-size: 12.5px; color: #374151; font-variant-numeric: tabular-nums; display: flex; gap: 12px; flex-wrap: wrap; }
+  .opt input[type=range] { width: 100%; }
+  .lr { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink2); }
+  .lr input { flex: 1; }
+  .lr span { min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+  .badge { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #111827; color: #fff; }
+  .badge.bad { background: #dc2626; }
+  .swarm { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .swarm .card { padding: 10px 12px; }
+  .sstat { font-size: 13px; font-variant-numeric: tabular-nums; margin-top: 6px; line-height: 1.5; }
+  .sstat b { font-size: 18px; }
+  .cards3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
+  .try li { margin: 4px 0; line-height: 1.45; }
+  .caveat { background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 10px 14px; margin-top: 14px; }
+  code { background: #f3f4f6; padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
+  .hidden { display: none !important; }
+  .legend { display: flex; gap: 14px; font-size: 13px; align-items: center; flex-wrap: wrap; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.25); vertical-align: -1px; margin-right: 4px; }
+  @media (max-width: 900px) { .main, .swarm, .cards3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">Optimizer intuition · Active AI Reading · week 7</div>
+  <h1>Three ways downhill: building intuition for SGD, AdamW and Muon</h1>
+  <p class="lead">Every optimizer gets the same information, the slope at the current point, and turns it into a step in its own way. Click a map to throw three balls on the same spot and watch them hop down one step at a time:
+    <span class="sgd">SGD</span> hops in proportion to the slope, <span class="adam">AdamW</span> scales each axis by its own recent steepness, and <span class="muon">Muon</span> takes a fixed-length stride along its momentum. "Many balls" runs hundreds of throws at once.</p>
+  <p class="lead">On a 2-D map Muon shrinks to "a fixed-length stride". Its real idea, giving every direction of a weight matrix an equal stride, needs a matrix to act on. Open <a href="#" id="toMatrix"><b>Matrix: real Muon</b></a> to see it train a 2×2 weight matrix, drawn as an ellipse.</p>
+  <div class="caveat" style="margin-top:10px">
+    <b>Why this matters for this week's paper</b> (<i>Pretraining Data Scale Reverses the Muon–AdamW Fine-Tuning Gap</i>).
+    <span class="note" style="font-size:13.5px;color:#374151">On these small maps the balls usually settle in the same valley, so the optimizer only changes the route. A real model has millions of parameters, and different optimizers end up at <b>different points with about the same loss</b>. Those points are not equal. The paper finds that Muon-pretrained language models reach a <i>lower</i> pretraining loss than AdamW ones, yet once there is enough pretraining data for the model's size, the AdamW models learn new tasks while forgetting less. Same loss does not mean the same model.</span>
+  </div>
+
+  <div class="bar">
+    <span id="mapPick" style="display:inline-flex;gap:8px;align-items:center"><b>Map</b>
+    <div class="seg" id="maps"></div></span>
+    <span style="flex:1"></span>
+    <b>Mode</b>
+    <div class="seg" id="modes">
+      <button data-mode="throw" class="on">Throw a ball</button>
+      <button data-mode="swarm">Many balls</button>
+      <button data-mode="matrix">Matrix: real Muon</button>
+    </div>
+  </div>
+
+  <!-- THROW MODE -->
+  <div id="throwMode">
+    <div class="main">
+      <div class="card">
+        <div class="maptitle"><h2 id="mapName">Ravine</h2><span class="note" id="mapNote"></span></div>
+        <div class="mapbox">
+          <canvas id="map"></canvas>
+          <div class="hint" id="hint">Click anywhere on the map to throw the balls<br><span style="opacity:.75;font-size:12.5px">the view tilts to 3D once they land</span></div>
+        </div>
+        <div class="bar" style="margin:10px 0 0">
+          <button class="btn" id="stepBtn" title="Space">Step ▸</button>
+          <button class="btn primary" id="playBtn">▶ Play</button>
+          <button class="btn" id="resetBtn">↺ Rethrow</button>
+          <span class="lr" style="min-width:170px">speed <input type="range" id="speed" min="0" max="4" step="1" value="2"></span>
+          <div class="seg" id="views"><button data-view="2d" class="on">Top-down</button><button data-view="3d">3D</button></div>
+          <label class="tog"><input type="checkbox" id="autoTilt" checked> tilt to 3D on throw</label>
+          <label class="tog"><input type="checkbox" id="forces" checked> show forces</label>
+          <label class="tog"><input type="checkbox" id="decay" checked> learning-rate decay</label>
+        </div>
+        <div class="legend note" style="margin-top:8px">
+          <span><svg width="26" height="10"><line x1="1" y1="5" x2="22" y2="5" stroke="#111827" stroke-width="2"/><path d="M22 5 l-5 -3 v6z" fill="#111827"/></svg>downhill (−gradient)</span>
+          <span><svg width="26" height="10"><line x1="1" y1="5" x2="22" y2="5" stroke="#6b7280" stroke-width="2" stroke-dasharray="3 2"/></svg>momentum</span>
+          <span><svg width="26" height="10"><line x1="1" y1="5" x2="22" y2="5" stroke="#db2777" stroke-width="3"/><path d="M22 5 l-5 -3 v6z" fill="#db2777"/></svg>next hop (colored by optimizer)</span>
+          <span>★ global minimum · ✕ where you threw</span>
+        </div>
+      </div>
+      <div>
+        <div class="opt" id="opt-sgd"></div>
+        <div class="opt" id="opt-adam"></div>
+        <div class="opt" id="opt-muon"></div>
+        <button class="btn" id="resetLR" style="margin:0 0 9px">↺ Reset learning rates to this map's defaults</button>
+        <div class="note">Step <b id="stepNo">0</b> / <span id="stepMax"></span>. The arrows show the forces at each ball's current spot. Space bar = one step.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SWARM MODE -->
+  <div id="swarmMode" class="hidden">
+    <div class="bar" style="margin-top:0">
+      <span class="lr" style="min-width:230px">balls <input type="range" id="nBalls" min="10" max="200" step="10" value="80"><span id="nBallsV">80</span></span>
+      <button class="btn" id="resample">New random throws ↻</button>
+      <button class="btn primary" id="replay">▶ Replay</button>
+      <span class="note">Same start points and the same learning rates and decay as in "Throw a ball".</span>
+    </div>
+    <div class="swarm">
+      <div class="card"><div class="row"><span class="sgd">SGD</span></div><canvas id="sw-sgd"></canvas><div class="sstat" id="ss-sgd"></div></div>
+      <div class="card"><div class="row"><span class="adam">AdamW</span></div><canvas id="sw-adam"></canvas><div class="sstat" id="ss-adam"></div></div>
+      <div class="card"><div class="row"><span class="muon">Muon</span></div><canvas id="sw-muon"></canvas><div class="sstat" id="ss-muon"></div></div>
+    </div>
+  </div>
+
+  <!-- MATRIX MODE -->
+  <div id="matrixMode" class="hidden">
+    <div class="card" style="margin-bottom:14px">
+      <h2>Real Muon needs a matrix: learning a 2×2 weight matrix</h2>
+      <p class="note" style="font-size:13.5px">Here the thing being trained is a weight matrix <b>W</b> (2×2) that maps inputs to outputs. It should copy a target map <b>T</b> on inputs that mostly vary along one <b>common</b> direction and only a little along a <b>rare</b> one (variance <i>c</i>). Each panel shows the output space. The dashed ellipse and hollow arrows are the target, where T sends the unit circle and the two input directions; the colored ellipse and solid arrows are where W sends them now. All three optimizers start from W = 0.</p>
+    </div>
+    <div class="bar" style="margin-top:0">
+      <button class="btn" id="mxStep">Step ▸</button>
+      <button class="btn primary" id="mxPlay">▶ Play</button>
+      <button class="btn" id="mxReset">↺ Restart</button>
+      <span class="lr" style="min-width:150px">speed <input type="range" id="mxSpeed" min="0" max="4" step="1" value="2"></span>
+      <span class="lr" style="min-width:250px">input angle θ <input type="range" id="mxTheta" min="0" max="90" step="1" value="0"><span id="mxThetaV">0°</span></span>
+      <span class="lr" style="min-width:250px">rare-direction variance c <input type="range" id="mxC" min="-2.7" max="-0.3" step="0.05" value="-1.7"><span id="mxCV"></span></span>
+      <label class="tog"><input type="checkbox" id="mxDecay" checked> learning-rate decay</label>
+    </div>
+    <div class="swarm">
+      <div class="card"><div class="row" style="display:flex;justify-content:space-between"><span class="sgd">SGD</span><span class="note" id="mxr-sgd"></span></div><canvas id="mx-sgd"></canvas>
+        <div class="lr" style="margin-top:6px">η <input type="range" id="mxlr-sgd" min="-2" max="1" step="0.05"><span id="mxlrv-sgd"></span></div></div>
+      <div class="card"><div class="row" style="display:flex;justify-content:space-between"><span class="adam">AdamW</span><span class="note" id="mxr-adam"></span></div><canvas id="mx-adam"></canvas>
+        <div class="lr" style="margin-top:6px">η <input type="range" id="mxlr-adam" min="-2" max="1" step="0.05"><span id="mxlrv-adam"></span></div></div>
+      <div class="card"><div class="row" style="display:flex;justify-content:space-between"><span class="muon">Muon</span><span class="note" id="mxr-muon"></span></div><canvas id="mx-muon"></canvas>
+        <div class="lr" style="margin-top:6px">η <input type="range" id="mxlr-muon" min="-2" max="1" step="0.05"><span id="mxlrv-muon"></span></div></div>
+    </div>
+    <div class="main" style="margin-top:14px; grid-template-columns: minmax(0,1fr) 300px">
+      <div class="card">
+        <div class="maptitle"><h2>Loss (log scale)</h2><span class="note">solid = this angle · dashed = the same run at θ = 0°</span></div>
+        <canvas id="mxLoss" style="height:260px"></canvas>
+      </div>
+      <div class="card">
+        <h2 style="font-size:15px">Input space</h2>
+        <canvas id="mxInput"></canvas>
+        <p class="note">Gray cross: the coordinate axes, the ones AdamW normalizes along (each entry of W pairs an output with one of these input axes). Ellipse: the spread of the inputs. θ rotates the inputs relative to the axes.</p>
+        <button class="btn" id="mxResetLR">↺ Reset learning rates</button>
+      </div>
+    </div>
+    <div class="cards3">
+      <div class="card"><h2 class="sgd">SGD</h2><p><code>W ← W − η·G</code></p>
+        <p class="note">The gradient is <code>G = (W − T)·S</code>, where S is the input covariance. Along the rare input direction the gradient is c times weaker, so SGD learns that direction c times slower: watch its thin arrow crawl. It only ever sees the matrix G, so rotating the inputs changes nothing.</p></div>
+      <div class="card"><h2 class="adam">AdamW</h2><p><code>W ← W − η·m̂ / √v̂</code> (per entry)</p>
+        <p class="note">Each of the 4 entries is divided by its own gradient history. When the rare direction lines up with an input axis (θ = 0°), that fixes the weak gradient. When it doesn't, the per-entry scaling mixes the two directions, and the loss curve changes with θ.</p></div>
+      <div class="card"><h2 class="muon">Muon</h2><p><code>G + μM = UΣVᵀ, &nbsp; W ← W − η·UVᵀ</code></p>
+        <p class="note">Muon keeps G's singular directions and sets both strengths to 1, so the rare direction gets the same stride as the common one. Its step maps the unit circle to a circle (see the small inset) whatever the gradient looks like. It never looks at the coordinate axes, so its curve is identical at every θ. Its stride doesn't shrink near the target, so the loss bounces until the learning rate decays (the same thing you see with the ball).</p></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <h2>Things to try</h2>
+      <ul class="try">
+        <li><b>Rotate θ.</b> SGD's and Muon's solid curves stay exactly on their dashed 0° curves; AdamW's moves off its own.</li>
+        <li><b>Watch the insets.</b> SGD's step is a thin sliver (almost all of it goes to the common direction); Muon's is always a full circle.</li>
+        <li><b>Make the rare direction rarer</b> (lower c). SGD slows down a lot; Muon barely notices.</li>
+      </ul>
+      <p class="note">This is a single, noise-free 2×2 problem picked to make the mechanism visible, and Muon wins on speed here. In real LLM pretraining the gap is smaller. The week-7 paper is about something else: the flattened step that helps here (the circle in the inset) is the same flattening the paper says leaves facts with thinner margins once pretraining data is plentiful.</p>
+    </div>
+  </div>
+
+  <div id="ballInfo">
+  <div class="cards3">
+    <div class="card"><h2 class="sgd">SGD</h2>
+      <p><code>θ ← θ − η·g</code></p>
+      <p class="note">The step is the slope times the learning rate. Steep walls give big leaps (and can overshoot or diverge); flat ground gives tiny shuffles. Optional momentum: <code>v ← βv + g</code>, step along v.</p></div>
+    <div class="card"><h2 class="adam">AdamW</h2>
+      <p><code>θ ← θ − η·m̂ / (√v̂ + ε) − ηλθ</code></p>
+      <p class="note">m is a running average of the gradient (momentum), v of its square, <b>per coordinate</b>. Each axis gets its own gear, so the ball moves roughly η per step on every axis regardless of steepness. Because it works axis by axis, it depends on how the map is rotated. Weight decay λ is 0 here, since the maps' minima are not at the origin.</p></div>
+    <div class="card"><h2 class="muon">Muon (2-D version)</h2>
+      <p><code>M ← μM + g, &nbsp; θ ← θ − η·M/‖M‖</code></p>
+      <p class="note">Real Muon orthogonalizes a weight <b>matrix</b>: it keeps the singular directions of its momentum and sets every singular value to 1. A 2-D position is a vector, and the "orthogonalization" of a vector is just M/‖M‖. So here Muon is normalized momentum: a fixed-length stride, pointed along the momentum, no matter how steep the ground is. It does not care how the map is rotated. That is only half of Muon: the other half, equal strides along every singular direction, needs a matrix (see "Matrix: real Muon").</p></div>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>Things to try</h2>
+    <ul class="try">
+      <li><b>Ravine vs Rotated ravine.</b> Same valley, turned 45°. AdamW's per-axis scaling fits the axis-aligned ravine and zig-zags in the rotated one; SGD and Muon behave the same on both.</li>
+      <li><b>Plateau.</b> Throw the ball far out. SGD barely moves on flat ground; AdamW and Muon normalize the step and cross it.</li>
+      <li><b>Saddle.</b> Throw it just off the ridge line. Who escapes, and how fast?</li>
+      <li><b>Several minima.</b> Switch to "Many balls" and see which optimizer finds the deepest well most often.</li>
+      <li><b>Turn off learning-rate decay.</b> With a constant step length, Muon can't settle; it keeps striding around the minimum. Real training decays the learning rate for this reason.</li>
+      <li><b>Push SGD's learning rate up</b> on the ravine until it diverges. AdamW and Muon cap the step length, so they can't blow up this way.</li>
+    </ul>
+  </div>
+
+  </div>
+  <div class="caveat note">
+    <b>What these toys can't show.</b> The maps and the 2×2 matrix show how the update rules differ, not the paper's result. That needs a real network, where two optimizers can reach the same loss at different points and then react differently to fine-tuning.
+  </div>
+</div>
+
+<script>
+"use strict";
+const COL = { sgd: "#d97706", adam: "#2563eb", muon: "#db2777" };
+const NAMES = { sgd: "SGD", adam: "AdamW", muon: "Muon" };
+const OPTS = ["sgd", "adam", "muon"];
+const T_MAX = 200;
+
+const gauss = (x, y, cx, cy, s) => Math.exp(-((x - cx) ** 2 + (y - cy) ** 2) / s);
+const MAPS = {
+  ravine: {
+    name: "Ravine", note: "a long, narrow valley along the x-axis",
+    b: [-3, 3, -3, 3], f: (x, y) => 0.04 * x * x + 1.2 * y * y,
+    start: [-2.6, 2.0], lr: { sgd: 0.35, adam: 0.12, muon: 0.12 }
+  },
+  rotated: {
+    name: "Rotated ravine", note: "the same valley, turned 45°",
+    b: [-3, 3, -3, 3], f: (x, y) => { const u = (x + y) / Math.SQRT2, v = (x - y) / Math.SQRT2; return 0.04 * u * u + 1.2 * v * v; },
+    start: [-2.6, 0.4], lr: { sgd: 0.35, adam: 0.12, muon: 0.12 }
+  },
+  saddle: {
+    name: "Saddle", note: "a ridge between two valleys",
+    b: [-3, 3, -3, 3], f: (x, y) => 0.35 * x * x - 0.6 * y * y + 0.12 * y ** 4,
+    start: [2.6, 0.05], lr: { sgd: 0.25, adam: 0.1, muon: 0.1 }
+  },
+  wells: {
+    name: "Several minima", note: "three wells of different depths",
+    b: [-3, 3, -3, 3],
+    f: (x, y) => 0.035 * (x * x + y * y) - 1.3 * gauss(x, y, 1.5, -1.0, 0.7) - 0.9 * gauss(x, y, -1.6, 1.3, 0.9) - 0.75 * gauss(x, y, -0.9, -1.9, 0.35),
+    start: [0.2, 2.6], lr: { sgd: 0.6, adam: 0.1, muon: 0.1 }
+  },
+  banana: {
+    name: "Banana", note: "Rosenbrock's curved valley",
+    b: [-2, 2, -1, 3], f: (x, y) => 0.1 * ((1 - x) ** 2 + 8 * (y - x * x) ** 2),
+    start: [-1.6, 2.6], lr: { sgd: 0.12, adam: 0.06, muon: 0.06 }
+  },
+  plateau: {
+    name: "Plateau", note: "a narrow pit in a flat plain",
+    b: [-3, 3, -3, 3], f: (x, y) => 1 - Math.exp(-(x * x + y * y) / 0.6) + 0.006 * Math.sqrt(x * x + y * y + 0.01), linear: true,
+    start: [2.3, 2.1], lr: { sgd: 1.0, adam: 0.12, muon: 0.12 }
+  }
+};
+
+const st = {
+  map: "ravine", mode: "throw",
+  lr: {}, sgdMom: false, decay: true, forces: true,
+  start: null, balls: null, step: 0,
+  playing: false, anim: null, speed: 2,
+  swarm: { n: 80, seed: 1, runs: null, frame: 0, playing: false }
+};
+
+// ---------- math ----------
+function grad(f, x, y) {
+  const h = 1e-4;
+  return [(f(x + h, y) - f(x - h, y)) / (2 * h), (f(x, y + h) - f(x, y - h)) / (2 * h)];
+}
+function lrAt(base, t) { return st.decay ? base * 0.5 * (1 + Math.cos(Math.PI * Math.min(t, T_MAX) / T_MAX)) : base; }
+
+function newBall(kind, p) {
+  return { kind, p: p.slice(), m: [0, 0], v: [0, 0], M: [0, 0], t: 0, trail: [p.slice()], status: "ok", last: null };
+}
+function stepBall(b, f, lrBase) {
+  if (b.status !== "ok") return;
+  const [x, y] = b.p, g = grad(f, x, y), lr = lrAt(lrBase, b.t);
+  b.t++;
+  let d, mom = null;
+  if (b.kind === "sgd") {
+    if (st.sgdMom) { b.M = [0.9 * b.M[0] + g[0], 0.9 * b.M[1] + g[1]]; mom = b.M.slice(); d = [-lr * b.M[0], -lr * b.M[1]]; }
+    else d = [-lr * g[0], -lr * g[1]];
+  } else if (b.kind === "adam") {
+    const b1 = 0.9, b2 = 0.99, eps = 1e-8;
+    for (let i = 0; i < 2; i++) { b.m[i] = b1 * b.m[i] + (1 - b1) * g[i]; b.v[i] = b2 * b.v[i] + (1 - b2) * g[i] * g[i]; }
+    const c1 = 1 - b1 ** b.t, c2 = 1 - b2 ** b.t;
+    d = [0, 1].map(i => -lr * (b.m[i] / c1) / (Math.sqrt(b.v[i] / c2) + eps));
+    mom = b.m.slice();
+  } else {
+    const mu = 0.9;
+    b.M = [mu * b.M[0] + g[0], mu * b.M[1] + g[1]];
+    const n = [g[0] + mu * b.M[0], g[1] + mu * b.M[1]]; // Nesterov look-ahead
+    const len = Math.hypot(n[0], n[1]);
+    d = len > 1e-12 ? [-lr * n[0] / len, -lr * n[1] / len] : [0, 0];
+    mom = b.M.slice();
+  }
+  b.last = { g, d, mom };
+  b.p = [x + d[0], y + d[1]];
+  const fv = f(b.p[0], b.p[1]);
+  if (!isFinite(fv) || Math.abs(b.p[0]) > 1e3 || Math.abs(b.p[1]) > 1e3) b.status = "diverged";
+  else { const [x0, x1, y0, y1] = MAPS[st.map].b, mx = 0.1 * (x1 - x0), my = 0.1 * (y1 - y0);
+    if (b.p[0] < x0 - mx || b.p[0] > x1 + mx || b.p[1] < y0 - my || b.p[1] > y1 + my) b.status = "left"; }
+  b.trail.push(b.p.slice());
+}
+// forces at the current position, without advancing
+function peekForces(b, f, lrBase) {
+  const clone = JSON.parse(JSON.stringify(b)); clone.trail = [];
+  stepBall(clone, f, lrBase);
+  return clone.last;
+}
+
+// ---------- background rendering ----------
+const PAL = [[12, 44, 61], [17, 76, 92], [25, 109, 116], [52, 140, 128], [98, 167, 133], [151, 190, 141], [199, 210, 160], [233, 228, 194], [248, 245, 230]];
+function palette(t) {
+  t = Math.max(0, Math.min(1, t)) * (PAL.length - 1);
+  const i = Math.min(PAL.length - 2, Math.floor(t)), u = t - i, a = PAL[i], c = PAL[i + 1];
+  return [a[0] + (c[0] - a[0]) * u, a[1] + (c[1] - a[1]) * u, a[2] + (c[2] - a[2]) * u];
+}
+const bgCache = {};
+function background(key, W) {
+  const ck = key + "@" + W;
+  if (bgCache[ck]) return bgCache[ck];
+  const M = MAPS[key], [x0, x1, y0, y1] = M.b, n = Math.min(W, 420);
+  const vals = new Float64Array(n * n);
+  let fmin = Infinity, imin = 0;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const x = x0 + (i + 0.5) / n * (x1 - x0), y = y1 - (j + 0.5) / n * (y1 - y0), v = M.f(x, y);
+    vals[j * n + i] = v; if (v < fmin) { fmin = v; imin = j * n + i; }
+  }
+  const sorted = Float64Array.from(vals).sort();
+  const BANDS = 16, edges = [];
+  for (let k = 1; k < BANDS; k++) edges.push(sorted[Math.floor(k / BANDS * (sorted.length - 1))]);
+  const band = new Uint8Array(n * n);
+  const fTop = sorted[sorted.length - 1];
+  for (let k = 0; k < vals.length; k++) {
+    if (M.linear) { band[k] = Math.min(BANDS - 1, Math.floor((vals[k] - fmin) / (fTop - fmin + 1e-12) * BANDS)); continue; }
+    let b = 0; while (b < edges.length && vals[k] > edges[b]) b++; band[k] = b;
+  }
+  const off = document.createElement("canvas"); off.width = n; off.height = n;
+  const c = off.getContext("2d"), img = c.createImageData(n, n);
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const k = j * n + i, b = band[k];
+    let [r, g, bl] = palette(b / (BANDS - 1));
+    const edge = (i < n - 1 && band[k + 1] !== b) || (j < n - 1 && band[k + n] !== b);
+    if (edge) { r *= 0.78; g *= 0.78; bl *= 0.78; }
+    img.data.set([r, g, bl, 255], k * 4);
+  }
+  c.putImageData(img, 0, 0);
+  const gx = x0 + ((imin % n) + 0.5) / n * (x1 - x0), gy = y1 - (Math.floor(imin / n) + 0.5) / n * (y1 - y0);
+  const fmax = sorted[Math.floor(0.98 * (sorted.length - 1))];
+  const fq = sorted[Math.floor(0.95 * (sorted.length - 1))];
+  const lvls = M.linear ? Array.from({ length: BANDS - 1 }, (_, k) => fmin + (k + 1) / BANDS * (fTop - fmin)) : edges;
+  return (bgCache[ck] = { off, gmin: [gx, gy], fmin, fmax, fq, edges: lvls });
+}
+
+// ---------- canvas helpers ----------
+function setupCanvas(cv) {
+  const dpr = window.devicePixelRatio || 1, W = cv.clientWidth;
+  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(W * dpr); }
+  cv.style.height = W + "px";
+  const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { c, W };
+}
+function mapper(W) {
+  const [x0, x1, y0, y1] = MAPS[st.map].b;
+  return {
+    X: x => (x - x0) / (x1 - x0) * W, Y: y => (y1 - y) / (y1 - y0) * W,
+    inv: (px, py) => [x0 + px / W * (x1 - x0), y1 - py / W * (y1 - y0)],
+    s: W / (x1 - x0)
+  };
+}
+function arrow(c, x, y, dx, dy, col, w, dash) {
+  const L = Math.hypot(dx, dy); if (L < 2) return;
+  c.save(); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = w; if (dash) c.setLineDash(dash);
+  c.beginPath(); c.moveTo(x, y); c.lineTo(x + dx, y + dy); c.stroke(); c.setLineDash([]);
+  if (!dash) { const a = Math.atan2(dy, dx), h = Math.min(9, 3 + w * 2);
+    c.beginPath(); c.moveTo(x + dx, y + dy); c.lineTo(x + dx - h * Math.cos(a - 0.45), y + dy - h * Math.sin(a - 0.45)); c.lineTo(x + dx - h * Math.cos(a + 0.45), y + dy - h * Math.sin(a + 0.45)); c.closePath(); c.fill(); }
+  c.restore();
+}
+function star(c, x, y, r) {
+  c.save(); c.beginPath();
+  for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * 0.45 : r; c.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); }
+  c.closePath(); c.fillStyle = "#fde047"; c.strokeStyle = "#111827"; c.lineWidth = 1.2; c.fill(); c.stroke(); c.restore();
+}
+
+// ---------- throw mode ----------
+const cv = document.getElementById("map");
+const TILT3D = 0.9, YAW3D = -0.55, DROP_MS = 600;
+const cam = { yaw: 0, tilt: 0, anim: null };
+st.view = "2d"; st.autoTilt = true; st.drop = null;
+let looping = false;
+function kick() { if (!looping) { looping = true; requestAnimationFrame(frame); } }
+function frame(now) {
+  if (cam.anim) {
+    const a = cam.anim, u = Math.min(1, (now - a.start) / a.dur), e = u < .5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2;
+    cam.yaw = a.y0 + (a.y1 - a.y0) * e; cam.tilt = a.t0 + (a.t1 - a.t0) * e;
+    if (u >= 1) { cam.anim = null; if (a.after) a.after(); }
+  }
+  if (st.drop && now - st.drop > DROP_MS) st.drop = null;
+  let stepDone = false;
+  if (st.anim && now - st.anim.t0 >= st.anim.dur) { st.anim = null; stepDone = true; }
+  draw(now);
+  if (stepDone && st.playing) {
+    if (st.step >= T_MAX || st.balls.every(b => b.status !== "ok")) stop(); else doStep();
+  }
+  if (st.anim || cam.anim || st.drop) requestAnimationFrame(frame); else looping = false;
+}
+function animCam(y1, t1, after) { cam.anim = { start: performance.now(), dur: 1000, y0: cam.yaw, y1, t0: cam.tilt, t1, after }; kick(); }
+function setView(v) {
+  if (v === "3d") { const fromFlat = st.view === "2d"; st.view = "3d"; animCam(fromFlat ? YAW3D : cam.yaw, TILT3D); }
+  else if (st.view === "3d") animCam(0, 0, () => { st.view = "2d"; syncViewBtns(); draw(); });
+  syncViewBtns();
+}
+function syncViewBtns() {
+  const target = cam.anim ? (cam.anim.t1 > 0 ? "3d" : "2d") : st.view;
+  document.querySelectorAll("#views button").forEach(b => b.classList.toggle("on", b.dataset.view === target));
+  cv.style.cursor = st.view === "3d" ? "grab" : "crosshair";
+}
+
+function throwAt(p, byUser) {
+  st.start = p.slice(); st.step = 0; st.anim = null;
+  st.balls = OPTS.map(k => newBall(k, p));
+  st.drop = performance.now();
+  document.getElementById("hint").classList.add("hidden");
+  if (byUser && st.autoTilt && st.view === "2d") setView("3d");
+  updatePanel(); kick();
+}
+function doStep() {
+  if (!st.balls || st.step >= T_MAX) { stop(); return; }
+  const f = MAPS[st.map].f;
+  const from = st.balls.map(b => b.p.slice());
+  st.balls.forEach(b => stepBall(b, f, st.lr[b.kind]));
+  st.step++;
+  const dur = [800, 480, 270, 130, 45][st.speed];
+  st.anim = { t0: performance.now(), dur, from, to: st.balls.map(b => b.p.slice()) };
+  updatePanel(); kick();
+}
+function play() { if (!st.balls) return; st.playing = true; playBtn.textContent = "❚❚ Pause"; if (!st.anim) doStep(); }
+function stop() { st.playing = false; playBtn.textContent = "▶ Play"; }
+function draw(now) { if (st.view === "2d" && !cam.anim) draw2D(now); else draw3D(now); }
+const ease = u => u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) ** 2;
+function dropLift(now) { if (!st.drop) return 0; const t = Math.min(1, ((now || performance.now()) - st.drop) / DROP_MS); return 1 - t * t; }
+
+function draw2D(now) {
+  const { c, W } = setupCanvas(cv), mp = mapper(W), bg = background(st.map, Math.round(W));
+  c.imageSmoothingEnabled = true; c.drawImage(bg.off, 0, 0, W, W);
+  star(c, mp.X(bg.gmin[0]), mp.Y(bg.gmin[1]), 9);
+  if (!st.balls) return;
+  const sx = mp.X(st.start[0]), sy = mp.Y(st.start[1]);
+  c.strokeStyle = "#111827"; c.lineWidth = 2.5;
+  c.beginPath(); c.moveTo(sx - 6, sy - 6); c.lineTo(sx + 6, sy + 6); c.moveTo(sx + 6, sy - 6); c.lineTo(sx - 6, sy + 6); c.stroke();
+  const f = MAPS[st.map].f, lift = dropLift(now);
+  const u = st.anim ? Math.min(1, ((now || performance.now()) - st.anim.t0) / st.anim.dur) : 1;
+  st.balls.forEach((b, bi) => {
+    const col = COL[b.kind], nTrail = st.anim ? b.trail.length - 1 : b.trail.length;
+    c.save(); c.strokeStyle = col; c.globalAlpha = 0.75; c.lineWidth = 2; c.beginPath();
+    for (let k = 0; k < nTrail; k++) { const q = b.trail[k]; k ? c.lineTo(mp.X(q[0]), mp.Y(q[1])) : c.moveTo(mp.X(q[0]), mp.Y(q[1])); }
+    c.stroke(); c.globalAlpha = 1; c.fillStyle = col;
+    for (let k = 1; k < nTrail; k++) { const q = b.trail[k]; c.beginPath(); c.arc(mp.X(q[0]), mp.Y(q[1]), 2.4, 0, 7); c.fill(); }
+    c.restore();
+    let px, py, hop = 0;
+    if (st.anim) {
+      const a = st.anim.from[bi], z = st.anim.to[bi];
+      const ax = mp.X(a[0]), ay = mp.Y(a[1]), zx = mp.X(z[0]), zy = mp.Y(z[1]), e = ease(u);
+      px = ax + (zx - ax) * e; py = ay + (zy - ay) * e;
+      hop = 4 * u * (1 - u) * Math.min(42, 6 + 0.5 * Math.hypot(zx - ax, zy - ay));
+    } else { px = mp.X(b.p[0]); py = mp.Y(b.p[1]); }
+    hop += lift * 90;
+    if (b.status !== "ok" && !st.anim) {
+      const cx = Math.max(8, Math.min(W - 8, mp.X(b.p[0]))), cy = Math.max(8, Math.min(W - 8, mp.Y(b.p[1])));
+      c.fillStyle = col; c.font = "700 13px Segoe UI, sans-serif"; c.textAlign = cx > W / 2 ? "right" : "left";
+      c.fillText(NAMES[b.kind] + (b.status === "left" ? " left the map ✕" : " diverged ✕"), cx + (cx > W / 2 ? -6 : 6), Math.max(16, Math.min(W - 8, cy)));
+      return;
+    }
+    if (st.forces && !st.anim && !st.drop && b.status === "ok" && st.step < T_MAX) {
+      const fr = peekForces(b, f, st.lr[b.kind]);
+      if (fr) {
+        const gl = Math.hypot(fr.g[0], fr.g[1]) || 1;
+        arrow(c, px, py, -fr.g[0] / gl * 34, fr.g[1] / gl * 34, "#111827", 1.6);
+        if (fr.mom) { const ml = Math.hypot(fr.mom[0], fr.mom[1]) || 1; arrow(c, px, py, -fr.mom[0] / ml * 28, fr.mom[1] / ml * 28, "rgba(55,65,81,.9)", 1.6, [4, 3]); }
+        arrow(c, px, py, fr.d[0] * mp.s, -fr.d[1] * mp.s, col, 3);
+      }
+    }
+    c.fillStyle = "rgba(0,0,0,.28)"; c.beginPath(); c.ellipse(px, py + 3, Math.max(3, 7 - hop * 0.04), Math.max(1.5, 3.5 - hop * 0.02), 0, 0, 7); c.fill();
+    c.fillStyle = col; c.strokeStyle = "#fff"; c.lineWidth = 2.2;
+    c.beginPath(); c.arc(px, py - hop, 7 + Math.min(hop, 40) * 0.07, 0, 7); c.fill(); c.stroke();
+  });
+}
+
+// ---------- 3D view ----------
+const meshes = {}; let terr = null;
+function toUV(x, y) { const [x0, x1, y0, y1] = MAPS[st.map].b; return [2 * (x - x0) / (x1 - x0) - 1, 2 * (y - y0) / (y1 - y0) - 1]; }
+function inBounds(x, y) { const [x0, x1, y0, y1] = MAPS[st.map].b; return x >= x0 && x <= x1 && y >= y0 && y <= y1; }
+function makeProj(W) {
+  const a = Math.min(1, cam.tilt / TILT3D);
+  const S = W / 2 * (1 - 0.33 * a), cy = W / 2 + 0.05 * W * a;
+  const c = Math.cos(cam.yaw), s = Math.sin(cam.yaw), ct = Math.cos(cam.tilt), sn = Math.sin(cam.tilt);
+  return (u, v, z) => {
+    const xr = u * c - v * s, yr = u * s + v * c, up = yr * ct + z * sn, d = yr * sn - z * ct, k = 4.5 / (4.5 + d * a);
+    return [W / 2 + S * xr * k, cy - S * up * k, d, k];
+  };
+}
+function getMesh(N) {
+  const W = Math.round(cv.clientWidth), bg = background(st.map, W), mk = st.map + "@" + W + "#" + N;
+  if (meshes[mk]) return meshes[mk];
+  const M = MAPS[st.map], [x0, x1, y0, y1] = M.b, n1 = N + 1;
+  const span = Math.max(1e-9, bg.fq - bg.fmin), K = 1 - Math.exp(-2);
+  const h = f => 0.4 * (1 - Math.exp(-2 * Math.max(0, f - bg.fmin) / span)) / K;
+  const X = new Float64Array(n1 * n1), Y = new Float64Array(n1 * n1), F = new Float64Array(n1 * n1), U = new Float64Array(n1 * n1), V = new Float64Array(n1 * n1), Z = new Float64Array(n1 * n1);
+  for (let j = 0; j < n1; j++) for (let i = 0; i < n1; i++) {
+    const k = j * n1 + i, x = x0 + i / N * (x1 - x0), y = y0 + j / N * (y1 - y0);
+    X[k] = x; Y[k] = y; F[k] = M.f(x, y); U[k] = 2 * i / N - 1; V[k] = 2 * j / N - 1; Z[k] = h(F[k]);
+  }
+  const nt = N * N * 2, T = new Uint32Array(nt * 3), C = [];
+  const bandOf = f => { let b = 0; while (b < bg.edges.length && f > bg.edges[b]) b++; return b; };
+  const L = [-0.45, 0.55, 0.7], Ln = Math.hypot(...L);
+  let t = 0;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const a = j * n1 + i, b = a + 1, c2 = a + n1, d = c2 + 1;
+    for (const [p, q, r] of [[a, b, d], [a, d, c2]]) {
+      T.set([p, q, r], t * 3);
+      const e1 = [U[q] - U[p], V[q] - V[p], Z[q] - Z[p]], e2 = [U[r] - U[p], V[r] - V[p], Z[r] - Z[p]];
+      let nx = e1[1] * e2[2] - e1[2] * e2[1], ny = e1[2] * e2[0] - e1[0] * e2[2], nz = e1[0] * e2[1] - e1[1] * e2[0];
+      if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      const nl = Math.hypot(nx, ny, nz) || 1, sh = 0.6 + 0.4 * Math.max(0, (nx * L[0] + ny * L[1] + nz * L[2]) / (nl * Ln));
+      const col = palette(bandOf((F[p] + F[q] + F[r]) / 3) / bg.edges.length);
+      C.push(`rgb(${col[0] * sh | 0},${col[1] * sh | 0},${col[2] * sh | 0})`);
+      t++;
+    }
+  }
+  return (meshes[mk] = { key: mk, X, Y, F, U, V, Z, T, C, nt, h, edges: bg.edges });
+}
+function renderTerrain(W, fast) {
+  const dpr = window.devicePixelRatio || 1, m = getMesh(fast ? 40 : 84);
+  const key = [m.key, W, dpr, cam.yaw.toFixed(4), cam.tilt.toFixed(4)].join("|");
+  if (terr && terr.key === key) return terr;
+  const pr = makeProj(W), nv = m.U.length, PX = new Float32Array(nv), PY = new Float32Array(nv), PD = new Float32Array(nv);
+  for (let k = 0; k < nv; k++) { const q = pr(m.U[k], m.V[k], m.Z[k]); PX[k] = q[0]; PY[k] = q[1]; PD[k] = q[2]; }
+  const depth = new Float32Array(m.nt);
+  for (let t = 0; t < m.nt; t++) depth[t] = PD[m.T[3 * t]] + PD[m.T[3 * t + 1]] + PD[m.T[3 * t + 2]];
+  const order = Uint32Array.from({ length: m.nt }, (_, i) => i).sort((a, b) => depth[b] - depth[a]);
+  const off = (terr && terr.off) || document.createElement("canvas");
+  off.width = Math.round(W * dpr); off.height = Math.round(W * dpr);
+  const c = off.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, W);
+  c.lineJoin = "round"; c.lineWidth = 0.7;
+  const E = m.edges;
+  for (let q = 0; q < order.length; q++) {
+    const t = order[q], i0 = m.T[3 * t], i1 = m.T[3 * t + 1], i2 = m.T[3 * t + 2];
+    c.fillStyle = c.strokeStyle = m.C[t];
+    c.beginPath(); c.moveTo(PX[i0], PY[i0]); c.lineTo(PX[i1], PY[i1]); c.lineTo(PX[i2], PY[i2]); c.closePath(); c.fill(); c.stroke();
+    const f0 = m.F[i0], f1 = m.F[i1], f2 = m.F[i2], lo = Math.min(f0, f1, f2), hi = Math.max(f0, f1, f2);
+    let path = false;
+    if (fast) continue;
+    for (let e = 0; e < E.length; e++) {
+      const Lv = E[e]; if (Lv <= lo || Lv >= hi) continue;
+      const pts = [];
+      for (const [a, b, fa, fb] of [[i0, i1, f0, f1], [i1, i2, f1, f2], [i2, i0, f2, f0]]) {
+        if ((fa - Lv) * (fb - Lv) < 0) { const s = (Lv - fa) / (fb - fa); pts.push(PX[a] + s * (PX[b] - PX[a]), PY[a] + s * (PY[b] - PY[a])); }
+      }
+      if (pts.length >= 4) { if (!path) { c.beginPath(); path = true; } c.moveTo(pts[0], pts[1]); c.lineTo(pts[2], pts[3]); }
+    }
+    if (path) { c.strokeStyle = "rgba(0,0,0,.28)"; c.stroke(); }
+  }
+  return (terr = { key, off, PX, PY, PD, order, m });
+}
+// depth of the visible terrain at a screen point (front-most triangle covering it)
+function terrainDepthAt(px, py) {
+  if (!terr) return Infinity;
+  const { PX, PY, PD, order, m } = terr;
+  for (let q = order.length - 1; q >= 0; q--) {
+    const t = order[q], a = m.T[3 * t], b = m.T[3 * t + 1], c = m.T[3 * t + 2];
+    const minx = Math.min(PX[a], PX[b], PX[c]), maxx = Math.max(PX[a], PX[b], PX[c]);
+    if (px < minx || px > maxx) continue;
+    const d = (PY[b] - PY[c]) * (PX[a] - PX[c]) + (PX[c] - PX[b]) * (PY[a] - PY[c]);
+    if (Math.abs(d) < 1e-9) continue;
+    const l1 = ((PY[b] - PY[c]) * (px - PX[c]) + (PX[c] - PX[b]) * (py - PY[c])) / d;
+    const l2 = ((PY[c] - PY[a]) * (px - PX[c]) + (PX[a] - PX[c]) * (py - PY[c])) / d, l3 = 1 - l1 - l2;
+    if (l1 >= 0 && l2 >= 0 && l3 >= 0) return l1 * PD[a] + l2 * PD[b] + l3 * PD[c];
+  }
+  return Infinity;
+}
+const hidden = p => terrainDepthAt(p[0], p[1]) < p[2] - 0.03;
+function pick3D(px, py) {
+  if (!terr) return null;
+  const { PX, PY, order, m } = terr;
+  for (let q = order.length - 1; q >= 0; q--) {
+    const t = order[q], a = m.T[3 * t], b = m.T[3 * t + 1], c = m.T[3 * t + 2];
+    const d = (PY[b] - PY[c]) * (PX[a] - PX[c]) + (PX[c] - PX[b]) * (PY[a] - PY[c]);
+    if (Math.abs(d) < 1e-9) continue;
+    const l1 = ((PY[b] - PY[c]) * (px - PX[c]) + (PX[c] - PX[b]) * (py - PY[c])) / d;
+    const l2 = ((PY[c] - PY[a]) * (px - PX[c]) + (PX[a] - PX[c]) * (py - PY[c])) / d, l3 = 1 - l1 - l2;
+    if (l1 >= 0 && l2 >= 0 && l3 >= 0) return [l1 * m.X[a] + l2 * m.X[b] + l3 * m.X[c], l1 * m.Y[a] + l2 * m.Y[b] + l3 * m.Y[c]];
+  }
+  return null;
+}
+function draw3D(now) {
+  now = now || performance.now();
+  const { c, W } = setupCanvas(cv), T = renderTerrain(W, !!(cam.anim || (drag && drag.moved)));
+  c.clearRect(0, 0, W, W);
+  const sky = c.createLinearGradient(0, 0, 0, W); sky.addColorStop(0, "#eef2f7"); sky.addColorStop(1, "#ffffff");
+  c.fillStyle = sky; c.fillRect(0, 0, W, W);
+  c.drawImage(T.off, 0, 0, W, W);
+  const pr = makeProj(W), f = MAPS[st.map].f, H = T.m.h, bg = background(st.map, Math.round(W));
+  const P3 = (x, y, dz = 0, z) => { const [u, v] = toUV(x, y); return pr(u, v, (z === undefined ? H(f(x, y)) : z) + dz); };
+  const gs = P3(bg.gmin[0], bg.gmin[1], 0.01); c.globalAlpha = hidden(gs) ? 0.35 : 1; star(c, gs[0], gs[1], 9); c.globalAlpha = 1;
+  if (!st.balls) return;
+  const s0 = P3(st.start[0], st.start[1], 0.006);
+  c.strokeStyle = "#111827"; c.lineWidth = 2.5;
+  c.beginPath(); c.moveTo(s0[0] - 6, s0[1] - 4); c.lineTo(s0[0] + 6, s0[1] + 4); c.moveTo(s0[0] + 6, s0[1] - 4); c.lineTo(s0[0] - 6, s0[1] + 4); c.stroke();
+  const u = st.anim ? Math.min(1, (now - st.anim.t0) / st.anim.dur) : 1, lift = dropLift(now);
+  // trails
+  st.balls.forEach(b => {
+    const col = COL[b.kind], nTrail = st.anim ? b.trail.length - 1 : b.trail.length;
+    c.save(); c.strokeStyle = col; c.globalAlpha = 0.85; c.lineWidth = 2; c.beginPath();
+    let pen = false;
+    for (let k = 0; k < nTrail; k++) {
+      const q = b.trail[k]; if (!inBounds(q[0], q[1])) { pen = false; continue; }
+      const p = P3(q[0], q[1], 0.008); pen ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); pen = true;
+    }
+    c.stroke(); c.globalAlpha = 1; c.fillStyle = col;
+    for (let k = 1; k < nTrail; k++) { const q = b.trail[k]; if (!inBounds(q[0], q[1])) continue; const p = P3(q[0], q[1], 0.008); c.beginPath(); c.arc(p[0], p[1], 2.2 * p[3], 0, 7); c.fill(); }
+    c.restore();
+  });
+  // balls, far to near
+  const items = st.balls.map((b, bi) => {
+    let x, y, z;
+    if (st.anim) {
+      const a = st.anim.from[bi], e2 = st.anim.to[bi], e = ease(u);
+      x = a[0] + (e2[0] - a[0]) * e; y = a[1] + (e2[1] - a[1]) * e;
+      const za = H(f(a[0], a[1])), zb = H(f(e2[0], e2[1])), [ua, va] = toUV(a[0], a[1]), [ub, vb] = toUV(e2[0], e2[1]);
+      const arc = 4 * u * (1 - u) * Math.min(0.32, 0.03 + 0.7 * Math.hypot(ub - ua, vb - va));
+      z = Math.max(za + (zb - za) * e + arc, H(f(x, y)));
+    } else { x = b.p[0]; y = b.p[1]; z = H(f(x, y)); }
+    z += lift * 0.9;
+    return { b, x, y, z, d: P3(x, y, 0, z)[2] };
+  }).sort((p, q) => q.d - p.d);
+  items.forEach(({ b, x, y, z }) => {
+    const col = COL[b.kind];
+    if (b.status !== "ok" && !st.anim) {
+      const q = [...b.trail].reverse().find(p => inBounds(p[0], p[1])) || st.start, p = P3(q[0], q[1], 0.02);
+      c.fillStyle = col; c.font = "700 13px Segoe UI, sans-serif"; c.textAlign = p[0] > W / 2 ? "right" : "left";
+      c.fillText(NAMES[b.kind] + (b.status === "left" ? " left the map ✕" : " diverged ✕"), p[0], Math.max(16, p[1] - 8));
+      return;
+    }
+    if (!inBounds(x, y)) return;
+    const ground = P3(x, y, 0.004), zg = H(f(x, y)), above = Math.max(0, z - zg);
+    if (st.forces && !st.anim && !st.drop && b.status === "ok" && st.step < T_MAX) {
+      const fr = peekForces(b, f, st.lr[b.kind]);
+      if (fr) {
+        const span = MAPS[st.map].b[1] - MAPS[st.map].b[0], Lw = 0.07 * span;
+        const toward = (dx, dy) => { const p2 = P3(x + dx, y + dy, 0.01); return [p2[0] - ground[0], p2[1] - ground[1]]; };
+        const gl = Math.hypot(fr.g[0], fr.g[1]) || 1, ga = toward(-fr.g[0] / gl * Lw, -fr.g[1] / gl * Lw);
+        arrow(c, ground[0], ground[1], ga[0], ga[1], "#111827", 1.6);
+        if (fr.mom) { const ml = Math.hypot(fr.mom[0], fr.mom[1]) || 1, ma = toward(-fr.mom[0] / ml * Lw * 0.85, -fr.mom[1] / ml * Lw * 0.85); arrow(c, ground[0], ground[1], ma[0], ma[1], "rgba(55,65,81,.9)", 1.6, [4, 3]); }
+        const da = toward(fr.d[0], fr.d[1]); arrow(c, ground[0], ground[1], da[0], da[1], col, 3);
+      }
+    }
+    const k = ground[3], sh = Math.max(0.35, 1 - above * 1.2), ghost = hidden(P3(x, y, 0, z + 0.02));
+    c.globalAlpha = ghost ? 0.35 : 1;
+    c.fillStyle = `rgba(0,0,0,${0.3 * sh})`; c.beginPath(); c.ellipse(ground[0], ground[1], 7 * k * sh, 3.2 * k * sh, 0, 0, 7); c.fill();
+    const p = P3(x, y, 0, z + 0.02), r = 7 * p[3];
+    const grd = c.createRadialGradient(p[0] - r * 0.35, p[1] - r * 0.45, r * 0.15, p[0], p[1], r);
+    grd.addColorStop(0, "#ffffff"); grd.addColorStop(0.25, col); grd.addColorStop(1, col);
+    c.fillStyle = grd; c.strokeStyle = "#fff"; c.lineWidth = 1.8;
+    c.beginPath(); c.arc(p[0], p[1] - r * 0.6, r, 0, 7); c.fill(); c.stroke();
+    c.globalAlpha = 1;
+  });
+  c.fillStyle = "rgba(17,24,39,.6)"; c.font = "12px Segoe UI, sans-serif"; c.textAlign = "left";
+  c.fillText("drag to rotate / tilt · height = loss (compressed for display) · faded = hidden behind a slope", 10, W - 10);
+}
+
+function optCard(k) {
+  const rules = {
+    sgd: "hop = η × slope",
+    adam: "hop ≈ η per axis, scaled by that axis's history",
+    muon: "hop = η along momentum, fixed length"
+  };
+  const el = document.getElementById("opt-" + k);
+  el.style.borderColor = COL[k] + "55"; el.style.background = COL[k] + "0d";
+  el.innerHTML = `<div class="row"><span class="${k}">${NAMES[k]}</span><span id="badge-${k}"></span></div>
+    <div class="rule">${rules[k]}</div>
+    <div class="lr">η <input type="range" id="lr-${k}" min="-3" max="1" step="0.05"><span id="lrv-${k}"></span></div>
+    ${k === "sgd" ? '<label class="tog" style="margin:4px 0 2px"><input type="checkbox" id="sgdMom"> with momentum</label>' : ""}
+    <div class="stats" id="stats-${k}"></div>`;
+  const sl = el.querySelector("#lr-" + k);
+  sl.addEventListener("input", () => { st.lr[k] = 10 ** +sl.value; el.querySelector("#lrv-" + k).textContent = fmtLR(st.lr[k]); onParams(); });
+  if (k === "sgd") el.querySelector("#sgdMom").addEventListener("change", e => { st.sgdMom = e.target.checked; onParams(); });
+}
+const fmtLR = v => v >= 1 ? v.toFixed(2) : v >= 0.1 ? v.toFixed(3) : v.toPrecision(2);
+function syncLRSliders() {
+  OPTS.forEach(k => { document.getElementById("lr-" + k).value = Math.log10(st.lr[k]); document.getElementById("lrv-" + k).textContent = fmtLR(st.lr[k]); });
+}
+function updatePanel() {
+  document.getElementById("stepNo").textContent = st.step;
+  const f = MAPS[st.map].f, bg = background(st.map, Math.round(cv.clientWidth));
+  const [gx, gy] = bg.gmin;
+  OPTS.forEach((k, i) => {
+    const s = document.getElementById("stats-" + k), badge = document.getElementById("badge-" + k);
+    if (!st.balls) { s.innerHTML = '<span class="note">throw a ball to start</span>'; badge.innerHTML = ""; return; }
+    const b = st.balls[i];
+    const lossv = b.status === "ok" ? Math.max(0, f(b.p[0], b.p[1]) - bg.fmin) : NaN;
+    const hop = b.last ? Math.hypot(b.last.d[0], b.last.d[1]) : 0;
+    const dist = Math.hypot(b.p[0] - gx, b.p[1] - gy);
+    s.innerHTML = `<span>loss above min <b>${isFinite(lossv) ? lossv.toFixed(3) : "—"}</b></span><span>last hop <b>${hop.toFixed(3)}</b></span><span>to ★ <b>${isFinite(dist) ? dist.toFixed(2) : "—"}</b></span>`;
+    badge.innerHTML = b.status !== "ok" ? `<span class="badge bad">${b.status === "left" ? "left the map" : "diverged"}</span>` : (dist < 0.08 * (MAPS[st.map].b[1] - MAPS[st.map].b[0]) ? '<span class="badge">at ★</span>' : "");
+  });
+}
+function onParams() {
+  if (st.balls && st.mode === "throw") { stop(); throwAt(st.start); }
+  if (st.mode === "swarm") runSwarm(true);
+}
+function setMap(key) {
+  st.map = key; const M = MAPS[key];
+  st.lr = { ...M.lr }; syncLRSliders();
+  document.getElementById("mapName").textContent = M.name;
+  document.getElementById("mapNote").textContent = M.note;
+  document.querySelectorAll("#maps button").forEach(b => b.classList.toggle("on", b.dataset.map === key));
+  stop();
+  if (st.mode === "throw") throwAt(M.start); else st.balls = null;
+  if (st.mode === "swarm") { st.swarm.seed++; runSwarm(true); }
+}
+
+// ---------- swarm mode ----------
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function runSwarm(autoplay) {
+  const M = MAPS[st.map], [x0, x1, y0, y1] = M.b, rnd = mulberry32(st.swarm.seed * 7919 + 3);
+  const starts = Array.from({ length: st.swarm.n }, () => [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)]);
+  st.swarm.runs = {};
+  OPTS.forEach(k => {
+    st.swarm.runs[k] = starts.map(p => { const b = newBall(k, p); for (let t = 0; t < T_MAX && b.status === "ok"; t++) stepBall(b, M.f, st.lr[k]); return b; });
+  });
+  swarmStats();
+  st.swarm.frame = autoplay ? 0 : T_MAX;
+  if (autoplay) { if (!st.swarm.playing) { st.swarm.playing = true; requestAnimationFrame(swarmTick); } }
+  else drawSwarm();
+}
+let swLast = 0;
+function swarmTick(now) {
+  if (!st.swarm.playing) return;
+  if (now - swLast > 16) { st.swarm.frame = Math.min(T_MAX, st.swarm.frame + 1.6); swLast = now; drawSwarm(); }
+  if (st.swarm.frame >= T_MAX) { st.swarm.playing = false; return; }
+  requestAnimationFrame(swarmTick);
+}
+function drawSwarm() {
+  const bgKey = st.map, fr = st.swarm.frame;
+  OPTS.forEach(k => {
+    const cvs = document.getElementById("sw-" + k), { c, W } = setupCanvas(cvs), mp = mapper(W), bg = background(bgKey, Math.round(W));
+    c.drawImage(bg.off, 0, 0, W, W);
+    const runs = st.swarm.runs[k], col = COL[k], n = Math.floor(fr);
+    c.lineWidth = 1.2; c.strokeStyle = col; c.globalAlpha = 0.5;
+    runs.forEach(b => {
+      const L = Math.min(n + 1, b.trail.length);
+      c.beginPath();
+      for (let t = 0; t < L; t++) { const q = b.trail[t], X = mp.X(q[0]), Y = mp.Y(q[1]); t ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+      c.stroke();
+    });
+    c.globalAlpha = 1;
+    runs.forEach(b => {
+      const s = b.trail[0]; c.fillStyle = "rgba(255,255,255,.9)"; c.beginPath(); c.arc(mp.X(s[0]), mp.Y(s[1]), 1.8, 0, 7); c.fill();
+      const q = b.trail[Math.min(n, b.trail.length - 1)];
+      if (b.status !== "ok" && n >= b.trail.length - 1) return;
+      c.fillStyle = col; c.strokeStyle = "#fff"; c.lineWidth = 1.2; c.beginPath(); c.arc(mp.X(q[0]), mp.Y(q[1]), 3.6, 0, 7); c.fill(); c.stroke();
+    });
+    star(c, mp.X(bg.gmin[0]), mp.Y(bg.gmin[1]), 8);
+    c.fillStyle = "rgba(17,24,39,.75)"; c.fillRect(6, 6, 74, 20); c.fillStyle = "#fff"; c.font = "12px Segoe UI, sans-serif"; c.textAlign = "left";
+    c.fillText("step " + Math.min(T_MAX, Math.round(fr)), 12, 20);
+  });
+}
+function swarmStats() {
+  const M = MAPS[st.map], bg = background(st.map, Math.round(cv.clientWidth || 600)), span = M.b[1] - M.b[0];
+  OPTS.forEach(k => {
+    const runs = st.swarm.runs[k], n = runs.length;
+    const div = runs.filter(b => b.status !== "ok").length;
+    const ok = runs.filter(b => b.status === "ok");
+    const atMin = ok.filter(b => Math.hypot(b.p[0] - bg.gmin[0], b.p[1] - bg.gmin[1]) < 0.08 * span).length;
+    const losses = ok.map(b => Math.max(0, M.f(b.p[0], b.p[1]) - bg.fmin));
+    const med = losses.length ? losses.reduce((s, v) => s + v, 0) / losses.length : NaN;
+    document.getElementById("ss-" + k).innerHTML =
+      `<b>${Math.round(100 * atMin / n)}%</b> ended at the global minimum ★<br>mean final loss above min: <b style="font-size:13px">${isFinite(med) ? med.toFixed(3) : "—"}</b>${div ? `<br><span style="color:#dc2626">${div} of ${n} left the map or diverged</span>` : ""}`;
+  });
+}
+
+// ---------- wiring ----------
+const mapsEl = document.getElementById("maps");
+Object.entries(MAPS).forEach(([k, M]) => { const b = document.createElement("button"); b.textContent = M.name; b.dataset.map = k; b.onclick = () => setMap(k); mapsEl.appendChild(b); });
+OPTS.forEach(optCard);
+document.getElementById("stepMax").textContent = T_MAX;
+const playBtn = document.getElementById("playBtn");
+document.getElementById("stepBtn").onclick = () => { stop(); if (!st.anim) doStep(); };
+playBtn.onclick = () => st.playing ? stop() : play();
+document.getElementById("resetBtn").onclick = () => { stop(); if (st.start) throwAt(st.start); };
+document.getElementById("speed").oninput = e => { st.speed = +e.target.value; };
+document.getElementById("forces").onchange = e => { st.forces = e.target.checked; draw(); };
+document.getElementById("resetLR").onclick = () => { st.lr = { ...MAPS[st.map].lr }; syncLRSliders(); onParams(); };
+document.getElementById("decay").onchange = e => { st.decay = e.target.checked; onParams(); };
+let drag = null;
+cv.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY, moved: false, yaw: cam.yaw, tilt: cam.tilt }; cv.setPointerCapture(e.pointerId); });
+cv.addEventListener("pointermove", e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!drag.moved && Math.hypot(dx, dy) < 5) return;
+  if (!drag.moved) { drag.moved = true; cam.anim = null; if (st.view === "2d") { st.view = "3d"; drag.yaw = cam.yaw; drag.tilt = cam.tilt; } syncViewBtns(); cv.style.cursor = "grabbing"; }
+  cam.yaw = drag.yaw + dx * 0.008; cam.tilt = Math.max(0.02, Math.min(1.25, drag.tilt + dy * 0.006));
+  draw();
+});
+cv.addEventListener("pointerup", e => {
+  if (!drag) return; const d = drag; drag = null; syncViewBtns();
+  if (d.moved) return;
+  const r = cv.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+  const p = (st.view === "2d" && !cam.anim) ? mapper(r.width).inv(px, py) : pick3D(px, py);
+  if (!p) return; stop(); throwAt(p, true);
+});
+document.querySelectorAll("#views button").forEach(b => b.onclick = () => setView(b.dataset.view));
+document.getElementById("autoTilt").onchange = e => { st.autoTilt = e.target.checked; };
+document.addEventListener("keydown", e => { if (e.code === "Space" && st.mode === "throw" && e.target === document.body) { e.preventDefault(); stop(); if (!st.anim) doStep(); } });
+document.getElementById("toMatrix").onclick = e => { e.preventDefault(); document.querySelector('[data-mode=matrix]').click(); document.getElementById("modes").scrollIntoView({ behavior: "smooth", block: "start" }); };
+document.querySelectorAll("#modes button").forEach(b => b.onclick = () => {
+  st.mode = b.dataset.mode;
+  document.querySelectorAll("#modes button").forEach(x => x.classList.toggle("on", x === b));
+  document.getElementById("throwMode").classList.toggle("hidden", st.mode !== "throw");
+  document.getElementById("swarmMode").classList.toggle("hidden", st.mode !== "swarm");
+  document.getElementById("matrixMode").classList.toggle("hidden", st.mode !== "matrix");
+  document.getElementById("ballInfo").classList.toggle("hidden", st.mode === "matrix");
+  document.getElementById("mapPick").style.visibility = st.mode === "matrix" ? "hidden" : "visible";
+  stop(); mxStop();
+  if (st.mode === "swarm") runSwarm(true); else if (st.mode === "matrix") mxRun(); else if (st.balls) throwAt(st.start); else draw();
+});
+const nB = document.getElementById("nBalls");
+nB.oninput = () => { st.swarm.n = +nB.value; document.getElementById("nBallsV").textContent = nB.value; runSwarm(true); };
+document.getElementById("resample").onclick = () => { st.swarm.seed++; runSwarm(true); };
+document.getElementById("replay").onclick = () => { st.swarm.frame = 0; if (!st.swarm.playing) { st.swarm.playing = true; requestAnimationFrame(swarmTick); } };
+window.addEventListener("resize", () => { if (st.mode === "throw") draw(); else if (st.mode === "swarm") drawSwarm(); else mxDraw(); });
+cv.addEventListener("touchstart", e => { if (st.view === "3d") e.preventDefault(); }, { passive: false });
+
+// ---------- matrix mode: real Muon on a 2x2 weight matrix ----------
+const MXDEF = { sgd: 1.8, adam: 0.25, muon: 0.2 };
+const MX = { theta: 0, c: 10 ** -1.7, T: 120, lr: { ...MXDEF }, decay: true, step: 0, runs: null, ref: null, playing: false, anim: null, speed: 2 };
+const mm = (A, B) => [A[0] * B[0] + A[1] * B[2], A[0] * B[1] + A[1] * B[3], A[2] * B[0] + A[3] * B[2], A[2] * B[1] + A[3] * B[3]];
+const mtr = A => [A[0], A[2], A[1], A[3]];
+const msub = (A, B) => A.map((v, i) => v - B[i]);
+const mrot = t => [Math.cos(t), -Math.sin(t), Math.sin(t), Math.cos(t)];
+const mapv = (A, u) => [A[0] * u[0] + A[1] * u[1], A[2] * u[0] + A[3] * u[1]];
+function polar2(M) {
+  const [a, b, c, d] = M, s = a * d - b * c >= 0 ? 1 : -1, N = [a + s * d, b - s * c, c - s * b, d + s * a];
+  const k = Math.sqrt(Math.abs(N[0] * N[3] - N[1] * N[2]));
+  return k < 1e-15 ? [0, 0, 0, 0] : N.map(v => v / k);
+}
+function sv2(M) {
+  const f = M.reduce((s, v) => s + v * v, 0), det = M[0] * M[3] - M[1] * M[2], r = Math.sqrt(Math.max(0, f * f - 4 * det * det));
+  return [Math.sqrt((f + r) / 2), Math.sqrt(Math.max(0, (f - r) / 2))];
+}
+function mxSim(kind, theta, c, lr) {
+  const Rt = mrot(theta), S = mm(mm(mtr(Rt), [1, 0, 0, c]), Rt), T = mm([1.6, 0, 0, 0.7], Rt);
+  const loss = W => { const E = msub(W, T), Q = mm(mm(E, S), mtr(E)); return 0.5 * (Q[0] + Q[3]); };
+  let W = [0, 0, 0, 0], m = [0, 0, 0, 0], v = [0, 0, 0, 0], M = [0, 0, 0, 0], dead = false;
+  const L0 = loss(W), Ws = [W], Ls = [1], ups = [[0, 0, 0, 0]];
+  for (let t = 1; t <= MX.T; t++) {
+    if (dead) { Ws.push(W); Ls.push(NaN); ups.push([0, 0, 0, 0]); continue; }
+    const g = mm(msub(W, T), S), eta = MX.decay ? lr * 0.5 * (1 + Math.cos(Math.PI * (t - 1) / MX.T)) : lr;
+    let d;
+    if (kind === "sgd") d = g.map(x => -eta * x);
+    else if (kind === "adam") {
+      m = m.map((x, i) => 0.9 * x + 0.1 * g[i]); v = v.map((x, i) => 0.99 * x + 0.01 * g[i] * g[i]);
+      const c1 = 1 - 0.9 ** t, c2 = 1 - 0.99 ** t;
+      d = m.map((x, i) => -eta * (x / c1) / (Math.sqrt(v[i] / c2) + 1e-8));
+    } else {
+      M = M.map((x, i) => 0.9 * x + g[i]);
+      d = polar2(g.map((x, i) => x + 0.9 * M[i])).map(x => -eta * x);
+    }
+    W = W.map((x, i) => x + d[i]);
+    const L = loss(W) / L0;
+    if (!isFinite(L) || L > 1e6) { dead = true; Ws.push(W); Ls.push(NaN); ups.push(d); continue; }
+    Ws.push(W); Ls.push(L); ups.push(d);
+  }
+  return { Ws, Ls, ups, us: [Rt[0], Rt[1]], uw: [Rt[2], Rt[3]], dead };
+}
+function mxRun() {
+  MX.runs = {}; MX.ref = {};
+  OPTS.forEach(k => { MX.runs[k] = mxSim(k, MX.theta, MX.c, MX.lr[k]); MX.ref[k] = mxSim(k, 0, MX.c, MX.lr[k]); });
+  MX.step = Math.min(MX.step, MX.T);
+  mxDraw();
+}
+const reachStep = (Ls, thr) => { for (let i = 0; i < Ls.length; i++) if (Ls[i] < thr) return i; return null; };
+const fmtE = v => !isFinite(v) ? "diverged" : v <= 0 ? "0" : (() => { const e = Math.floor(Math.log10(v)); return (v / 10 ** e).toFixed(1) + "×10" + String(e).replace("-", "⁻").replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]); })();
+
+function mxPanel(k, frac) {
+  const cvs = document.getElementById("mx-" + k), { c, W } = setupCanvas(cvs), run = MX.runs[k], col = COL[k];
+  const R = 2.05, X = x => W / 2 + x / R * W / 2, Y = y => W / 2 - y / R * W / 2;
+  c.fillStyle = "#fbfbfd"; c.fillRect(0, 0, W, W);
+  c.strokeStyle = "#e5e7eb"; c.lineWidth = 1;
+  for (let g = -2; g <= 2; g++) { c.beginPath(); c.moveTo(X(g), 0); c.lineTo(X(g), W); c.moveTo(0, Y(g)); c.lineTo(W, Y(g)); c.stroke(); }
+  const k0 = Math.floor(MX.step), k1 = Math.min(MX.T, k0 + 1), u = frac || 0;
+  const Wc = frac ? run.Ws[k0].map((v, i) => v + (run.Ws[k1][i] - v) * ease(u)) : run.Ws[k0];
+  const ell = (A, fill, stroke, dash) => {
+    c.beginPath();
+    for (let i = 0; i <= 72; i++) { const a = i / 72 * 2 * Math.PI, p = mapv(A, [Math.cos(a), Math.sin(a)]); i ? c.lineTo(X(p[0]), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1])); }
+    c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (stroke) { c.setLineDash(dash || []); c.strokeStyle = stroke; c.lineWidth = 1.6; c.stroke(); c.setLineDash([]); }
+  };
+  const Tt = [1.6, 0, 0, 0.7];
+  ell(Tt, null, "#6b7280", [5, 4]);
+  // hollow target arrows
+  const hollow = (p, w) => { c.save(); c.strokeStyle = "#9ca3af"; c.lineWidth = w; c.setLineDash([2, 3]); c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(p[0]), Y(p[1])); c.stroke(); c.restore(); c.strokeStyle = "#6b7280"; c.lineWidth = 1.5; c.beginPath(); c.arc(X(p[0]), Y(p[1]), 6, 0, 7); c.stroke(); };
+  hollow([1.6, 0], 3); hollow([0, 0.7], 3);
+  if (run.dead && !isFinite(run.Ls[k0])) {
+    c.fillStyle = col; c.font = "700 14px Segoe UI, sans-serif"; c.textAlign = "center"; c.fillText("diverged: lower η", W / 2, W / 2 - 20); return;
+  }
+  ell(Wc, col + "26", col);
+  // tip trails
+  [[run.us, 3.2], [run.uw, 1.8]].forEach(([dir, w]) => {
+    c.strokeStyle = col; c.globalAlpha = 0.45; c.lineWidth = 1; c.beginPath();
+    for (let i = 0; i <= k0; i++) { const p = mapv(run.Ws[i], dir); i ? c.lineTo(X(p[0]), Y(p[1])) : c.moveTo(X(p[0]), Y(p[1])); }
+    c.stroke(); c.globalAlpha = 1; c.fillStyle = col;
+    for (let i = 1; i <= k0; i++) { const p = mapv(run.Ws[i], dir); c.beginPath(); c.arc(X(p[0]), Y(p[1]), 1.8, 0, 7); c.fill(); }
+    const p = mapv(Wc, dir); arrow(c, X(0), Y(0), X(p[0]) - X(0), Y(p[1]) - Y(0), col, w);
+  });
+  c.font = "11.5px Segoe UI, sans-serif"; c.fillStyle = "#374151"; c.textAlign = "left";
+  c.fillText("common input", X(1.6) - 78, Y(0) + 18); c.fillText("rare input", X(0) + 8, Y(0.7) - 8);
+  // inset: shape of this step
+  const d = run.ups[Math.max(1, k1 > k0 && frac ? k1 : k0)] || [0, 0, 0, 0], [s1, s2] = sv2(d);
+  const ix = W - 62, iy = W - 62, ir = 34;
+  c.fillStyle = "rgba(255,255,255,.92)"; c.strokeStyle = "#d1d5db"; c.lineWidth = 1;
+  c.beginPath(); c.roundRect ? c.roundRect(ix - 52, iy - 50, 108, 108, 8) : c.rect(ix - 52, iy - 50, 108, 108); c.fill(); c.stroke();
+  c.strokeStyle = "#e5e7eb"; c.beginPath(); c.arc(ix, iy, ir, 0, 7); c.stroke();
+  if (s1 > 1e-14 && MX.step > 0) {
+    c.beginPath();
+    for (let i = 0; i <= 64; i++) { const a = i / 64 * 2 * Math.PI, p = mapv(d, [Math.cos(a), Math.sin(a)]); const px = ix + p[0] / s1 * ir, py = iy - p[1] / s1 * ir; i ? c.lineTo(px, py) : c.moveTo(px, py); }
+    c.closePath(); c.fillStyle = col + "40"; c.fill(); c.strokeStyle = col; c.lineWidth = 1.6; c.stroke();
+  }
+  c.fillStyle = "#374151"; c.font = "10.5px Segoe UI, sans-serif"; c.textAlign = "center";
+  c.fillText("this step's shape", ix + 2, iy - 38);
+  c.fillText(MX.step > 0 ? "σ₂/σ₁ = " + (s1 > 1e-14 ? (s2 / s1).toFixed(2) : "—") : "press Step", ix + 2, iy + 50);
+  const r1 = reachStep(run.Ls, 1e-3);
+  document.getElementById("mxr-" + k).innerHTML = `loss <b>${fmtE(run.Ls[k0])}</b> · first below 10⁻³ at step <b>${r1 === null ? "—" : r1}</b>`;
+}
+function mxLossChart() {
+  const cvs = document.getElementById("mxLoss"), dpr = window.devicePixelRatio || 1, W = cvs.clientWidth, H = 260;
+  if (cvs.width !== Math.round(W * dpr)) { cvs.width = Math.round(W * dpr); cvs.height = Math.round(H * dpr); }
+  const c = cvs.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+  const l = 52, r = 12, t = 10, b = 30, lo = -10, X = i => l + i / MX.T * (W - l - r), Y = v => t + (0 - Math.log10(Math.max(v, 1e-10))) / (0 - lo) * (H - t - b);
+  c.strokeStyle = "#e5e7eb"; c.fillStyle = "#6b7280"; c.font = "11px Segoe UI, sans-serif"; c.textAlign = "right";
+  for (let e = 0; e >= lo; e -= 2) { c.beginPath(); c.moveTo(l, Y(10 ** e)); c.lineTo(W - r, Y(10 ** e)); c.stroke(); c.fillText(e === 0 ? "1" : "10" + String(e).replace("-", "⁻").replace(/\d/g, d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]), l - 6, Y(10 ** e) + 4); }
+  c.textAlign = "center"; for (let i = 0; i <= MX.T; i += 20) c.fillText(i, X(i), H - 10);
+  c.fillText("step", W - r - 14, H - 10);
+  const line = (Ls, upto, col, w, dash, alpha) => {
+    c.save(); c.strokeStyle = col; c.lineWidth = w; c.globalAlpha = alpha; c.setLineDash(dash || []); c.beginPath(); let pen = false;
+    for (let i = 0; i <= upto; i++) { const v = Ls[i]; if (!isFinite(v)) { pen = false; continue; } pen ? c.lineTo(X(i), Y(v)) : c.moveTo(X(i), Y(v)); pen = true; }
+    c.stroke(); c.restore();
+  };
+  OPTS.forEach(k => { line(MX.ref[k].Ls, MX.T, COL[k], 1.5, [5, 4], 0.55); line(MX.runs[k].Ls, MX.T, COL[k], 1.5, null, 0.22); line(MX.runs[k].Ls, Math.floor(MX.step), COL[k], 2.6, null, 1); });
+  c.strokeStyle = "#111827"; c.lineWidth = 1; c.setLineDash([2, 3]); c.beginPath(); c.moveTo(X(MX.step), t); c.lineTo(X(MX.step), H - b); c.stroke(); c.setLineDash([]);
+}
+function mxInput() {
+  const cvs = document.getElementById("mxInput"), { c, W } = setupCanvas(cvs), C = W / 2, s = W * 0.4;
+  c.clearRect(0, 0, W, W);
+  c.strokeStyle = "#9ca3af"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(8, C); c.lineTo(W - 8, C); c.moveTo(C, 8); c.lineTo(C, W - 8); c.stroke();
+  c.fillStyle = "#6b7280"; c.font = "11px Segoe UI, sans-serif"; c.fillText("x₁", W - 18, C - 6); c.fillText("x₂", C + 6, 16);
+  const Rt = mrot(MX.theta), us = [Rt[0], Rt[1]], uw = [Rt[2], Rt[3]], sw = Math.max(0.08, Math.sqrt(MX.c));
+  c.beginPath();
+  for (let i = 0; i <= 64; i++) { const a = i / 64 * 2 * Math.PI, p = [us[0] * Math.cos(a) + uw[0] * sw * Math.sin(a), us[1] * Math.cos(a) + uw[1] * sw * Math.sin(a)]; i ? c.lineTo(C + p[0] * s, C - p[1] * s) : c.moveTo(C + p[0] * s, C - p[1] * s); }
+  c.closePath(); c.fillStyle = "rgba(17,24,39,.08)"; c.fill(); c.strokeStyle = "#374151"; c.stroke();
+  arrow(c, C, C, us[0] * s, -us[1] * s, "#111827", 2.4); arrow(c, C, C, uw[0] * s * 0.6, -uw[1] * s * 0.6, "#111827", 1.4);
+  c.fillStyle = "#111827"; c.fillText("common", C + us[0] * s * 0.9 + 4, C - us[1] * s * 0.9 + 14); c.fillText("rare", C + uw[0] * s * 0.6 + 4, C - uw[1] * s * 0.6 - 4);
+}
+function mxDraw(now) {
+  if (!MX.runs) return;
+  let frac = 0;
+  if (MX.anim) frac = Math.min(1, ((now || performance.now()) - MX.anim.t0) / MX.anim.dur);
+  OPTS.forEach(k => mxPanel(k, MX.anim ? frac : 0));
+  mxLossChart(); mxInput();
+}
+function mxTick(now) {
+  if (!MX.anim) return;
+  if (now - MX.anim.t0 >= MX.anim.dur) {
+    MX.anim = null; MX.step++; mxDraw();
+    if (MX.playing && MX.step < MX.T) mxAdvance(); else mxStop();
+    return;
+  }
+  mxDraw(now); requestAnimationFrame(mxTick);
+}
+function mxAdvance() {
+  if (!MX.runs || MX.step >= MX.T || MX.anim) return;
+  MX.anim = { t0: performance.now(), dur: [700, 400, 220, 110, 30][MX.speed] }; requestAnimationFrame(mxTick);
+}
+function mxStop() { MX.playing = false; document.getElementById("mxPlay").textContent = "▶ Play"; }
+function mxSyncLR() { OPTS.forEach(k => { document.getElementById("mxlr-" + k).value = Math.log10(MX.lr[k]); document.getElementById("mxlrv-" + k).textContent = fmtLR(MX.lr[k]); }); }
+OPTS.forEach(k => {
+  const sl = document.getElementById("mxlr-" + k);
+  sl.addEventListener("input", () => { MX.lr[k] = 10 ** +sl.value; document.getElementById("mxlrv-" + k).textContent = fmtLR(MX.lr[k]); mxRun(); });
+});
+mxSyncLR();
+document.getElementById("mxCV").textContent = MX.c.toPrecision(2);
+document.getElementById("mxStep").onclick = () => { mxStop(); mxAdvance(); };
+document.getElementById("mxPlay").onclick = () => { if (MX.playing) { mxStop(); return; } if (MX.step >= MX.T) MX.step = 0; MX.playing = true; document.getElementById("mxPlay").textContent = "❚❚ Pause"; mxAdvance(); };
+document.getElementById("mxReset").onclick = () => { mxStop(); MX.anim = null; MX.step = 0; mxDraw(); };
+document.getElementById("mxSpeed").oninput = e => { MX.speed = +e.target.value; };
+document.getElementById("mxTheta").oninput = e => { MX.theta = +e.target.value * Math.PI / 180; document.getElementById("mxThetaV").textContent = e.target.value + "°"; mxRun(); };
+document.getElementById("mxC").oninput = e => { MX.c = 10 ** +e.target.value; document.getElementById("mxCV").textContent = MX.c.toPrecision(2); mxRun(); };
+document.getElementById("mxDecay").onchange = e => { MX.decay = e.target.checked; mxRun(); };
+document.getElementById("mxResetLR").onclick = () => { MX.lr = { ...MXDEF }; mxSyncLR(); mxRun(); };
+
+setMap("ravine");
+st.balls = null;
+if (window.parent !== window) {
+  const sendH = () => window.parent.postMessage({ optimizerVizHeight: document.body.scrollHeight }, "*");
+  new ResizeObserver(sendH).observe(document.body); sendH();
+} st.start = null; document.getElementById("hint").classList.remove("hidden"); updatePanel(); draw();
+</script>
+</body>
+</html>

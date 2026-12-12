@@ -218,6 +218,7 @@ Authors: Hai Huang, Yann LeCun, Randall Balestriero (2025)
 Authors: Catherine Li, Jingchu Gai, Andrej Risteski, Jacob Mitchell Springer, Aditi Raghunathan (2026)
 Overview: Tentative for week 7: that day (13 Dec) has a guest lecture on visualization, so this paper might be postponed. Background: what Muon and Adam are doing The paper treats Muon as a given. To understand why the two optimizers end up so different, read...
 
+- [Three ways downhill: building intuition for SGD, AdamW and Muon](https://active-ai-reading.github.io/posts/2026/key-visual-muon-adamw-finetuning-gap-itamarfruchter/) (Visualization): Throw balls on loss landscapes and watch SGD, AdamW and Muon hop down step by step, then train a 2×2 weight matrix to see what real Muon does that a 2-D map can't show.
 - [Muon vs AdamW after fine-tuning: poster](https://active-ai-reading.github.io/posts/2026/extras-muon-adamw-finetuning-gap-3ruu/) (Communicate to the world): A poster summarizing the main results.
 - [Literature review of Muon vs AdamW after fine-tuning](https://active-ai-reading.github.io/posts/2026/literature-muon-adamw-finetuning-gap-ac59/) (Research skills): 4 crucial topics that precede the article
 - [A better Figure 4](https://active-ai-reading.github.io/posts/2026/redo-graph-muon-adamw-finetuning-gap-idoravid/) (Visualization): Putting GD and Muon on one ratio scale shows where each measure flips, and that they don't flip together.
