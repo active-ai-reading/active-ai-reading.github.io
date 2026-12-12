@@ -70,6 +70,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-muon-adamw-abstract-yakovafgin",
+        
+          title: "✍️ When AdamW overtakes Muon after fine-tuning — Muon vs AdamW after fine-tuning...",
+        
+        description: "Writing Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap yakovafgin Yakov Levi Afgin A rewritten abstract that opens with the reversal and shows how model size shifts the crossover.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/muon-adamw-abstract-yakovafgin/";
+          
+        },
+      },{
         id: "post-posts-2026-key-visual-muon-adamw-finetuning-gap-itamarfruchter",
         
           title: "📊 Three ways downhill: building intuition for SGD, AdamW and Muon — Muon vs AdamW after fine-tuning...",
@@ -84,9 +96,9 @@ ninja.data = [{
       },{
         id: "post-posts-2026-follow-ups-muon-adamw-finetuning-gap-achior",
         
-          title: "🔬 follow-ups of Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap",
+          title: "🔬 follow-ups of Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap — Muon vs AdamW after fine-tuning...",
         
-        description: "Research skills achi-or Achi-Or Follow-ups worth doing Where is the fragility located? The paper shows muon creates more forgetting than adamw (for the relevant TPR), we...",
+        description: "Research skills Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap achi-or Achi-Or Follow-ups worth doing Where is the fragility located? The paper shows muon creates more forgetting than adamw (for the relevant TPR), we...",
         section: "Posts",
         handler: () => {
           
