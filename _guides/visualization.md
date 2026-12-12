@@ -41,6 +41,12 @@ For example, if the important result is the improvement between two methods, con
 
 **The lesson:** A good redesign doesn't just make a figure prettier. It makes its main message easier to understand.
 
+### Spend color only on what you want the reader to see
+
+Color pulls the eye, so every colored element competes for attention. Decide what the reader should notice first, give only that a color, and keep everything else gray or white.
+
+**The lesson:** If everything is colored, nothing stands out.
+
 ## How to visualize the core idea of a paper?
 
 ### Show what is new by contrasting it with what already exists
