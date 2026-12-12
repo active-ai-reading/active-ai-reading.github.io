@@ -70,6 +70,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-extras-muon-adamw-finetuning-gap-adam-gabet",
+        
+          title: "📣 Muon vs AdamW Explainer Video — Muon vs AdamW after fine-tuning...",
+        
+        description: "Communicate to the world Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap AdamGabet Adam Gabet A 6-minute narrated explainer on why AdamW overtakes Muon after fine-tuning as pretraining data grows.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/extras-muon-adamw-finetuning-gap-adam-gabet/";
+          
+        },
+      },{
         id: "post-posts-2026-extras-muon-adamw-finetuning-gap-3ruu",
         
           title: "📣 Muon vs AdamW after fine-tuning: poster — Muon vs AdamW after fine-tuning...",
