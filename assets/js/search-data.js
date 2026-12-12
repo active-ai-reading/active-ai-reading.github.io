@@ -82,6 +82,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-follow-ups-muon-adamw-finetuning-gap-achior",
+        
+          title: "🔬 follow-ups of Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap",
+        
+        description: "Research skills achi-or Achi-Or Follow-ups worth doing Where is the fragility located? The paper shows muon creates more forgetting than adamw (for the relevant TPR), we...",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/follow-ups-muon-adamw-finetuning-gap-achior/";
+          
+        },
+      },{
         id: "post-posts-2026-figure-2-redrawn",
         
           title: "📊 A better Figure 2: bigger models hand the win to AdamW... — Muon vs AdamW after fine-tuning...",
