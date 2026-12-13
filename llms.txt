@@ -218,6 +218,7 @@ Authors: Hai Huang, Yann LeCun, Randall Balestriero (2025)
 Authors: Catherine Li, Jingchu Gai, Andrej Risteski, Jacob Mitchell Springer, Aditi Raghunathan (2026)
 Overview: Tentative for week 7: that day (13 Dec) has a guest lecture on visualization, so this paper might be postponed. Background: what Muon and Adam are doing The paper treats Muon as a given. To understand why the two optimizers end up so different, read...
 
+- [Does a Higher MSR Predict Better Resistance to Noise?](https://active-ai-reading.github.io/posts/2026/reimplement-figure-7a-muon/) (Coding): I reimplemented Figure 7(a) and tested whether MSR predicts how much weight noise a model can tolerate.
 - [Does Embedding Dimension Affect the One-Step MSR Crossover?](https://active-ai-reading.github.io/posts/2026/reimplement-muon-adamw-dimension-sweep/) (Coding): Investigating how embedding dimension affects the one-step MSR comparison between GD, Muon and AdamW.
 - [When AdamW overtakes Muon after fine-tuning](https://active-ai-reading.github.io/posts/2026/muon-adamw-abstract-yakovafgin/) (Writing): How much pretraining data does it take for AdamW to overtake Muon?
 - [Three ways downhill: building intuition for SGD, AdamW and Muon](https://active-ai-reading.github.io/posts/2026/key-visual-muon-adamw-finetuning-gap-itamarfruchter/) (Visualization): Throw balls on loss landscapes and watch SGD, AdamW and Muon hop down step by step, then train a 2×2 weight matrix to see what real Muon does that a 2-D map can't show.

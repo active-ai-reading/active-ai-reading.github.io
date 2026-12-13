@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-reimplement-figure-7a-muon",
+        
+          title: "💻 Does a Higher MSR Predict Better Resistance to Noise? — Muon vs AdamW after fine-tuning...",
+        
+        description: "Coding Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap chanoch1234 Chanoch Baranes I reimplemented Figure 7(a) and tested whether MSR predicts how much weight noise a model can tolerate.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/reimplement-figure-7a-muon/";
+          
+        },
+      },{
         id: "post-posts-2026-reimplement-muon-adamw-dimension-sweep",
         
           title: "💻 Does Embedding Dimension Affect the One-Step MSR Crossover? — Muon vs AdamW after fine-tuning...",
