@@ -27,3 +27,18 @@ by: [your-github-username]
 ## Notes
 
 Which image goes with each post, who to tag (the authors' handles), and what you'd measure to know if it worked. If you actually posted, link the posts here.
+
+<!-- EXTRAS (task: extras). Keep this block and delete the platform sections above. -->
+
+## What I did
+
+What you made, and where it went (links, or where and to whom you showed it).
+
+## My goals
+
+Who it was for, and what you wanted them to take away or what new skill you wanted to practise.
+
+## What I learned
+
+About the audience, the format or the material.
+

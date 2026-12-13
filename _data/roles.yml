@@ -70,9 +70,9 @@
       sheet: "Communication: Compile the blog"
       prompt: Compile the week's outputs into one readable post that links to everyone's work.
     - id: extras
-      name: Extras (video, poster, other platforms...)
-      sheet: "Communication: Extras (video, poster, other platforms...)"
-      prompt: More communication practice, your way. A short video, a poster, a thread in another language, a press-style summary, another platform, or helping the others.
+      name: Extras (a new audience or a new skill)
+      sheet: "Communication: Extras (a new audience or a new skill)"
+      prompt: "Take what we discussed in class (the paper's ideas, our criticism of it, or the skills we practised) somewhere it would not reach otherwise, or practise a way of communicating you have not tried before. A poster, a video, a talk, a thread in another language or a piece for a non-specialist outlet all count, as long as they aim to reach a real audience. In your post, describe what you did, what your goals were and what you learned."
 
 - id: research
   name: Research skills
