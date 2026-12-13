@@ -14,10 +14,10 @@ by: [yakovafgin]
   </div>
   <div class="after">
     <span class="label">After · rewritten abstract</span>
-    <p>Muon achieved lower pretraining loss than AdamW at every data budget we tested. Did this advantage survive fine-tuning? Across four datasets, models pretrained with Muon learned the new task with less forgetting at small pretraining budgets. At larger budgets, models pretrained with AdamW did better on this trade-off. As model size increased, AdamW overtook Muon at fewer pretraining tokens per parameter. On StackMathQA, the crossover fell from 320 tokens per parameter for a 30M-parameter model to 10 for a 600M-parameter model.</p>
+    <p>Muon has recently emerged as a promising alternative to AdamW for pretraining large language models, offering faster convergence to lower pretraining loss. However, it remains unclear whether this advantage persists after fine-tuning. We investigate this question and find that the answer depends on the amount of pretraining data. At small data budgets, models pretrained with Muon achieve a better balance between learning new tasks and retaining prior knowledge. Surprisingly, as the amount of pretraining data increases, AdamW overtakes Muon after fine-tuning, even though Muon continues to achieve lower pretraining loss.</p>
   </div>
 </div>
 
 ## What I changed and why
 
-I made the trade-off between learning and forgetting explicit and added one example from Figure 2 to show how much the crossover shifts.
+I kept the original narrative while removing the theoretical analysis and technical details to focus on the main empirical finding and its significance.
