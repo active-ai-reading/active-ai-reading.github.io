@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-soap-a-better-coordinate-system",
+        
+          title: "🧠 SOAP: What if Adam worked in a better coordinate system? — Muon vs AdamW after fine-tuning...",
+        
+        description: "Learning to learn Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap Shueyr Yehoshua Rothstein A 45-degree rotation explains how SOAP uses gradient correlations to decide how much to move in each direction.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/soap-a-better-coordinate-system/";
+          
+        },
+      },{
         id: "post-posts-2026-reimplement-figure-7a-muon",
         
           title: "💻 Does a Higher MSR Predict Better Resistance to Noise? — Muon vs AdamW after fine-tuning...",
