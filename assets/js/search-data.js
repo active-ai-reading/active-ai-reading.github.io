@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-social-muon-adamw-finetuning-gap",
+        
+          title: "📣 Lower pretraining loss, better fine-tuning? — Muon vs AdamW after fine-tuning...",
+        
+        description: "Communicate to the world Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap roey-magen Roey Magen Four social media versions of a surprising result: more pretraining data can reverse Muon's advantage over AdamW.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/social-muon-adamw-finetuning-gap/";
+          
+        },
+      },{
         id: "post-posts-2026-soap-a-better-coordinate-system",
         
           title: "🧠 SOAP: What if Adam worked in a better coordinate system? — Muon vs AdamW after fine-tuning...",

@@ -4,8 +4,45 @@
   <subtitle>One weekly digest per AI paper read by the class: critiques, rewritten sections, redrawn figures, and code.</subtitle>
   <link href="https://active-ai-reading.github.io/feed-weekly.xml" rel="self" type="application/atom+xml"/>
   <link href="https://active-ai-reading.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-13T09:38:00+00:00</updated>
+  <updated>2026-12-14T10:52:25+00:00</updated>
   <id>https://active-ai-reading.github.io/</id><entry>
+    <title>Week 7: Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap (22 class posts)</title>
+    <link href="https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/" rel="alternate" type="text/html"/>
+    <id>https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/</id>
+    <published>2026-12-13T12:00:00+00:00</published>
+    <updated>2026-12-14T00:00:00+00:00</updated>
+    <author><name>Active AI Reading</name></author>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Authors:&lt;/strong&gt; Catherine Li, Jingchu Gai, Andrej Risteski, Jacob Mitchell Springer, Aditi Raghunathan (2026)&lt;/p&gt;
+            
+            
+            &lt;p&gt;&lt;strong&gt;Class contributions (22):&lt;/strong&gt;&lt;/p&gt;
+            &lt;ul&gt;
+              &lt;li&gt;[Communicate to the world] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/social-muon-adamw-finetuning-gap/&quot;&gt;Lower pretraining loss, better fine-tuning?&lt;/a&gt; — Four social media versions of a surprising result: more pretraining data can reverse Muon&amp;#39;s advantage over AdamW.&lt;/li&gt;
+              &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/soap-a-better-coordinate-system/&quot;&gt;SOAP: What if Adam worked in a better coordinate system?&lt;/a&gt; — A 45-degree rotation explains how SOAP uses gradient correlations to decide how much to move in each direction.&lt;/li&gt;
+              &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/reimplement-figure-7a-muon/&quot;&gt;Does a Higher MSR Predict Better Resistance to Noise?&lt;/a&gt; — I reimplemented Figure 7(a) and tested whether MSR predicts how much weight noise a model can tolerate.&lt;/li&gt;
+              &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/reimplement-muon-adamw-dimension-sweep/&quot;&gt;Does Embedding Dimension Affect the One-Step MSR Crossover?&lt;/a&gt; — Investigating how embedding dimension affects the one-step MSR comparison between GD, Muon and AdamW.&lt;/li&gt;
+              &lt;li&gt;[Writing] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/muon-adamw-abstract-yakovafgin/&quot;&gt;When AdamW overtakes Muon after fine-tuning&lt;/a&gt; — How much pretraining data does it take for AdamW to overtake Muon?&lt;/li&gt;
+              &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/key-visual-muon-adamw-finetuning-gap-itamarfruchter/&quot;&gt;Three ways downhill: building intuition for SGD, AdamW and Muon&lt;/a&gt; — Throw balls on loss landscapes and watch SGD, AdamW and Muon hop down step by step, then train a 2×2 weight matrix to see what real Muon does that a 2-D map can&amp;#39;t show.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/follow-ups-muon-adamw-finetuning-gap-achior/&quot;&gt;follow-ups of Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap&lt;/a&gt; — Follow-ups worth doing Where is the fragility located? The paper shows muon creates more forgetting than adamw (for the relevant TPR), we...&lt;/li&gt;
+              &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/figure-2-redrawn/&quot;&gt;A better Figure 2: bigger models hand the win to AdamW sooner&lt;/a&gt; — One chart that shows at a glance what the four original panels say together.&lt;/li&gt;
+              &lt;li&gt;[Communicate to the world] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/extras-muon-adamw-finetuning-gap-adam-gabet/&quot;&gt;Muon vs AdamW Explainer Video&lt;/a&gt; — A 6-minute narrated explainer on why AdamW overtakes Muon after fine-tuning as pretraining data grows.&lt;/li&gt;
+              &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/Reducing-Forgetting-in-Muon-Through-Momentum-Reset/&quot;&gt;Reducing Forgetting in Muon Through Momentum Reset&lt;/a&gt; — How Muon&amp;#39;s stale momentum contributes to forgetting and why a simple momentum reset can help preserve previously learned knowledge.&lt;/li&gt;
+              &lt;li&gt;[Communicate to the world] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/extras-muon-adamw-finetuning-gap-3ruu/&quot;&gt;Muon vs AdamW after fine-tuning: poster&lt;/a&gt; — A poster summarizing the main results.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/literature-muon-adamw-finetuning-gap-ac59/&quot;&gt;Literature review of Muon vs AdamW after fine-tuning&lt;/a&gt; — 4 crucial topics that precede the article&lt;/li&gt;
+              &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/redo-graph-muon-adamw-finetuning-gap-idoravid/&quot;&gt;A better Figure 4&lt;/a&gt; — Putting GD and Muon on one ratio scale shows where each measure flips, and that they don&amp;#39;t flip together.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/authors-path-muon-adamw-finetuning-gap-yak0v/&quot;&gt;The authors&amp;#39; path: pretraining for post-training&lt;/a&gt; — How the Muon-AdamW paper continues a line of work from Aditi Raghunathan&amp;#39;s group at CMU on why the best pretrained model is not always the easiest one to fine-tune.&lt;/li&gt;
+              &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/trending-muon-adamw-finetuning-gap-7dsq/&quot;&gt;When does Muon have the edge?&lt;/a&gt; — Two recent papers look at why Muon can speed up pretraining and how a Muon variant performs during fine-tuning.&lt;/li&gt;
+              &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/reimplement-muon-adamw-finetuning-gap-4d-golombi/&quot;&gt;Reimplementing Figure 4d: One-step margin-to-spread ratio&lt;/a&gt; — Reproduced the crossover from Muon to gradient descent. All 20 seeds favored Muon at four facts per dimension and gradient descent at five.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/critique-muon-adamw-finetuning-gap-4r7v/&quot;&gt;Critique of Muon vs AdamW after fine-tuning&lt;/a&gt; — Extensive empirical evidence that Muon&amp;#39;s pretraining advantage reverses at fine-tuning, but the GD-based theory might not fully explain the gap.&lt;/li&gt;
+              &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/reimplement-muon-adamw-finetuning-gap-dw9i/&quot;&gt;Reimplementing MSR experiment&lt;/a&gt; — A simpliefied associative-memory experiment reproduces the results of the paper.&lt;/li&gt;
+              &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/hidden-gems-muon-adamw-finetuning-gap/&quot;&gt;Optimizer gains that do not survive the next stage: three recent papers nobody is sharing&lt;/a&gt; — Three November 2026 papers that, like this week&amp;#39;s, find that what an optimizer buys you in pretraining can vanish or flip later.&lt;/li&gt;
+              &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/week-7-muon-all-learning/&quot;&gt;Discarding the low singular values to improve Muon&amp;#39;s speed&lt;/a&gt; — Muon scales even tiny singular values to one. Preserving only the larger ones can reduce computation while preserving performance.&lt;/li&gt;
+              &lt;li&gt;[Communicate to the world] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/extras-muon-adamw-finetuning-gap-y6tf/&quot;&gt;Muon vs AdamW after fine-tuning: poster&lt;/a&gt; — Communicating the core ideas of Muon vs AdamW after fine-tuning.&lt;/li&gt;
+              &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/reimplement-muon-adamw-finetuning-gap-30uc/&quot;&gt;Reimplementing the margin-to-spread ratio of GD and Muon&lt;/a&gt; — I reimplemented the linear associative memory of Section 4: the one-step result (Theorem 4.2) matches the paper closely, the extended-training result does not.&lt;/li&gt;
+              
+            &lt;/ul&gt;
+            &lt;p&gt;&lt;a href=&quot;https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/&quot;&gt;View full paper hub on Active AI Reading →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry><entry>
     <title>Week 6: LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures (23 class posts)</title>
     <link href="https://active-ai-reading.github.io/papers/llm-jepa/" rel="alternate" type="text/html"/>
     <id>https://active-ai-reading.github.io/papers/llm-jepa/</id>
