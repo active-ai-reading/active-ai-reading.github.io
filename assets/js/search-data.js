@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-hidden-gems-muon-adamw-finetuning-gap-ao3i",
+        
+          title: "🔭 What Else Matters for the Fine-Tuning Gap? — Muon vs AdamW after fine-tuning...",
+        
+        description: "Paper scouting Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap Reuvenspitz Two recent papers revisit forgetting and plasticity through update geometry and the design of adaptation experiments.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/hidden-gems-muon-adamw-finetuning-gap-ao3i/";
+          
+        },
+      },{
         id: "post-posts-2026-social-muon-adamw-finetuning-gap",
         
           title: "📣 Lower pretraining loss, better fine-tuning? — Muon vs AdamW after fine-tuning...",
