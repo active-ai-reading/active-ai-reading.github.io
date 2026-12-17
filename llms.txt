@@ -246,6 +246,7 @@ Overview: Tentative for week 7: that day (13 Dec) has a guest lecture on visuali
 Authors: Nathan Cloos, Antonio Norelli, Daniel Durbin, Jacob Andreas, Daniela Rus, Phillip Isola (2026)
 Overview: Thanks to Tamar Rott Shaham for suggesting this paper.
 
+- [The authors' path of Is this machine playing?](https://active-ai-reading.github.io/posts/2026/authors-machine-playing-2xt8/) (Research skills): three reaserch path combined into one
 
 ### Week 9: [Diffusion Language Models are Super Data Learners](https://active-ai-reading.github.io/papers/diffusion-super-data-learners/) (arXiv:2511.03276)
 Authors: Jinjie Ni, Qian Liu, Longxu Dou, Chao Du, Zili Wang, Hang Yan, Tianyu Pang, Michael Qizhe Shieh (2025)

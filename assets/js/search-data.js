@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-authors-machine-playing-2xt8",
+        
+          title: "🔬 The authors' path of Is this machine playing? — Is this machine playing?",
+        
+        description: "Research skills Is this machine playing? matan2001 three reaserch path combined into one",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/authors-machine-playing-2xt8/";
+          
+        },
+      },{
         id: "post-posts-2026-hidden-gems-muon-adamw-finetuning-gap-ao3i",
         
           title: "🔭 What Else Matters for the Fine-Tuning Gap? — Muon vs AdamW after fine-tuning...",
