@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-critique",
+        
+          title: "🔬 Is this paper too long for no reason? — Is this machine playing?",
+        
+        description: "Research skills Is this machine playing? shniki Shani Maor A critique about 'Is this machine playing?'.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/critique/";
+          
+        },
+      },{
         id: "post-posts-2026-authors-machine-playing-2xt8",
         
           title: "🔬 The authors' path of Is this machine playing? — Is this machine playing?",
