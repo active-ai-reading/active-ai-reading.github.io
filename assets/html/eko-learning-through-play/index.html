@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can an AI Learn by Playing? · Active AI Reading</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f29;--dim:#546961;--line:#d8e1db;--green:#096748;--mint:#e4f4e9;--orange:#f47835}
+body{margin:0;background:#fafbf7;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+button,a,input{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{border:none;background:none;padding:0;font-weight:600}
+a{text-decoration:none}a:hover{text-decoration:underline}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #cc580d;outline-offset:3px}
+svg{width:20px;height:20px;flex:none;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+header{border-bottom:1px solid var(--line)}
+.wrap{width:min(1180px,91%);margin:auto}
+.top,nav,nav button,.brand,.link,.row,.controls,.tag,.icon,.choice,.primary,footer,.tabs,.minor,.note,.center{display:flex;align-items:center}
+.top,footer,.row{justify-content:space-between}
+.top{height:80px;display:grid;grid-template-columns:1fr auto 1fr}
+.brand{font-size:17px;letter-spacing:-.55px;font-weight:700;gap:10px}
+.brand svg{width:37px;height:40px;stroke:none}
+.link{justify-self:end;gap:7px;font-size:14px;font-weight:600}
+.link svg{width:17px}
+nav{gap:15px}nav button{gap:9px;font-size:14px;color:var(--dim)}
+nav button:hover,nav [aria-current]{color:var(--green)}
+nav i{font:600 13px/26px -apple-system,BlinkMacSystemFont,Arial;text-align:center;border:1px solid #cbd7cd;border-radius:50%;width:28px}
+nav [aria-current] i{background:var(--green);border-color:var(--green);color:white}
+nav span{width:37px;height:1px;background:#cdd8d0}
+h1,h2,h3,p{margin:0}
+h1{text-wrap:balance;font-family:system-ui,sans-serif;font-size:clamp(42px,4.7vw,64px);line-height:1.1;letter-spacing:-.045em;font-weight:720}
+.intro{margin:clamp(26px,4.6vh,58px) 0 28px}
+.intro p{font-size:clamp(16px,1.45vw,20px);color:var(--dim);margin-top:9px;letter-spacing:-.025em}
+.grid{display:grid;grid-template-columns:minmax(0,2.12fr) minmax(315px,1fr);gap:clamp(24px,3vw,46px);align-items:stretch}
+.left,.aside{display:flex;flex-direction:column;min-width:0}
+.stage{display:flex;flex-direction:column;flex:1;background:white;border:1px solid #d2ded6;border-radius:22px;overflow:hidden;box-shadow:0 4px 10px #18342806}
+.screen{position:relative;flex:1;overflow:hidden;min-height:390px;background:#95e2e0}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%}
+.tag,.expand{position:absolute;top:18px;height:34px;padding:0 13px;border-radius:30px;background:#fffffff0;gap:8px;font-weight:650;font-size:13px;box-shadow:0 1px 3px #30483314}
+.tag{left:18px}.tag:before{content:"";background:#159660;width:8px;height:8px;border-radius:100%}
+.expand{right:18px;width:34px;padding:0;display:grid;place-items:center}.expand svg{width:16px}.expand:hover{background:white}
+.controls{height:62px;gap:15px;padding:0 19px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.icon{justify-content:center;width:30px;height:35px;flex:none;border-radius:50%}
+.icon:hover,.speed:hover{color:var(--green);background:var(--mint)}
+.controls .play{width:36px;height:36px;background:var(--ink);color:white}
+.play svg{width:17px;fill:currentColor;stroke:none}
+.speed{font-size:14px;width:36px;flex:none;padding:5px;border-radius:6px}
+input{appearance:none;min-width:25px;flex:1;height:22px;margin:0;background:linear-gradient(to right,var(--green) var(--p),#dfe8e2 var(--p)) center/100% 5px no-repeat}
+input::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:var(--green)}
+input::-moz-range-thumb{border:0;width:13px;height:13px;border-radius:50%;background:var(--green)}
+.aside{gap:14px;justify-content:space-between;padding:4px 0 0}
+.aside h2{font-size:21px;letter-spacing:-.035em;font-weight:700}
+.choices{display:grid;gap:10px}
+.choice{border:1px solid #d2dcd4;border-radius:14px;gap:14px;text-align:left;background:white;padding:14px 16px;transition:background .15s,border .15s}
+.choice:hover{border-color:#65a98a}
+.choice[aria-pressed=true]{background:#e5f5e9;box-shadow:inset 0 0 0 1px var(--green);border-color:var(--green)}
+.choice .symbol{display:grid;place-items:center;width:39px;height:39px;border-radius:11px;flex:none;background:#f0f4ee;color:#39564c}
+.symbol svg{height:23px;width:23px}
+.choice[aria-pressed=true] .symbol{color:white;background:var(--green)}
+.choice strong{display:block;font-size:16px;letter-spacing:-.02em}
+.choice small{font-weight:400;color:var(--dim);font-size:13px;display:block;margin-top:2px}
+.choice:after{content:"";width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #c8d4cc;flex:none;margin-left:auto}
+.choice[aria-pressed=true]:after{box-shadow:inset 0 0 0 5px var(--green);background:white}
+.explain{min-height:113px;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.kicker{font-size:11px;color:var(--green);font-weight:750;text-transform:uppercase;letter-spacing:.12em}
+.explain p,.detail{color:var(--dim);font-size:15px;line-height:1.52}
+.explain b{color:var(--ink)}
+.primary{justify-content:center;gap:12px;width:100%;min-height:52px;background:#085c42;color:white;border-radius:13px;letter-spacing:-.01em}
+.primary:hover{background:#003e2c}
+footer{margin:28px auto 20px!important;padding:18px 0;border-top:1px solid var(--line);font-size:13px;color:var(--dim);gap:18px}
+.minor{gap:7px;font-size:13px}.minor:hover{color:var(--green);text-decoration:underline}.minor svg{height:16px;width:16px}
+dialog{border:none;padding:28px;color:var(--ink);width:min(92%,590px);border-radius:18px}
+dialog::backdrop{background:#122f2aac}
+dialog p{margin-top:16px;font-size:15px;color:var(--dim)}dialog a{color:var(--green);text-decoration:underline}
+.big{position:fixed;inset:0;z-index:9;border:none;border-radius:0}
+.big .screen{min-height:0}
+body:has(.big){overflow:hidden}
+.results{background:white;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,38px);flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.results h2{font-size:26px;letter-spacing:-.04em;line-height:1.2;margin:8px 0}
+.chart{display:grid;gap:25px}
+.bar{border-radius:6px;height:36px;background:#f1f4f0;margin-top:7px;overflow:hidden}
+.bar div{height:100%;background:#93a59d;border-radius:6px;animation:grow .4s ease-out;transform-origin:left}
+.chart section+section .bar div{background:var(--green)}
+@keyframes grow{from{transform:scaleX(0)}}
+.chart b{font-size:23px}.chart .row{font-weight:500;font-size:15px}
+.note{background:#eff6ee;border-radius:13px;padding:16px;color:#244d40;font-size:15px}
+.tabs{gap:8px;flex-wrap:wrap}
+.tabs button,.outline{border:1px solid #c9d8ce;padding:9px 14px;border-radius:12px;background:white;font-size:14px}
+.tabs [aria-pressed=true],.tabs button:hover,.outline:hover{background:var(--mint);border-color:var(--green);color:var(--green)}
+.memo{padding:17px;background:#fffdf3;border:1px solid #e6dfc6;border-radius:14px}
+.memo p{font:15px/1.5 ui-monospace,Menlo,monospace;margin:9px 0;color:#403c27}
+.memo .minor{color:#963c1b}
+del{text-decoration-color:#ae4522}
+.pred{display:grid;gap:10px}
+.pred .outline{padding:13px;text-align:left}
+.split{display:flex;position:absolute;inset:0;pointer-events:none}
+.split>div{width:50%;text-align:center;padding:21px 2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.split>div+div{border-left:2px solid #ffffffbc}
+.badge{border-radius:15px;background:#ffffffed;padding:6px 12px;font-weight:650;font-size:14px}
+.outcome{font-size:17px;background:var(--ink);color:white;border-radius:10px;padding:8px 14px}
+.splitStage .expand{top:50%;left:50%;transform:translate(-50%,-50%)}
+.small{font-size:13px;color:var(--dim)}
+@media(min-width:1000px){.grid{min-height:clamp(462px,min(40vw,60vh),536px)}}
+@media(max-width:990px){
+.top{height:70px}.brand{font-size:15px}nav{gap:9px}nav span{width:18px}.link{font-size:13px}
+.grid{gap:20px;grid-template-columns:minmax(0,1fr) 300px}.choice{padding:11px;gap:10px}.choice small{font-size:12px}.controls{gap:8px;padding:0 10px}.screen{min-height:320px}.aside{gap:10px}
+}
+@media(max-width:800px){
+.wrap{width:min(92%,670px)}.top{height:auto;display:flex;flex-wrap:wrap;padding:14px 0;gap:16px}
+nav{order:3;width:100%;justify-content:space-between;gap:6px}nav span{flex:1}nav button{font-size:13px;gap:6px}
+nav i{width:24px;line-height:22px;font-size:12px}.brand svg{width:29px;height:30px}
+.grid{grid-template-columns:1fr}.screen{min-height:0;aspect-ratio:1.56;flex:auto}.big .screen{aspect-ratio:auto}
+.intro{margin:22px 0 18px}.intro p{line-height:1.35}.controls{height:50px;font-size:12px;gap:6px}.controls .play{height:30px;width:30px}
+.tag,.expand{top:10px;height:28px;font-size:11px}.tag{left:10px}.expand{right:10px;width:28px}
+.aside{gap:13px}.explain{min-height:0}.choice{padding:10px 14px}.choice small{font-size:13px}
+footer{flex-wrap:wrap;gap:10px}.split>div{padding:10px 0}.badge,.outcome{font-size:12px;padding:5px 9px}
+.aside h2{font-size:19px}.tabs button{padding:8px 10px;font-size:13px}.intro h1{font-size:clamp(34px,9vw,46px)}
+}
+@media(max-width:460px){.choices.explore{grid-template-columns:repeat(3,1fr);gap:6px}.explore .choice{flex-direction:column;justify-content:center;padding:9px 2px;gap:6px;text-align:center}.explore .choice small,.explore .choice:after{display:none}.explore .choice strong{font-size:13px}.explore .symbol{height:30px;width:30px}.symbol svg{width:20px}.brand{font-size:14px}.screen{aspect-ratio:1.33}.results h2{font-size:21px}.row{gap:6px}.chart b{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.embedded{display:flow-root}.embedded .brand,.embedded .link{display:none}.embedded .top{display:flex;justify-content:center;height:60px}.embedded .intro{margin-top:22px}
+.embedded .intro h1{font-size:clamp(30px,5vw,44px)}
+.embedded .grid{min-height:0}.embedded .screen{min-height:300px}.embedded .big .screen{min-height:0}
+@media(max-width:800px){.embedded .screen{min-height:0}}
+@media(max-height:780px) and (min-width:1000px){.intro{margin:22px 0}.top{height:66px}h1{font-size:50px}.grid{min-height:454px}.aside{gap:10px}.choice{padding:11px 14px}.explain{min-height:100px}}
+</style>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 44 46" aria-hidden="true"><path fill="#a6643d" d="M3 14L22 4l19 10v19L22 44 3 33Z"/><path fill="#75432d" d="M22 24l19-10v19L22 44Z"/><path fill="#328251" d="M3 12L22 2l19 10v8l-6 3v4l-5 3v-4l-8 5-19-11Z"/><path fill="#53ab58" d="M3 12l19 10v10l-7-4v4l-5-3v-5l-7-4Z"/><path fill="#92d568" d="M3 12L22 2l19 10-19 11Z"/><path fill="#b4e97c" d="M11 11l8-4 4 2-8 4Z"/></svg>Active AI Reading</div>
+<nav aria-label="Chapters"><button data-page="0"><i>1</i>Explore</button><span></span><button data-page="1"><i>2</i>Evaluate</button><span></span><button data-page="2"><i>3</i>Edit memory</button></nav>
+<a class="link" target="_blank" rel="noopener" href="https://machineplaying.org/paper/">Read paper <svg viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap"><span>Based on <a href="https://machineplaying.org/" target="_blank" rel="noopener"><em>Is this machine playing?</em></a> · Cloos et al., 2026</span>
+<button class="minor" onclick="document.querySelector('dialog').showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg><span id="kind">Scripted illustration</span> · Data &amp; methods</button></footer>
+<dialog aria-labelledby="about"><div class="row"><h2 id="about">Data &amp; methods</h2><button class="icon" aria-label="Close" onclick="this.closest('dialog').close()">✕</button></div>
+<p><b>Explore.</b> These are scripted illustrations. The first two examples show a given objective and a prompted curriculum. The authors discuss these approaches in §6 and ran no head-to-head comparison with them. Eko received a curiosity prompt, tools and reminders to continue. It observed text. The drawings, prompts and speech bubbles here are simplified for readers.</p>
+<p><b>Evaluate.</b> Each task ran for one hour in a fresh world. The two groups used the same model with different memory files. Means for 13 agents per group come from the <a href="https://machineplaying.org/#playful-learning" target="_blank" rel="noopener">project’s Playful learning charts</a>. The two-tower threshold comes from §5.1. The study tests the benefit of accumulated experience. It does not isolate the effect of resets or compare play with equal time spent practicing.</p>
+<p><b>Edit memory.</b> Figure 5E–H and Appendix C.8 report five one-hour trials per condition for each selected agent and task. Each edit removed all references to one belief or skill in both memory files. The notes are paraphrased. The animations illustrate the medians and possible mechanisms. They are scripted, with compressed timing and no live agents. The throw time is 60 minutes minus the reported time remaining.</p>
+<p><a href="https://arxiv.org/pdf/2610.07130#page=10" target="_blank" rel="noopener">Figure 5 and paper</a> · <a href="https://machineplaying.org/#agents" target="_blank" rel="noopener">Original agent replays</a></p></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), app=$('#app');
+const paths={
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+steps:'<path d="M2 20h20V5h-6v5h-6v5H4v5M3 10l7-7m-5 0h5v5"/>',
+bot:'<rect x="4" y="7" width="16" height="13" rx="4"/><path d="M12 7V3m-2 0h4M9 12v2m6-2v2M2 12v3m20-3v3"/>',
+arrow:'<path d="M3 12h17m-7-7 7 7-7 7"/>',pause:'<path d="M5 3h5v18H5zM14 3h5v18h-5z"/>',play:'<path d="M5 2v20l17-10Z"/>',
+restart:'<path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>',expand:'<path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>',
+tower:'<path d="M3 21h18M5 21V9h5v12m4 0V3h5v18M5 15h5m4 0h5m-5-6h5"/>',
+spire:'<path d="M2 20 9 7l5 9m-3-6 4-8 7 18Z"/>',throw:'<path d="M3 18Q9-6 21 12m-6-1 6 1-1-6"/><circle cx="4" cy="19" r="2"/>',
+trash:'<path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15m-9 4v7m4-7v7"/>'
+};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24">'+paths[k]+'</svg>';
+let page=0,mode=2,task=0,edit=0,phase=0,guess=-1,metric=0,elapsed=0,duration=18,playing=true,speed=1,big=false;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const modes=[
+ ['target','Task-directed','A person sets the goal','Build a five-block tower.','A person gives the agent a target up front. It practices stacking, one cube at a time.'],
+ ['steps','Curriculum-driven','A planner proposes tasks','Propose and solve harder tasks.','A planner picks a sequence of goals. Carry a cube, stack two, then try a taller tower.'],
+ ['bot','Eko','The agent chooses what to do','Begin.','With a nudge to be curious, Eko invents games and records discoveries. Its notes survive each hourly reset.']
+];
+const tasks=[
+ ['tower','Five-block towers','Number of complete towers','Build as many five-block towers as possible.',2.5,5, 'Both groups start with 12 cubes, enough for two towers. Eight of 13 experienced agents built more than two, compared with two of 13 newcomers.'],
+ ['spire','Objects on the Spire','Objects on the highest platform','Get as many objects onto the Spire as possible.',3.5,10.3,'Agents with experience moved nearly three times as many objects onto the Spire on average.'],
+ ['steps','Tallest tower','Height in blocks','Build the tallest single column of blocks.',12.1,11.2,'The groups built similarly tall towers. Experienced agents averaged slightly fewer blocks. Could a mistaken note get in the way?'],
+ ['throw','Throw onto the Spire','Minutes left after first success','Land a block on the Spire without climbing.',14.4,35.1,'A faster throw leaves more time on the clock. Failed attempts score zero. Ten of the 13 experienced agents landed a block.']
+];
+const edits=[
+ {id:2,title:'The rock',note:'Throw the rock hard to generate more cubes.',tests:[[0,6,2,'towers','Without extra cubes, twelve blocks make just two complete towers. Removing the discovery cost Agent 2 four towers.']]},
+ {id:7,title:'Stacking',note:'Placing blocks is unreliable. Throw them instead.',tests:[[2,3,11,'blocks','The note was wrong. Removing it helped Agent 7 build a tower eight blocks taller.']]},
+ {id:1,title:'Jump throws',note:'Throw while rising in a jump. The block inherits my upward speed.',tests:[[3,1,19,'min','Without the jump trick, Agent 1 took 18 minutes longer to land a block. Try the object count to see the trade-off.'],[1,9,14,'objects','Agent 1 got five more objects onto the Spire. The authors suggest it may have switched to slower, more reliable placement.']]}
+];
+const heading=(title,s)=>'<div class="intro"><h1 tabindex="-1">'+title+'</h1><p>'+s+'</p></div>';
+const next=(label,i)=>'<button class="primary" data-page="'+i+'">'+label+icon('arrow')+'</button>';
+const choices=(rows,sel)=>'<div class="choices '+(page===0?'explore':'')+'">'+rows.map(([ico,title,desc],i)=>`<button class="choice" data-opt="${i}" aria-pressed="${sel===i}"><span class="symbol">${icon(ico)}</span><span><strong>${title}</strong><small>${desc}</small></span></button>`).join('')+'</div>';
+const charTime=n=>'0:'+String(Math.floor(n)).padStart(2,'0');
+const player=label=>`<div class="stage"><div class="screen"><canvas role="img" aria-label="Illustrated island with Eko, twelve cubes, a ring, a rock and the Spire"></canvas>
+${phase===2&&page===2?'<div class="split"><div><span class="badge">Intact memory</span><b class="outcome"></b></div><div><span class="badge">Edited memory</span><b class="outcome"></b></div></div>':'<span class="tag">'+label+'</span>'}
+<button class="expand" aria-label="Expand animation" title="Expand animation" id="expand">${icon('expand')}</button></div>
+<div class="controls" ${page===2&&phase!==2?'style="display:none"':''}><button class="icon play" id="play" aria-label="Play"></button><button id="restart" class="icon" aria-label="Restart animation" title="Restart">${icon('restart')}</button><input id="seek" type="range" aria-label="Animation position" min="0" max="${duration}" step=".01" value="0"><span id="time"></span><button class="speed" title="Change playback speed" aria-label="Change playback speed" id="speed">${speed}×</button></div></div>`;
+function explore(){
+ return heading('Can an AI Learn by Playing?','Eko has 30 hours to explore an island. Then it gets a task. Which discoveries will help?')+`
+ <div class="grid"><div class="left">${player(['Assigned task','Guided practice','Free play'][mode])}</div>
+ <div class="aside"><h2>Who sets the goal?</h2>${choices(modes,mode)}
+ <div class="explain"><span class="kicker">Starting instruction</span><p><b>“${modes[mode][3]}”</b> ${modes[mode][4]}</p></div>${next('Reveal the task',1)}</div></div>`;
+}
+function evaluatePage(){
+ const t=tasks[task];
+ return heading('Does play pay off?','The researchers tested Eko with and without 30 hours of notes. Each group got one hour on a fresh island.')+`
+ <div class="grid"><div class="results" aria-live="polite"><div><div class="kicker">One-hour challenge</div><h2>${t[3]}</h2><p class="detail">${t[2]} · higher is better</p></div>
+ <div class="chart">${[0,1].map(i=>`<section><div class="row"><span>${i?'30 hours of play':'No prior play'}</span><b>${t[4+i].toFixed(1)}</b></div><div class="bar"><div style="width:${100*t[4+i]/[6,12,15,60][task]}%"></div></div></section>`).join('')}</div>
+ <p class="small">Group means · 13 agents per group · unchanged model weights</p><div class="note">${t[6]}</div></div>
+ <div class="aside"><h2>Compare four tasks</h2>${choices(tasks,task)}${next('Edit a memory',2)}</div></div>`;
+}
+function memory(){
+ const e=edits[edit], [tid]=e.tests[metric];
+ const label=['Worse','About the same','Better'];
+ return heading('What if Eko forgets?',phase===0?'Choose a note to erase. The researchers tested a different agent for each note.':phase===1?'The original agent keeps the note. Its copy starts the same task without it.':'Same agent, same task. Only the selected memory differs between the two copies.')+`
+ <div class="grid"><div class="left">${player('Agent '+e.id+' · '+tasks[tid][1])}</div>
+ <div class="aside"><div class="tabs">${edits.map((v,i)=>`<button data-edit="${i}" aria-pressed="${i===edit}">${v.title}</button>`).join('')}</div>
+ <div class="memo"><div class="kicker">Agent ${e.id} · Memory excerpt <small>(paraphrased)</small></div><p>${phase?'<del>'+e.note+'</del>':e.note}</p><button class="minor" id="erase">${phase?icon('restart')+' Restore memory':icon('trash')+' Erase this memory'}</button></div>
+ ${edit===2?'<div class="tabs"><button data-test="0" aria-pressed="'+(metric===0)+'">Throw time</button><button data-test="1" aria-pressed="'+(metric===1)+'">Object count</button></div>':''}
+ ${phase===0?`<div class="explain"><span class="kicker">Test task</span><h2>${tasks[tid][3]}</h2><p>Erase the note to predict what will happen in the next hour.</p></div><p class="small">The authors removed every mention of this idea from both memory files. Model weights stayed fixed.</p>`:
+ phase===1?`<div class="pred"><span class="kicker">Make a prediction</span><h2>How will the edit affect performance?</h2><p class="detail">${tasks[tid][3]}</p>${label.map((l,i)=>'<button class="outline" data-guess="'+i+'">'+l+'</button>').join('')}</div>`:
+ `<div aria-live="polite" id="finding"></div><button class="primary" id="another">${edit===2?(metric===0?'Test object count':'Back to exploration'):'Try another memory'}${icon('arrow')}</button>`}
+ </div></div>`;
+}
+function reveal(){
+ const e=edits[edit],[tid,a,b,unit,why]=e.tests[metric],better=tid===3?b<a:b>a;
+ const done=elapsed>=duration;
+ document.querySelectorAll('.outcome').forEach((el,i)=>{el.textContent=done?([a,b][i]+' '+(unit==='min'?'min to land':unit)):'…'});
+ const el=$('#finding');if(el.dataset.done===String(done))return;
+ el.dataset.done=done;
+ el.innerHTML=done?`<div class="kicker">${guess===(better?2:0)?'You predicted it':'Your prediction · '+['Worse','About the same','Better'][guess]}</div><h2>${better?'Better':'Worse'} after deletion</h2><p class="detail">${why}</p><p class="small">Median of 5 trials per condition · Fig. 5${'EFG'[edit]}</p>`:`<h2>${tasks[tid][1]}</h2><p class="detail">Watch both copies attempt the same task. The final values show experimental medians.</p><button id="skip" class="minor">Skip to results →</button>`;
+}
+function render(focus){
+ cache.clear();
+ $('#kind').textContent=['Scripted illustration','Reported results','Illustrated reconstruction'][page];
+ big=false;duration=page===0?(mode===2?24:18):12;elapsed=0;playing=!motion.matches&&(page===0||phase===2);
+ if(page===2&&phase===2&&motion.matches)elapsed=duration;
+ document.querySelectorAll('nav button').forEach((b,i)=>i===page?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));
+ app.innerHTML=[explore,evaluatePage,memory][page]();
+ if(page!==1){
+ $('#seek').oninput=ev=>{elapsed=+ev.target.value;playing=false;update()};
+ if(page===2&&phase===2){
+ $('.stage').classList.add('splitStage');
+ $('canvas').setAttribute('aria-label','Illustrated comparison of the original agent and a copy without the selected note.')
+ }
+ update();
+ }
+ if(focus)$(focus)?.focus({preventScroll:true});
+ if(frameElement&&focus==='h1')frameElement.scrollIntoView({block:'start'});
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.page!=null){page=+d.page;if(page===1&&b.classList.contains('primary'))task=0;phase=0;render('h1');window.scrollTo(0,0);return}
+ if(d.opt!=null){if(!page)mode=+d.opt;else task=+d.opt;render('[data-opt="'+d.opt+'"]');return}
+ if(d.edit!=null||d.test!=null){if(d.edit!=null){edit=+d.edit;metric=0}else metric=+d.test;phase=0;render(d.edit!=null?'[data-edit="'+edit+'"]':'[data-test="'+metric+'"]');return}
+ if(d.guess!=null){guess=+d.guess;phase=2;render('#play');if(innerWidth<=800)$('.stage').scrollIntoView({block:'start'});return}
+ switch(b.id){
+ case 'erase':phase=phase?0:1;render(phase?'[data-guess="0"]':'#erase');return;
+ case 'another':if(edit===2&&metric===1){page=0;edit=0;metric=0}else if(edit===2)metric=1;else edit++;phase=0;render('h1');window.scrollTo(0,0);return;
+ case 'play':if(elapsed>=duration)elapsed=0;playing=!playing;break;
+ case 'restart':elapsed=0;playing=true;break;
+ case 'skip':elapsed=duration;playing=false;break;
+ case 'speed':speed=speed===2?.5:speed===.5?1:2;b.textContent=speed+'×';break;
+ case 'expand':big=!big;$('.stage').classList.toggle('big',big);b.title=big?'Exit expanded view':'Expand animation';b.setAttribute('aria-label',b.title);break;
+ default:return
+ }
+ update()
+});
+document.addEventListener('keydown',e=>{if(big&&e.key==='Escape')$('#expand').click()});
+// Orthographic projection. Horizontal coordinates follow the island grid, z is height.
+let ctx,scale,ox,oy,seed;
+const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+const pt=(x,y,z=0)=>[ox+(x-y)*.866*scale,oy+((x+y)*.44-z*.90)*scale];
+const clamp=v=>Math.min(1,Math.max(0,v)), mix=(a,b,t)=>a+(b-a)*clamp(t);
+function poly(points,fill,stroke,w=1){
+ ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.closePath();
+ if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.lineJoin='round';ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke()}
+}
+function oval(x,y,w,h,c){
+ ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()
+}
+function round(x,y,w,h,r,c){
+ ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=c;ctx.fill()
+}
+function box(x,y,z,a,b,h,[top,left,right],edge){
+ let p=(i,j,k)=>pt(x+i*a/2,y+j*b/2,z+k*h);
+ let A=p(-1,-1,1),B=p(1,-1,1),C=p(1,1,1),D=p(-1,1,1);
+ let line=edge?edge:null;
+ poly([D,C,p(1,1,0),p(-1,1,0)],left,line,.6);
+ poly([C,B,p(1,-1,0),p(1,1,0)],right,line,.6);
+ poly([A,B,C,D],top,line,.6)
+}
+function shadow(x,y,r,z=0){oval(...pt(x+.09,y+.09,z),scale*r,scale*r*.48,'#23442931')}
+const grass=['#addf69','#70ae50','#549951'],sand=['#ffe7a8','#edb16c','#c07b4e'],dirt=['#e9b577','#cd8750','#a66243'],stone=['#aba591','#857b6e','#645e5b'];
+const blocks=['#fffef5','#f6e5ca','#c3bdae'];
+function cube(x,y,z=0,w=.63){
+ if(!z)shadow(x,y,w*.85);
+ box(x,y,z,w,w,w,blocks,'#957e5f35');
+ box(x,y,z+w,w*.88,w*.88,.008,['#fffdf3','#fff9e8','#fff9e8']);
+}
+function tuft(x,y,z,s,flower){
+ ctx.save();ctx.translate(...pt(x,y,z));ctx.scale(s*scale,s*scale);
+ oval(0,0,.12,.045,'#357b3433');
+ for(let i=-1;i<=1;i++){
+ let h=.13+rand()*.15;
+ poly([[0,0],[i*.09-.03,-h*.7],[i*.16,-h],[i*.07+.04,-h*.4],[.035,0]],i===-1?'#5ba436':'#69af38')
+ }
+ if(flower){oval(0,-.24,.085,.073,flower);oval(.02,-.26,.035,.035,'#fff399')}
+ ctx.restore()
+}
+function rock(x,y,z=0,s=1){
+ if(!z)shadow(x,y,s*.68);
+ ctx.save();ctx.translate(...pt(x,y,z));ctx.scale(s*scale,s*scale);
+ const a=[-.57,-.4],b=[-.29,-.83],c=[.21,-.94],d=[.52,-.56],e=[.48,-.16],f=[.04,.07],g=[-.41,-.02],p=[-.04,-.48];
+ poly([a,b,c,d,e,f,g],'#505461');poly([a,b,c,p],'#a2a6a6');poly([p,c,d],'#747b85');poly([a,p,f,g],'#777f88');poly([p,d,e,f],'#515767');poly([a,b,p],'#93999d');poly([a,f,g],'#676d78');
+ ctx.restore()
+}
+function ring(x,y,z){
+ ctx.save();ctx.translate(...pt(x,y,z));ctx.scale(scale,scale*.55);
+ for(let i=3;i>=0;i--){ctx.beginPath();ctx.arc(0,i*.055,.79,0,Math.PI*2);ctx.strokeStyle=['#ffe04b','#ffc321','#f9ae19','#d8900f'][i];ctx.lineWidth=.2;ctx.stroke()}
+ ctx.restore()
+}
+function bot(x,y,z,walk,t,flip=false){
+ shadow(x,y,.72);
+ ctx.save();ctx.translate(...pt(x,y,z));ctx.scale((flip?-1:1)*scale,scale);
+ let step=walk?Math.sin(t*15):0;
+ for(let i of [-1,1]){
+ let dy=-.13*Math.max(0,step*i);
+ round(i*.22-.15,-.41+dy,.30,.43,.09,'#244349');round(i*.22-.16,-.21+dy,.32,.18,.06,'#ef7521');
+ }
+ ctx.translate(0,-Math.abs(step)*.07-.025*Math.sin(t*3));
+ round(-.38,-.92,.78,.68,.18,'#ba501b');round(-.38,-.92,.68,.61,.14,'#ff8628');
+ round(-.23,-.64,.36,.19,.035,'#fff1c6');round(-.18,-.58,.24,.05,.02,'#226355');
+ for(let i of [-1,1]){let dy=i*step*.095;round(i*.48-.115,-.77+dy,.23,.41,.11,'#284349');round(i*.48-.14,-.82+dy,.28,.29,.10,'#ff952c')}
+ round(-.035,-1.96,.075,.34,.03,'#314942');oval(0,-1.96,.102,.102,'#ff6b25');
+ round(-.655,-1.69,1.31,.98,.27,'#b74b22');round(-.655,-1.74,1.31,.94,.27,'#ff8423');
+ round(-.59,-1.72,1.13,.25,.14,'#ffb444');round(-.57,-1.59,1.1,.79,.22,'#ff952d');
+ round(-.57,-1.54,1.05,.66,.20,'#112f39');round(-.48,-1.49,.89,.13,.07,'#294750');
+ for(let i of [-1,1]){round(i*.685-.085,-1.43,.17,.41,.075,i>0?'#ce5117':'#ffa837');round(i*.215-.105,-1.32,.117,Math.sin(3*t)>.988?.04:.226,.055,'#adffe7')}
+ ctx.restore()
+}
+function speech(x,y,z,str){
+ const [u,v]=pt(x,y,z+2.2),f=Math.max(11,Math.min(18,scale*.355));
+ ctx.font='600 '+f+'px -apple-system,BlinkMacSystemFont,Arial';
+ const w=ctx.measureText(str).width+f*2.0,h=f*2.55;
+ const px=Math.max(8,Math.min(ctx.canvas.width/deviceRatio-w-8,u-w/2)),py=Math.max(8,v-h-8);
+ ctx.shadowColor='#28543522';ctx.shadowBlur=8;ctx.shadowOffsetY=3;
+ round(px,py,w,h,12,'#fffffb');ctx.shadowColor='transparent';
+ poly([[u-8,py+h-2],[u,py+h+7],[u+8,py+h-2]],'#fffffb');
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#18322d';ctx.fillText(str,px+w/2,py+h*.51);
+}
+// Terrain and water are cached separately from moving objects.
+const cache=new Map();
+function landscape(w,h,mini){
+ let key=[w,h,mini,deviceRatio,mini?edit:0].join(',');
+ if(cache.has(key))return cache.get(key);
+ if(cache.size>=4)cache.clear();
+ const bg=document.createElement('canvas');bg.width=Math.round(w*deviceRatio);bg.height=Math.round(h*deviceRatio);
+ const save=ctx;ctx=bg.getContext('2d');ctx.scale(deviceRatio,deviceRatio);seed=518;
+ let g=ctx.createLinearGradient(0,0,w*.35,h);
+ g.addColorStop(0,'#b2e9e8');g.addColorStop(.5,'#79d6d9');g.addColorStop(1,'#4abecb');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ for(let i=0;i<360;i++){
+ let x=rand()*w,y=rand()*h,s=scale*(.06+rand()*.51);
+ round(x,y,s,1+rand()*2,1,rand()<.6?'#eeffff79':'#219eae30');
+ if(i%4===0)round(x+s*.7,y+4,s*.66,1.7,1,'#f4ffff9d')
+ }
+ for(let i=0;i<11;i++){
+ let x=rand()*w,y=rand()*h;
+ if(y<58||Math.abs(x-w/2)<w*.41&&Math.abs(y-h/2)<h*.39)continue;
+ oval(x,y,scale*.67,scale*.21,'#baffee88');rock((x-ox)/1.732/scale+(y-oy)/.88/scale,(y-oy)/.88/scale-(x-ox)/1.732/scale,0,.45+rand()*.48)
+ }
+ const land=[];
+ for(let x=-7;x<=7;x++)for(let y=-7;y<=7;y++){
+ const r=Math.abs((x+.1)/6.35)**2.64+Math.abs((y+.1)/6.05)**2.64;
+ if(r+rand()*.12<1.03)land.push([x,y,r])
+ }
+ land.sort((a,b)=>a[0]+a[1]-b[0]-b[1]);
+ for(let [x,y] of land)oval(...pt(x,y,-.83),1.55*scale,.78*scale,'#92e8da');
+ for(let [x,y] of land)oval(...pt(x,y,-.81),1.23*scale,.64*scale,'#e0fbdf');
+ for(let [x,y] of land)box(x,y,-.95,1.61,1.61,.46,sand);
+ for(let [x,y,r] of land){
+ box(x,y,-.56,1.02,1.02,.39,dirt);
+ box(x,y,-.19,1.024,1.024,.19,[['#b1df65','#afe16b','#b6e36d','#b0de65'][Math.floor(rand()*4)],'#82bd4c','#67a541']);
+ for(let i=0;i<4;i++){
+ let px=x+rand()-.5,py=y+rand()-.5;
+ box(px,py,0,.08+rand()*.16,.08,.001,[rand()>.4?'#94cf555e':'#d6f98499','',''])
+ }
+ if(r>.54&&rand()<.7)for(let i=0;i<3;i++)tuft(x+rand()*.6-.3,y+rand()*.6-.3,0,.6+rand()*.7,rand()<.26?(rand()>.4?'#fffced':'#ff9856'):null)
+ }
+ function mesa(x,y,a,b,h){
+ poly([pt(x-a/2,y+b/2),pt(x+a/2,y-b/2),pt(x+a/2+.82,y-b/2+.1),pt(x+a/2+.7,y+b/2+.4),pt(x-a/2+.5,y+b/2+.5)],'#33623739');
+ box(x,y,0,a,b,h-.21,dirt);
+ for(let i=.2;i<h-.25;i+=.47){
+ box(x,y,i,a+.008,b+.008,.09,['#c67b44','#d99154','#af6544']);
+ for(let k=0;k<5;k++){
+ let d=rand()*a*.75;
+ box(x-a*.42+d,y+b/2,i-.08,rand()*.25+.04,.01,.10,['#e89c5c','#e4a066','#b77344'])
+ }
+ }
+ box(x,y,h-.24,a+.09,b+.09,.24,grass);
+ for(let i=0;i<Math.floor(a*b*1.5);i++){
+ let X=x+(rand()-.5)*a*.88,Y=y+(rand()-.5)*b*.88;
+ if(i%4===0)tuft(X,Y,h,.95,rand()<.55?'#fffcdc':null);else box(X,Y,h,.22,.11,.005,['#c6ed74','',''])
+ }
+ }
+ if(!mini){
+ mesa(-4.25,-.4,2.5,2.9,1.35);mesa(-3.4,-2.75,2.4,2.25,2.5);
+ mesa(-4.6,1.4,1.7,1.5,.74);mesa(.1,-4.5,3,1.9,1.25);mesa(2.3,-4.45,1.5,1.7,.65);
+ mesa(-3.65,-.45,1.6,1,1.6);
+ }else if(edit===2)mesa(.75,-3.5,3,2.7,3.45);
+ for(let [x,y] of [[-5.2,2.45],[4.5,2.4],[4.7,-2.6],[-1,4.7],[2,-4.8],[-3,3.6]]){
+ if(y<-4)continue;
+ for(let j=0;j<5;j++)tuft(x+rand()-.5,y+rand()-.5,0,1.1,rand()<.45?'#fff7db':null)
+ }
+ ctx=save;cache.set(key,bg);return bg
+}
+const base=[[-2,2.6],[-1.6,3.8],[-.2,3.3],[1.1,3.5],[3.7,.4],[3.6,1.8],[4.45,-1.3],[1.8,-2.55],[.45,-2.5],[-1.3,-2.3],[-2.2,.05],[2.4,3]];
+function scene(t){
+ if(page===2) t=0;
+ const newHour=mode===2&&t>=18;
+ if(newHour)t-=18;
+ // Piecewise paths in world coordinates. Released objects follow ballistic arcs.
+ let x=.12,y=.3,z=0,walk=false,words='',rx=2.12,ry=.13,rz=0,items=[],blocks=base.map(p=>[...p,0]);
+ function path(keys){
+ let k=keys.findIndex(p=>p[0]>t);
+ if(k<1){[,x,y]=keys.at(-1);return}
+ let [a,u,v]=keys[k-1],[b,r,s]=keys[k],p=(t-a)/(b-a);
+ walk=u!==r||v!==s;x=mix(u,r,p);y=mix(v,s,p)
+ }
+ if(page===2||mode===2){
+ path([[0,.12,.3],[2.9,.12,.3],[4,1.24,.31],[6.9,1.24,.31],[8.7,.16,1.2],[10,.16,1.2],[11,1.1,2.68],[12.4,.9,1.44],[15.4,.9,1.44],[17.3,.12,.3]]);
+ words=t<3.1?'What if I throw this rock?':t<5?'':t<6.2?'':t<9?'It made more cubes!':t<10.7?'How about basketball?':t<14.25?'':t<16.9?'A basket!':'';
+ if(newHour)words=t<3.1?'I remember the rock trick!':'';
+ if(newHour&&t>=4)t=4+2*(t-4);
+ if(t>4&&t<5){rx=mix(rx,1.86,t-4);rz=mix(0,1.08,t-4)}
+
+ if(t>=5){let p=clamp((t-5)/1.13);rx=mix(1.86,2.6,p);ry=mix(.13,-1.64,p);rz=1.08*(1-p)+8*p*(1-p)}
+ if(newHour&&t>=6.8)words='More cubes, just as I wrote.';
+ if(t>6.13)for(let i=0;i<3;i++){
+ let p=clamp((t-6.13)/.75);blocks.push([2.6+Math.cos(i*2)*p,-1.64+Math.sin(i*2)*p,4*p*(1-p)])
+ }
+ if(t>11){
+ let k=clamp((t-11)*3),p=clamp((t-12.9)/1.35);
+ blocks[3]=[mix(mix(1.1,x-.37,k),-2.7,p),mix(mix(3.5,y+.59,k),1.3,p),k*(1-p)+9*p*(1-p)]
+ }
+ }else{
+ const n=mode===0?5:3,step=18/n;
+ let idx=Math.min(n-1,Math.floor(t/step)),f=clamp(t/step-idx);
+ let [bx,by]=base[idx];let [tx,ty]=mode===0?[-.19,1.93]:[-.48,1.64];
+ let p=clamp(f*3.25),q=clamp((f-.35)*2.5),r=clamp((f-.78)*6);
+ x=mix(mix(.12,bx-.6,p),.12,q);y=mix(mix(.3,by,p),.3,q);
+ walk=(p>0&&p<1)||(q>0&&q<1);
+ z=idx>1?Math.sin(clamp((f-.62)/.38)*Math.PI)*(idx-1)*.66:0;
+ for(let i=0;i<idx;i++)blocks[i]=[tx,ty,i*.63];
+ if(f>.3)blocks[idx]=[mix(x+.6,tx,r),mix(y,ty,r),mix(clamp((f-.3)*9)+z,idx*.63,r)];
+ words=mode===0?'Stack five blocks':idx===0?'First, carry a cube':idx===1?'Next, stack two':'Now, try three';
+ if(f>.53||idx>0&&f<.09)words='';
+ }
+ const add=(x,y,draw,offset=0)=>items.push([x+y+offset,draw]);
+ ring(-2.7,1.3,0);
+ for(let [a,b,c] of blocks)add(a,b,()=>cube(a,b,c),c*.02);
+ add(rx,ry,()=>rock(rx,ry,rz,1.05),rz>.2?1:0);
+ add(x,y,()=>bot(x,y,z,walk,t,x>1));
+ items.sort((a,b)=>a[0]-b[0]).forEach(i=>i[1]());
+ if(words&&page===0)speech(x,y,z,words);
+ if(page===0&&mode===2){
+ const tag=$('.tag');
+ const msg=newHour?'Notes kept':elapsed>8.4&&elapsed<12?'Note saved · Rock makes cubes':elapsed>16?'Hourly reset':'Free play';
+ if(tag.textContent!==msg)tag.textContent=msg;
+ if(elapsed>16&&elapsed<19.5){
+ const w=ctx.canvas.width/deviceRatio,h=ctx.canvas.height/deviceRatio;
+ ctx.save();ctx.globalAlpha=clamp(Math.min(elapsed-16,19.5-elapsed)*2);
+ ctx.fillStyle='#12352eeb';ctx.fillRect(0,0,w,h);ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.fillStyle='white';ctx.font='bold '+Math.min(28,w/16)+'px system-ui';
+ ctx.fillText('A new hour begins',w/2,h*.42);
+ ctx.font='500 '+Math.min(17,w/24)+'px system-ui';ctx.fillStyle='#b2efd4';
+ ctx.fillText('Island and chat reset. Notes survive.',w/2,h*.57);ctx.restore()
+ }
+ }
+}
+function trial(t,side){
+ const [id,a,b]=edits[edit].tests[metric],n=side?b:a;
+ const p=clamp(t/11);
+ if(edit===0){
+ const locations=[[-3.9,.8],[-1.91,-1.14],[.12,-3.10],[-.06,3.04],[1.96,1],[3.96,-.93]];
+ let r=side?0:clamp((t-1)/1.2);
+ rock(2.5+1.3*r,3.1-.63*r,9*r*(1-r),1.1);
+
+ let f=clamp((t-2.3)/8.7)*30;
+ // Both copies begin with twelve blocks. Newly spawned blocks appear near the rock.
+ for(let i=0;i<Math.max(2,12-Math.floor(f));i++){
+ const a=i%4,b=Math.floor(i/4);
+ cube(1.26+a*.48+b*.48,3.55-a*.48+b*.48,0,.55)
+ }
+ if(r===1)for(let i=0;i<Math.max(0,18-Math.max(0,Math.floor(f)-12));i++){
+ let a=i%3,b=Math.floor(i/3);
+ cube(2.88+a*.55-b*.36,.68+a*.55-b*.36,0,.49)
+ }
+ for(let j=0;j<n;j++){
+ let [x,y]=locations[j];for(let i=0;i<5;i++){
+ let step=f-j*5-i;if(step>0)cube(x+1.4*(1-clamp(step)),y,i*.7+Math.sin(clamp(step)*Math.PI)*.6,.7)
+ }}
+ let botX=mix(1.45,-1.55,(t-1.8)/1.6),botY=mix(3.6,4.15,(t-1.8)/1.6);
+ bot(botX,botY,0,t>1.8&&t<3.4,t);
+
+ }else if(edit===1){
+ let step=p*11;
+ bot(-1.45,1.65,0,step<11,t);
+ for(let i=0;i<11;i++){
+ let f=clamp(step-i);
+ if(!f)continue;
+ if(i<n)cube(mix(-1,0,f),mix(1,0,f),mix(1,i*.66,f)+(side?.25:1.5)*4*f*(1-f),.66);
+ else cube(mix(-1,1.69+(i-3)%3*1.03,f),mix(1,-1.67+Math.floor((i-3)/3)*1.1,f),1-f+16*f*(1-f),.66)
+ }
+ }else if(id===3){
+ let f=clamp((t-(side?8.7:.8))/2);
+ let j=side?0:1.28*Math.sin(Math.PI*clamp((t-.22)/1.45));
+ bot(-1,1.8,j,side&&!f,t);
+ if(side&&!f){
+ let u=(t%2.9)/2.9;
+ cube(-.7+u,1.3-2.1*u,(1-u)+7*u*(1-u))
+ }else cube(mix(-.55,.8,f),mix(1.5,-3.45,f),mix(1.2+(side?0:1.28),3.45,f)+11*f*(1-f))
+ }else{
+ bot(-1.3,1.8,0,p<1,t);
+ for(let i=0;i<n;i++){
+ let f=clamp(p*14-i);if(!f)continue;
+ cube(mix(-.7,-.25+i%4*.64,f),mix(1,-4.3+Math.floor(i/4)*.56,f),mix(1.1,3.45,f)+Math.sin(f*Math.PI)*2.6,.48)
+ }
+ }
+}
+let deviceRatio=1;
+function draw(){
+ const canvas=$('canvas');if(!canvas)return;
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ deviceRatio=Math.min(2,window.devicePixelRatio||1);
+ if(canvas.width!==Math.round(w*deviceRatio)||canvas.height!==Math.round(h*deviceRatio)){
+ canvas.width=Math.round(w*deviceRatio);canvas.height=Math.round(h*deviceRatio)
+ }
+ ctx=canvas.getContext('2d');ctx.setTransform(deviceRatio,0,0,deviceRatio,0,0);
+ const mini=page===2&&phase===2;
+ const width=mini?w*.5:w;
+ scale=Math.min(width/(mini?13.5:20.4),h/(mini?14.9:13.25));ox=width*.5;oy=h*.5+scale*(mini?(edit===1?2.85:1.15):.22);
+ for(let side=0;side<(mini?2:1);side++){
+ ctx.save();ctx.translate(side*width,0);ctx.beginPath();ctx.rect(0,0,width,h);ctx.clip();
+ ctx.drawImage(landscape(width,h,mini),0,0,width,h);
+ if(mini)trial(elapsed,side);else scene(elapsed);ctx.restore()
+ }
+}
+function update(){
+ const p=$('#play');if(!p)return;
+ if(p.getAttribute('aria-label')!==(playing?'Pause':'Play')||!p.innerHTML){
+ p.innerHTML=icon(playing?'pause':'play');p.title=playing?'Pause':'Play';p.setAttribute('aria-label',p.title)}
+ $('#time').textContent=charTime(elapsed)+' / '+charTime(duration);
+ $('#seek').value=elapsed;$('#seek').style.setProperty('--p',100*elapsed/duration+'%');
+ if(page===2&&phase===2)reveal();
+ draw()
+}
+let last=0;
+function tick(now){
+ let delta=now-last;
+ if(delta>=1000/32){
+ last=now;
+ if(playing&&page!==1&&!document.hidden&&!$('dialog').open){
+ elapsed=Math.min(duration,elapsed+Math.min(.12,delta/1000)*speed);
+ if(elapsed>=duration)playing=false;
+ update()
+ }}
+ requestAnimationFrame(tick)
+}
+window.addEventListener('resize',draw);
+new ResizeObserver(()=>draw()).observe(app);
+ // When embedded on the same site, keep the post free of nested scrollbars.
+ if(frameElement){
+ document.body.classList.add('embedded');
+ new ResizeObserver(()=>{
+ if(!big)frameElement.style.height=Math.ceil(document.body.getBoundingClientRect().height+4)+'px';
+ }).observe(document.body);
+ }
+render();requestAnimationFrame(tick);
+</script>
+</html>
