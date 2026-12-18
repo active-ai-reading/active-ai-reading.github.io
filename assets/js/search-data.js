@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-coding-machine-playing",
+        
+          title: "💻 Reimplementing the memory intervention experiment — Is this machine playing?",
+        
+        description: "Coding Is this machine playing? achi-or Achi-Or reimplemented memory erasing (with some compute relaxations)",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/coding-machine-playing/";
+          
+        },
+      },{
         id: "post-posts-2026-critique",
         
           title: "🔬 Is this paper too long for no reason? — Is this machine playing?",
