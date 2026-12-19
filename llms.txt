@@ -248,6 +248,7 @@ Authors: Nathan Cloos, Antonio Norelli, Daniel Durbin, Jacob Andreas, Daniela Ru
 Overview: Thanks to Tamar Rott Shaham for suggesting this paper.
 
 - [Critique of machine-playing](https://active-ai-reading.github.io/posts/2026/week-8-machine-playing-critique/) (Research skills): Machine Playing overexagerates its conclusions and hides key details in the model's ability to have actual self-paly
+- [Can an AI Learn by Playing?](https://active-ai-reading.github.io/posts/2026/key-visual-machine-playing-efpl/) (Visualization): Explore Eko’s island, erase one of its notes, and predict whether forgetting will help or hurt.
 - [Reimplementing the memory intervention experiment](https://active-ai-reading.github.io/posts/2026/coding-machine-playing/) (Coding): reimplemented memory erasing (with some compute relaxations)
 - [Is this paper too long for no reason?](https://active-ai-reading.github.io/posts/2026/critique/) (Research skills): A critique about 'Is this machine playing?'.
 - [The authors' path of Is this machine playing?](https://active-ai-reading.github.io/posts/2026/authors-machine-playing-2xt8/) (Research skills): three reaserch path combined into one

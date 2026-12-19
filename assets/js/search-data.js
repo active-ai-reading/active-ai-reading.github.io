@@ -82,6 +82,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-key-visual-machine-playing-efpl",
+        
+          title: "📊 Can an AI Learn by Playing? — Is this machine playing?",
+        
+        description: "Visualization Is this machine playing? deamir Amir Deitch Explore Eko’s island, erase one of its notes, and predict whether forgetting will help or hurt.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/key-visual-machine-playing-efpl/";
+          
+        },
+      },{
         id: "post-posts-2026-coding-machine-playing",
         
           title: "💻 Reimplementing the memory intervention experiment — Is this machine playing?",
