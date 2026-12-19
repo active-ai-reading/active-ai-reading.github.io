@@ -142,6 +142,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-critique-machine-playing-1gtg",
+        
+          title: "🔬 Critique of Is this machine playing? — Is this machine playing?",
+        
+        description: "Research skills Is this machine playing? ohad-agadi ohad Yes, but is it really playing?.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/critique-machine-playing-1gtg/";
+          
+        },
+      },{
         id: "post-posts-2026-abstract-machine-playing-mbt",
         
           title: "✍️ Rewriting the abstract of Is this machine playing? — Is this machine playing?",
