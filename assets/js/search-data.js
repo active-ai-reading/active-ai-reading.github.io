@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-trending-machine-playing",
+        
+          title: "🔭 Papers worth knowing this week — Is this machine playing?",
+        
+        description: "Paper scouting Is this machine playing? liadber Liad Bercovitch Two trending papers on coding agents that build worlds and decide for themselves.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/trending-machine-playing/";
+          
+        },
+      },{
         id: "post-posts-2026-teach-machine-playing-burghardt-criteria",
         
           title: "🧠 How biologists decide that an animal is playing, and what that... — Is this machine playing?",
