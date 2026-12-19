@@ -82,6 +82,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-teach-machine-playing-03d1",
+        
+          title: "🧠 How curiosity drives exploration — Is this machine playing?",
+        
+        description: "Learning to learn Is this machine playing? TalSokolov Tal Sokolov And does curiosity have to be instructed?",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/teach-machine-playing-03d1/";
+          
+        },
+      },{
         id: "post-posts-2026-social-muon-adamw-finetuning-gap-na",
         
           title: "📣 Muon vs AdamW after fine-tuning in a thread — Muon vs AdamW after fine-tuning...",

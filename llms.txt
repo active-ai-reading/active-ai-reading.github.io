@@ -249,6 +249,7 @@ Overview: Thanks to Tamar Rott Shaham for suggesting this paper.
 
 - [Papers worth knowing this week](https://active-ai-reading.github.io/posts/2026/trending-machine-playing/) (Paper scouting): Two trending papers on coding agents that build worlds and decide for themselves.
 - [How biologists decide that an animal is playing, and what that checklist says about Eko](https://active-ai-reading.github.io/posts/2026/teach-machine-playing-burghardt-criteria/) (Learning to learn): Burghardt's five criteria for play, in five minutes, and the one criterion this week's paper never tests.
+- [How curiosity drives exploration](https://active-ai-reading.github.io/posts/2026/teach-machine-playing-03d1/) (Learning to learn): And does curiosity have to be instructed?
 - [Literature review of Is this machine playing?](https://active-ai-reading.github.io/posts/2026/literature-machine-playing-727s/) (Research skills): The paper joins classical play theory with LLM-agent research, and what it adds is a test of whether an agent with no task and no reward still plays.
 - [Papers worth knowing this week](https://active-ai-reading.github.io/posts/2026/hidden-gems-machine-playing-lv72/) (Paper scouting): Two recent papers on what makes an agent explore.
 - [Critique of machine-playing](https://active-ai-reading.github.io/posts/2026/week-8-machine-playing-critique/) (Research skills): Machine Playing overexagerates its conclusions and hides key details in the model's ability to have actual self-paly
