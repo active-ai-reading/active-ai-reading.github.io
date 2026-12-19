@@ -94,6 +94,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-hidden-gems-machine-playing-lv72",
+        
+          title: "🔭 Papers worth knowing this week — Is this machine playing?",
+        
+        description: "Paper scouting Is this machine playing? your-github-username This week’s paper, Is this machine playing? (Cloos et al.), shows a coding agent that plays on its own with no task...",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/hidden-gems-machine-playing-lv72/";
+          
+        },
+      },{
         id: "post-posts-2026-week-8-machine-playing-critique",
         
           title: "🔬 Critique of machine-playing — Is this machine playing?",
