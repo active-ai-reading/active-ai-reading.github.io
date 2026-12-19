@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-teach-machine-playing-burghardt-criteria",
+        
+          title: "🧠 How biologists decide that an animal is playing, and what that... — Is this machine playing?",
+        
+        description: "Learning to learn Is this machine playing? Tomeratia Tomer Atia Burghardt's five criteria for play, in five minutes, and the one criterion this week's paper never tests.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/teach-machine-playing-burghardt-criteria/";
+          
+        },
+      },{
         id: "post-posts-2026-social-muon-adamw-finetuning-gap-na",
         
           title: "📣 Muon vs AdamW after fine-tuning in a thread — Muon vs AdamW after fine-tuning...",
