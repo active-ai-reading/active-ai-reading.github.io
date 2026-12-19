@@ -70,6 +70,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-literature-machine-playing-727s",
+        
+          title: "🔬 Literature review of Is this machine playing? — Is this machine playing?",
+        
+        description: "Research skills Is this machine playing? sprinzak Danielle Sprinzak title: “Literature review of Is this machine playing?” description: The paper joins classical play theory with LLM-agent research, and what it adds...",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/literature-machine-playing-727s/";
+          
+        },
+      },{
         id: "post-posts-2026-week-8-machine-playing-critique",
         
           title: "🔬 Critique of machine-playing — Is this machine playing?",
