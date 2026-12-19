@@ -130,6 +130,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-abstract-machine-playing-mbt",
+        
+          title: "✍️ Rewriting the abstract of Is this machine playing? — Is this machine playing?",
+        
+        description: "Writing Is this machine playing? MatanBarTov Matan Bar Tov The paper's most surprising result is not that AI agents appear to play, but that their spontaneous exploration produces reusable knowledge. Here is a version that emphasizes this finding.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/abstract-machine-playing-mbt/";
+          
+        },
+      },{
         id: "post-posts-2026-week-8-machine-playing-critique",
         
           title: "🔬 Critique of machine-playing — Is this machine playing?",
