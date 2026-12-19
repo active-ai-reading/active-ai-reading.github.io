@@ -218,6 +218,7 @@ Authors: Hai Huang, Yann LeCun, Randall Balestriero (2025)
 Authors: Catherine Li, Jingchu Gai, Andrej Risteski, Jacob Mitchell Springer, Aditi Raghunathan (2026)
 Overview: Tentative for week 7: that day (13 Dec) has a guest lecture on visualization, so this paper might be postponed. Background: what Muon and Adam are doing The paper treats Muon as a given. To understand why the two optimizers end up so different, read...
 
+- [Muon vs AdamW after fine-tuning in a thread](https://active-ai-reading.github.io/posts/2026/social-muon-adamw-finetuning-gap-na/) (Communicate to the world): An X thread on the course account about "Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap".
 - [What Else Matters for the Fine-Tuning Gap?](https://active-ai-reading.github.io/posts/2026/hidden-gems-muon-adamw-finetuning-gap-ao3i/) (Paper scouting): Two recent papers revisit forgetting and plasticity through update geometry and the design of adaptation experiments.
 - [Lower pretraining loss, better fine-tuning?](https://active-ai-reading.github.io/posts/2026/social-muon-adamw-finetuning-gap/) (Communicate to the world): Four social media versions of a surprising result: more pretraining data can reverse Muon's advantage over AdamW.
 - [SOAP: What if Adam worked in a better coordinate system?](https://active-ai-reading.github.io/posts/2026/soap-a-better-coordinate-system/) (Learning to learn): A 45-degree rotation explains how SOAP uses gradient correlations to decide how much to move in each direction.

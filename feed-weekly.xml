@@ -4,19 +4,20 @@
   <subtitle>One weekly digest per AI paper read by the class: critiques, rewritten sections, redrawn figures, and code.</subtitle>
   <link href="https://active-ai-reading.github.io/feed-weekly.xml" rel="self" type="application/atom+xml"/>
   <link href="https://active-ai-reading.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-19T08:52:47+00:00</updated>
+  <updated>2026-12-19T09:04:40+00:00</updated>
   <id>https://active-ai-reading.github.io/</id><entry>
-    <title>Week 7: Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap (23 class posts)</title>
+    <title>Week 7: Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap (24 class posts)</title>
     <link href="https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/" rel="alternate" type="text/html"/>
     <id>https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/</id>
     <published>2026-12-13T12:00:00+00:00</published>
-    <updated>2026-12-16T00:00:00+00:00</updated>
+    <updated>2026-12-19T00:00:00+00:00</updated>
     <author><name>Active AI Reading</name></author>
     <content type="html">&lt;p&gt;&lt;strong&gt;Authors:&lt;/strong&gt; Catherine Li, Jingchu Gai, Andrej Risteski, Jacob Mitchell Springer, Aditi Raghunathan (2026)&lt;/p&gt;
             
             
-            &lt;p&gt;&lt;strong&gt;Class contributions (23):&lt;/strong&gt;&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Class contributions (24):&lt;/strong&gt;&lt;/p&gt;
             &lt;ul&gt;
+              &lt;li&gt;[Communicate to the world] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/social-muon-adamw-finetuning-gap-na/&quot;&gt;Muon vs AdamW after fine-tuning in a thread&lt;/a&gt; — An X thread on the course account about &amp;quot;Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap&amp;quot;.&lt;/li&gt;
               &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/hidden-gems-muon-adamw-finetuning-gap-ao3i/&quot;&gt;What Else Matters for the Fine-Tuning Gap?&lt;/a&gt; — Two recent papers revisit forgetting and plasticity through update geometry and the design of adaptation experiments.&lt;/li&gt;
               &lt;li&gt;[Communicate to the world] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/social-muon-adamw-finetuning-gap/&quot;&gt;Lower pretraining loss, better fine-tuning?&lt;/a&gt; — Four social media versions of a surprising result: more pretraining data can reverse Muon&amp;#39;s advantage over AdamW.&lt;/li&gt;
               &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/soap-a-better-coordinate-system/&quot;&gt;SOAP: What if Adam worked in a better coordinate system?&lt;/a&gt; — A 45-degree rotation explains how SOAP uses gradient correlations to decide how much to move in each direction.&lt;/li&gt;

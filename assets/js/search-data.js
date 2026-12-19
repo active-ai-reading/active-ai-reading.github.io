@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-social-muon-adamw-finetuning-gap-na",
+        
+          title: "📣 Muon vs AdamW after fine-tuning in a thread — Muon vs AdamW after fine-tuning...",
+        
+        description: "Communicate to the world Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap NathanAdda Nathan Adda An X thread on the course account about \"Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap\".",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/social-muon-adamw-finetuning-gap-na/";
+          
+        },
+      },{
         id: "post-posts-2026-week-8-machine-playing-critique",
         
           title: "🔬 Critique of machine-playing — Is this machine playing?",
