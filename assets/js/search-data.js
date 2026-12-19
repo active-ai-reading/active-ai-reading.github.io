@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-week-8-machine-playing-critique",
+        
+          title: "🔬 Critique of machine-playing — Is this machine playing?",
+        
+        description: "Research skills Is this machine playing? shachar731945 Shahar Avni Machine Playing overexagerates its conclusions and hides key details in the model's ability to have actual self-paly",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/week-8-machine-playing-critique/";
+          
+        },
+      },{
         id: "post-posts-2026-coding-machine-playing",
         
           title: "💻 Reimplementing the memory intervention experiment — Is this machine playing?",
