@@ -1,9 +1,9 @@
 ---
 title: "Papers worth knowing this week"
-description: One sentence on what you found.
+description: Two recent papers on what makes an agent explore.
 paper: machine-playing
 task: hidden-gems
-by: [your-github-username]
+by: [yak0v]
 ---
 
 This week's paper, *Is this machine playing?* (Cloos et al.), shows a coding agent that plays on its own with no task and no reward. Two recent papers ask the same question from other sides: what makes an agent explore for its own sake?
