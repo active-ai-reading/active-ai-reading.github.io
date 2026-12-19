@@ -74,7 +74,7 @@ ninja.data = [{
         
           title: "🔬 Literature review of Is this machine playing? — Is this machine playing?",
         
-        description: "Research skills Is this machine playing? sprinzak Danielle Sprinzak title: “Literature review of Is this machine playing?” description: The paper joins classical play theory with LLM-agent research, and what it adds...",
+        description: "Research skills Is this machine playing? sprinzak Danielle Sprinzak The paper joins classical play theory with LLM-agent research, and what it adds is a test of whether an agent with no task and no reward still plays.",
         section: "Posts",
         handler: () => {
           
