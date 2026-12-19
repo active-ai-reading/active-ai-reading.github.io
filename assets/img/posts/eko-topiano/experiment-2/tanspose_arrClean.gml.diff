@@ -1,0 +1,23 @@
+﻿diff --git a/scripts/tanspose_arrClean/tanspose_arrClean.gml b/scripts/tanspose_arrClean/tanspose_arrClean.gml
+index 4194667..19ef461 100644
+--- a/scripts/tanspose_arrClean/tanspose_arrClean.gml
++++ b/scripts/tanspose_arrClean/tanspose_arrClean.gml
+@@ -6,7 +6,8 @@ function tanspose_arrClean(){
+ 	//global.arrClean=array_create(len)
+ 	
+ 	// כאשר השיר קצר מאוד (<20 אירועים) הקוונטיזציה מסתיימת מוקדם ואינה בונה את tempArr; במצב זה משמרים את global.arrClean הקיים
+-	var _has_quantized_temp = (new_size > 0) && variable_instance_exists(id, "tempArr") && is_array(tempArr) && (array_length(tempArr) >= new_size) && is_array(tempArr[0]);
++	var _event_count = global.arrayCleanSize div 5;
++	var _has_quantized_temp = (_event_count > 0) && variable_instance_exists(id, "tempArr") && is_array(tempArr) && (array_length(tempArr) >= _event_count) && is_array(tempArr[0]);
+ 	if _has_quantized_temp
+ 	{
+ 		for (var i=0; i<global.arrayCleanSize; i++)
+@@ -15,7 +16,7 @@ function tanspose_arrClean(){
+ 		}
+ 	}
+ 
+-	for (var i=0; i<new_size; i++)
++	for (var i=0; i<_event_count; i++)
+ 	{
+ 		if _has_quantized_temp
+ 		{
