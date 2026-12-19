@@ -98,7 +98,7 @@ ninja.data = [{
         
           title: "🔭 Papers worth knowing this week — Is this machine playing?",
         
-        description: "Paper scouting Is this machine playing? your-github-username This week’s paper, Is this machine playing? (Cloos et al.), shows a coding agent that plays on its own with no task...",
+        description: "Paper scouting Is this machine playing? yak0v Two recent papers on what makes an agent explore.",
         section: "Posts",
         handler: () => {
           
