@@ -118,6 +118,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-hidden-gems-machine-playing-shueyr",
+        
+          title: "🔭 What should an agent remember after playing? — Is this machine playing?",
+        
+        description: "Paper scouting Is this machine playing? Shueyr Yehoshua Rothstein Two recent papers on how agents learn from experience and whether their memories guide their decisions.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/hidden-gems-machine-playing-shueyr/";
+          
+        },
+      },{
         id: "post-posts-2026-hidden-gems-machine-playing-lv72",
         
           title: "🔭 Papers worth knowing this week — Is this machine playing?",
