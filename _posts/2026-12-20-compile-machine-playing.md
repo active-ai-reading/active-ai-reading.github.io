@@ -24,13 +24,17 @@ Several posts doubted the paper's title question, for three reasons:
 - **The model already knows games** from its training, so its play may be imitation ([critique](/posts/2026/week-8-machine-playing-critique/), [critique](/posts/2026/critique-machine-playing-1gtg/), [literature](/posts/2026/literature-machine-playing-727s/)).
 - **Not every criterion for play is checked.** Biologists also require that play appear only when the animal is safe and unstressed, and the paper never tests this ([teach](/posts/2026/teach-machine-playing-burghardt-criteria/)).
 
-[Another critique](/posts/2026/critique/) points to what the paper leaves out, such as how the control agents and the non-Claude agents behaved.
+[Another critique](/posts/2026/critique-shniki/) points to what the paper leaves out, such as how the control agents and the non-Claude agents behaved.
 
 Whether or not it is play, the critiques agree that this is an interesting direction and worth pursuing.
 
 ## What holds up
 
 The learning result. A [reimplementation](/posts/2026/coding-machine-playing/) with a newer model and shorter runs reproduced the memory-erasure experiment: the agent with intact memory far outperformed both the fresh agent and the one whose note was erased. Each condition ran once.
+
+## Eko in a new world
+
+One [reimplementation](/posts/2026/reimplement-machine-playing-7dbm/) gave Eko a different island: a piano game its author has developed for years, source code included. When its world was the project folder, Eko composed a piece without ever opening the game. When it was told the running game was its world, it played, recorded its own pieces, and found and fixed bugs that got in its way. That leaves a new question: if an agent can change its world's code, where does playing end and developing begin?
 
 ## Experiments we'd run
 

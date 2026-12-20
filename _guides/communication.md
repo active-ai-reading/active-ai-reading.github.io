@@ -21,6 +21,17 @@ The course has a shared X account: [@OpalsLLM](https://x.com/OpalsLLM). The logi
 ## Weekly blog writing tips
 where there are multiple posts for the same role, try to find points where different posts conflict; these are probably the most interesting things to highlight. Especially true for covering the critiques. Did someone praise a control while someone else found it to be not sufficient? did someone praise the novelty while someone else called the ideas unoriginal? Highlight the core difference and where it stems from.
 
+### Compiling the blog
+
+A compile post is a map of the week, not a summary of every post. Keep it short; the [week 8 compile](/posts/2026/compile-machine-playing/) is about 500 words.
+
+- **Organize around a question, not around roles.** Find the debate the week's posts add up to (for example: is it play, and what holds up anyway?) and give each side a section.
+- **One main point per paragraph or bullet, then a link.** The linked posts are the evidence. Leave numbers, paper lists and caveats there for readers who want to go deeper.
+- **Open with the paper's question and method in a sentence or two.** A rewritten abstract is a good source, and the key visual makes a good hook right after it.
+- **Don't speak for the whole class.** Unless you asked everyone, write "several posts doubted…", not "most of us disagreed".
+- **Collect the proposed experiments.** Critiques and teach posts often suggest one in passing; listed together, they become a short follow-ups section.
+- **Posts keep arriving until class.** Pull right before you finish, and run `python bin/check_posts.py` to catch broken or duplicate post URLs.
+
 ## Contacting the authors
 
 ### When to reach out
