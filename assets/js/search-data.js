@@ -70,6 +70,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-trending-machine-playing-53lv",
+        
+          title: "🔭 Papers worth knowing this week",
+        
+        description: "Paper scouting dan223322 Two papers challenge conventional wisdom about optimizer selection across LLM pretraining and fine-tuning.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/trending-machine-playing-53lv/";
+          
+        },
+      },{
         id: "post-posts-2026-teach-machine-playing-ivu1",
         
           title: "🧠 When Benchmark Scores Can't Be Trusted — Is this machine playing?",
