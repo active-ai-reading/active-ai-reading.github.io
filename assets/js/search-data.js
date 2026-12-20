@@ -130,6 +130,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-abstract-machine-playing-fhj9",
+        
+          title: "✍️ Rewriting the abstract of Is this machine playing? — Is this machine playing?",
+        
+        description: "Writing Is this machine playing? golombi What happens when an AI agent is given a world to explore but no task to complete?",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/abstract-machine-playing-fhj9/";
+          
+        },
+      },{
         id: "post-posts-2026-trending-machine-playing",
         
           title: "🔭 Papers worth knowing this week — Is this machine playing?",
