@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-trending-machine-playing-leonicus",
+        
+          title: "🔭 Papers worth knowing this week — Is this machine playing?",
+        
+        description: "Paper scouting Is this machine playing? leonicus Two trending papers on whether agents can improve through autonomous experimentation, and whether they can improve the process of improvement itself.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/trending-machine-playing-leonicus/";
+          
+        },
+      },{
         id: "post-posts-2026-teach-machine-playing-ivu1",
         
           title: "🧠 When Benchmark Scores Can't Be Trusted — Is this machine playing?",
