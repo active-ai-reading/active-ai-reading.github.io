@@ -4,19 +4,19 @@
   <subtitle>One weekly digest per AI paper read by the class: critiques, rewritten sections, redrawn figures, and code.</subtitle>
   <link href="https://active-ai-reading.github.io/feed-weekly.xml" rel="self" type="application/atom+xml"/>
   <link href="https://active-ai-reading.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-20T08:58:58+00:00</updated>
+  <updated>2026-12-20T09:53:02+00:00</updated>
   <id>https://active-ai-reading.github.io/</id><entry>
-    <title>Week 8: Is this machine playing? (18 class posts)</title>
+    <title>Week 8: Is this machine playing? (19 class posts)</title>
     <link href="https://active-ai-reading.github.io/papers/machine-playing/" rel="alternate" type="text/html"/>
     <id>https://active-ai-reading.github.io/papers/machine-playing/</id>
-    <published>2026-12-20T08:58:58+00:00</published>
-    <updated>2026-12-20T08:58:58+00:00</updated>
+    <published>2026-12-20T09:53:02+00:00</published>
+    <updated>2026-12-20T09:53:02+00:00</updated>
     <author><name>Active AI Reading</name></author>
     <content type="html">&lt;p&gt;&lt;strong&gt;Authors:&lt;/strong&gt; Nathan Cloos, Antonio Norelli, Daniel Durbin, Jacob Andreas, Daniela Rus, Phillip Isola (2026)&lt;/p&gt;
             
             &lt;p&gt;&lt;strong&gt;Start here (5-min weekly synthesis):&lt;/strong&gt; &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/compile-machine-playing/&quot;&gt;Week 8 in one page: Is this machine playing?&lt;/a&gt;&lt;/p&gt;
             
-            &lt;p&gt;&lt;strong&gt;Class contributions (18):&lt;/strong&gt;&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Class contributions (19):&lt;/strong&gt;&lt;/p&gt;
             &lt;ul&gt;
               &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/trending-machine-playing-leonicus/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — Two trending papers on whether agents can improve through autonomous experimentation, and whether they can improve the process of improvement itself.&lt;/li&gt;
               &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/teach-machine-playing-ivu1/&quot;&gt;When Benchmark Scores Can&amp;#39;t Be Trusted&lt;/a&gt; — Why benchmark contamination can inflate LLM evaluation scores and how we can detect it.&lt;/li&gt;
@@ -26,6 +26,7 @@
               &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/trending-machine-playing/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — Two trending papers on coding agents that build worlds and decide for themselves.&lt;/li&gt;
               &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/teach-machine-playing-burghardt-criteria/&quot;&gt;How biologists decide that an animal is playing, and what that checklist says about Eko&lt;/a&gt; — Burghardt&amp;#39;s five criteria for play, in five minutes, and the one criterion this week&amp;#39;s paper never tests.&lt;/li&gt;
               &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/teach-machine-playing-03d1/&quot;&gt;How curiosity drives exploration&lt;/a&gt; — And does curiosity have to be instructed?&lt;/li&gt;
+              &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/machine-play-memory-transfer-roey-magen/&quot;&gt;Can knowledge learned in one world help in another?&lt;/a&gt; — I tested whether physics notes from an agent’s exploration could help a fresh agent solve a throwing task in a new environment.&lt;/li&gt;
               &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/literature-machine-playing-727s/&quot;&gt;Literature review of Is this machine playing?&lt;/a&gt; — The paper joins classical play theory with LLM-agent research, and what it adds is a test of whether an agent with no task and no reward still plays.&lt;/li&gt;
               &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/hidden-gems-machine-playing-shueyr/&quot;&gt;What should an agent remember after playing?&lt;/a&gt; — Two recent papers on how agents learn from experience and whether their memories guide their decisions.&lt;/li&gt;
               &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/hidden-gems-machine-playing-lv72/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — Two recent papers on what makes an agent explore.&lt;/li&gt;
@@ -40,17 +41,18 @@
             &lt;/ul&gt;
             &lt;p&gt;&lt;a href=&quot;https://active-ai-reading.github.io/papers/machine-playing/&quot;&gt;View full paper hub on Active AI Reading →&lt;/a&gt;&lt;/p&gt;</content>
   </entry><entry>
-    <title>Week 7: Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap (24 class posts)</title>
+    <title>Week 7: Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap (25 class posts)</title>
     <link href="https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/" rel="alternate" type="text/html"/>
     <id>https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/</id>
     <published>2026-12-13T12:00:00+00:00</published>
-    <updated>2026-12-19T00:00:00+00:00</updated>
+    <updated>2026-12-20T00:00:00+00:00</updated>
     <author><name>Active AI Reading</name></author>
     <content type="html">&lt;p&gt;&lt;strong&gt;Authors:&lt;/strong&gt; Catherine Li, Jingchu Gai, Andrej Risteski, Jacob Mitchell Springer, Aditi Raghunathan (2026)&lt;/p&gt;
             
             
-            &lt;p&gt;&lt;strong&gt;Class contributions (24):&lt;/strong&gt;&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Class contributions (25):&lt;/strong&gt;&lt;/p&gt;
             &lt;ul&gt;
+              &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/trending-machine-playing-53lv/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — Two papers challenge conventional wisdom about optimizer selection across LLM pretraining and fine-tuning.&lt;/li&gt;
               &lt;li&gt;[Communicate to the world] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/social-muon-adamw-finetuning-gap-na/&quot;&gt;Muon vs AdamW after fine-tuning in a thread&lt;/a&gt; — An X thread on the course account about &amp;quot;Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap&amp;quot;.&lt;/li&gt;
               &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/hidden-gems-muon-adamw-finetuning-gap-ao3i/&quot;&gt;What Else Matters for the Fine-Tuning Gap?&lt;/a&gt; — Two recent papers revisit forgetting and plasticity through update geometry and the design of adaptation experiments.&lt;/li&gt;
               &lt;li&gt;[Communicate to the world] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/social-muon-adamw-finetuning-gap/&quot;&gt;Lower pretraining loss, better fine-tuning?&lt;/a&gt; — Four social media versions of a surprising result: more pretraining data can reverse Muon&amp;#39;s advantage over AdamW.&lt;/li&gt;

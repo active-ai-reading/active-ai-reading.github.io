@@ -72,9 +72,9 @@ ninja.data = [{
       },{
         id: "post-posts-2026-trending-machine-playing-53lv",
         
-          title: "🔭 Papers worth knowing this week",
+          title: "🔭 Papers worth knowing this week — Muon vs AdamW after fine-tuning...",
         
-        description: "Paper scouting dan223322 Two papers challenge conventional wisdom about optimizer selection across LLM pretraining and fine-tuning.",
+        description: "Paper scouting Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap dan223322 Two papers challenge conventional wisdom about optimizer selection across LLM pretraining and fine-tuning.",
         section: "Posts",
         handler: () => {
           
@@ -175,6 +175,18 @@ ninja.data = [{
         handler: () => {
           
             window.location.href = "/posts/2026/social-muon-adamw-finetuning-gap-na/";
+          
+        },
+      },{
+        id: "post-posts-2026-machine-play-memory-transfer-roey-magen",
+        
+          title: "💻 Can knowledge learned in one world help in another? — Is this machine playing?",
+        
+        description: "Coding Is this machine playing? roey-magen Roey Magen I tested whether physics notes from an agent’s exploration could help a fresh agent solve a throwing task in a new environment.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/machine-play-memory-transfer-roey-magen/";
           
         },
       },{
