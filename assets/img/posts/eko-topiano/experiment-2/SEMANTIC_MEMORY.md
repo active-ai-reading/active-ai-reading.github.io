@@ -40,3 +40,9 @@ Use the following labels when appropriate:
 - *Verified.* The local observation build can drive search through `categorySwitch_Search(1000)`, send simulated MIDI through `oInputDetect` and `execute_midi_keyboard_event_WRAP()`, and enter playback through the game's start alarm. Sheet mode requires the same analysis flag used by the sheet picker, `global.sheet_merged_app_mode`, as well as the selected tutorial type.
 - *Verified.* Self-recordings can skip quantization in tile mode. The transposition pass must derive its event count from the clean event array rather than rely on quantization to initialize it.
 - *Verified.* Exported recordings can carry tempo, meter and sustain changes. The mixed-meter recording From Three to Six played as tiles. Its score conversion still needs investigation.
+
+### Notation recovery and instrument probes
+
+- *Verified.* The notation failure cache lasts for the runtime process. To observe first-attempt recovery, use a fresh runner with a workspace-local save. Preserve achievements.ini alongside the MIDI library when cloning a save, since its fileExtension counter keeps subsequent imports from reusing song slots.
+- *Verified.* A notation retry must select tile presentation when sheet launch has failed. From Three to Six and Night Window now convert into scores after fixing target validation for ties, refreshing the pending tie count after tuplet cleanup, and initializing rest layout fields when converting a note group to a rest.
+- *Verified.* The instrument lookup uses one-based indices. The recorder exports zero-based program numbers. Piano, Celesta, and Cello used lookup indices 1, 9, and 43 and exported program numbers 0, 8, and 42. Queue playback and gain were confirmed in-engine. The final audio signal was not measured.

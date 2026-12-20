@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Window Light · Practice</title>
+  <link rel="stylesheet" href="practice.css">
+  <script src="score-data.js" defer></script>
+  <script src="transport.js" defer></script>
+  <script src="practice.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="heading">
+      <div>
+        <h1>Window Light</h1>
+        <p>24-bar piano study</p>
+      </div>
+      <div class="downloads">
+        <a href="../window-light.mid" download>MIDI</a>
+        <a href="../window-light.wav" download>Sample-based WAV</a>
+      </div>
+    </header>
+
+    <section class="score" aria-label="Piano roll">
+      <nav class="sections" aria-label="Jump to section">
+        <button type="button" data-bar="1"><strong>Opening</strong><span>D minor · 4/4</span></button>
+        <button type="button" data-bar="9"><strong>Middle</strong><span>F major · 3/4</span></button>
+        <button type="button" data-bar="17"><strong>Return</strong><span>D minor · 4/4</span></button>
+      </nav>
+      <canvas id="roll" aria-label="Piano-roll visualization. Use the position slider or section buttons to seek."></canvas>
+      <div class="seek">
+        <label class="sr-only" for="position">Position</label>
+        <input id="position" type="range" min="0" value="0" step="0.01">
+        <output id="position-label" for="position">0:00</output>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Practice controls">
+      <div class="playback">
+        <button id="play" class="primary" type="button">Play</button>
+        <button id="restart" type="button">Restart</button>
+        <label class="speed">Speed
+          <select id="speed">
+            <option value="0.5">50%</option>
+            <option value="0.65">65%</option>
+            <option value="0.8">80%</option>
+            <option value="1" selected>100%</option>
+            <option value="1.15">115%</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="parts">
+        <legend>Listen to</legend>
+        <label class="right"><input id="right" type="checkbox" checked> Right hand</label>
+        <label class="left"><input id="left" type="checkbox" checked> Left hand</label>
+        <label><input id="click" type="checkbox"> Metronome</label>
+        <label><input id="count-in" type="checkbox"> Count-in</label>
+      </fieldset>
+      <fieldset class="loop">
+        <legend>Repeat</legend>
+        <label><input id="repeat" type="checkbox"> Loop bars</label>
+        <label class="sr-only" for="loop-first">First bar</label>
+        <select id="loop-first"></select>
+        <span aria-hidden="true">–</span>
+        <label class="sr-only" for="loop-last">Last bar</label>
+        <select id="loop-last"></select>
+        <label><input id="zoom" type="checkbox" disabled> Zoom to loop</label>
+      </fieldset>
+      <label class="show-entries"><input id="entries" type="checkbox"> Mark right-hand entries between left-hand attacks</label>
+    </section>
+    <p id="help" role="status">Practice playback uses a synthesized piano tone.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,132 @@
+diff --git a/scripts/check_tuplet_on_beat_end/check_tuplet_on_beat_end.gml b/scripts/check_tuplet_on_beat_end/check_tuplet_on_beat_end.gml
+index 55eaf33..d2cc238 100644
+--- a/scripts/check_tuplet_on_beat_end/check_tuplet_on_beat_end.gml
++++ b/scripts/check_tuplet_on_beat_end/check_tuplet_on_beat_end.gml
+@@ -241,7 +241,7 @@ function check_tuplet_on_beat_end()
+ 								duration_most_short_in_bunch=_it.k*(dur.note_1o4/3);
+ 								uni_string_circle=global.mc_note_1o4;
+ 								num_flags=(_plan.ratio_n==6) ? ((_it.k>=2) ? 1 : 2) : ((_it.k>=2) ? 0 : 1); // ×¨×‘×¢ ×‘×˜×¨×™×•×œ×” ×œ×œ× ×“×’×œ, ×©×ž×™× ×™×ª ×¢× ×“×’×œ/×§×•×¨×”
+-								if _it.type=="R" { tuplet_cleanup_ties_before_note_loss(_mo_ind,_channel,false,other); is_rest_not_note=true; sz_arr_bunch=0; bunch_notes_arr_full_info=[]; duration_most_short_in_bunch=get_closest_value_listed(_it.k*(_plan.window_dur/_plan.ratio_d)); set_charachter_for_rest(); } // קביעת סמל ההפסקה ותווים נוספים לפי הערך המוזיקלי
++								if _it.type=="R" tuplet_convert_bunch_to_rest(_mo_ind, _channel, other, _it.k * (_plan.window_dur / _plan.ratio_d)); // קביעת סמל ההפסקה ותווים נוספים לפי הערך המוזיקלי
+ 								tuplet_span={ group_id: _grp_id, ratio_n: _plan.ratio_n, ratio_d: _plan.ratio_d, role: _role, has_beam: _beam_covers_all };
+ 							}
+ 						}
+@@ -409,7 +409,7 @@ function check_tuplet_on_beat_end()
+ 								duration_most_short_in_bunch=_it.k*(dur.note_1o4/3);
+ 								uni_string_circle=global.mc_note_1o4;
+ 								num_flags=(_plan.ratio_n==6) ? ((_it.k>=2) ? 1 : 2) : ((_it.k>=2) ? 0 : 1); // ×¨×‘×¢ ×‘×˜×¨×™×•×œ×” ×œ×œ× ×“×’×œ, ×©×ž×™× ×™×ª ×¢× ×“×’×œ/×§×•×¨×”
+-								if _it.type=="R" { tuplet_cleanup_ties_before_note_loss(_mo_ind,_channel,false,other); is_rest_not_note=true; sz_arr_bunch=0; bunch_notes_arr_full_info=[]; duration_most_short_in_bunch=get_closest_value_listed(_it.k*(_plan.window_dur/_plan.ratio_d)); set_charachter_for_rest(); } // קביעת סמל ההפסקה ותווים נוספים לפי הערך המוזיקלי
++								if _it.type=="R" tuplet_convert_bunch_to_rest(_mo_ind, _channel, other, _it.k * (_plan.window_dur / _plan.ratio_d)); // קביעת סמל ההפסקה ותווים נוספים לפי הערך המוזיקלי
+ 								tuplet_span={ group_id: _grp_id, ratio_n: _plan.ratio_n, ratio_d: _plan.ratio_d, role: _role, has_beam: _beam_covers_all };
+ 							}
+ 						}
+@@ -1315,6 +1315,21 @@ function get_pre_tuplet_slot_info()
+ }
+ 
+ // ניקוי והעברת קשתות חיבור לפני מחיקת אובייקט מיותר או המרתו להפסקה
++function tuplet_convert_bunch_to_rest(_mo_ind, _chan, _curr_bunch, _duration)
++{
++	tuplet_cleanup_ties_before_note_loss(_mo_ind, _chan, false, _curr_bunch);
++	if !is_rest_not_note
++	{
++		rest_is_part_of_group = false;
++		is_only_rest_so_center = false;
++	}
++	is_rest_not_note = true;
++	sz_arr_bunch = 0;
++	bunch_notes_arr_full_info = [];
++	duration_most_short_in_bunch = get_closest_value_listed(_duration);
++	set_charachter_for_rest();
++}
++
+ function tuplet_cleanup_ties_before_note_loss(_mo_ind, _chan, _allow_transfer_to_prev, _curr_bunch)
+ {
+ 	if _mo_ind<0 || _mo_ind>=array_length(sheet.music_object) || !is_array(sheet.music_object[_mo_ind]) || _chan>=array_length(sheet.music_object[_mo_ind]) return;
+@@ -1337,6 +1352,8 @@ function tuplet_cleanup_ties_before_note_loss(_mo_ind, _chan, _allow_transfer_to
+ 		_next_mo=sheet.music_object[_next_ind][_chan];
+ 	}
+ 
++	var _next_has_notes = is_struct(_next_mo) && variable_struct_exists(_next_mo, "is_rest_not_note") && !_next_mo.is_rest_not_note
++		&& variable_struct_exists(_next_mo, "bunch_notes_arr_full_info") && is_array(_next_mo.bunch_notes_arr_full_info);
+ 	var _transferred_midis=[];
+ 	if is_struct(_prev_mo) && !_prev_mo.is_rest_not_note
+ 	{
+@@ -1354,7 +1371,7 @@ function tuplet_cleanup_ties_before_note_loss(_mo_ind, _chan, _allow_transfer_to
+ 					if _allow_transfer_to_prev && _notes[_jj].tie_start
+ 					{
+ 						var _has_forward=false;
+-						if is_struct(_next_mo) && !_next_mo.is_rest_not_note && variable_struct_exists(_next_mo,"bunch_notes_arr_full_info") && is_array(_next_mo.bunch_notes_arr_full_info)
++						if _next_has_notes
+ 						{
+ 							for (var _nk=0; _nk<array_length(_next_mo.bunch_notes_arr_full_info); _nk++)
+ 							{
+@@ -1413,7 +1430,7 @@ function tuplet_cleanup_ties_before_note_loss(_mo_ind, _chan, _allow_transfer_to
+ 		}
+ 		if _was_transferred continue;
+ 
+-		if is_struct(_next_mo) && !_next_mo.is_rest_not_note && variable_struct_exists(_next_mo,"bunch_notes_arr_full_info") && is_array(_next_mo.bunch_notes_arr_full_info)
++		if _next_has_notes
+ 		{
+ 			for (var _nk=0; _nk<array_length(_next_mo.bunch_notes_arr_full_info); _nk++)
+ 			{
+diff --git a/scripts/settings_and_options_on_create/settings_and_options_on_create.gml b/scripts/settings_and_options_on_create/settings_and_options_on_create.gml
+index 31f8438..dc7d864 100644
+--- a/scripts/settings_and_options_on_create/settings_and_options_on_create.gml
++++ b/scripts/settings_and_options_on_create/settings_and_options_on_create.gml
+@@ -66,6 +66,12 @@ function settings_and_options_on_create()
+ 
+ 	}
+ 	
++	if (global.launch_with_sheet_failed && !global.type_is_tiles)
++	{
++		global.type_is_tiles = true;
++		set_channels_colors();
++	}
++
+ 	if (global.is_midi_device_connected) global.input_piano_type = INPUT_PIANO_MIDI;
+ 	global.pitchDetection = (global.input_piano_type == INPUT_PIANO_MIC); // סנכרון ראשוני מול מצב הקלט הנבחר (מנוע הזיהוי מסונכרן בסיום בניית החדר)
+ 
+diff --git a/scripts/structs_definitions/structs_definitions.gml b/scripts/structs_definitions/structs_definitions.gml
+index b1151ca..742d4fb 100644
+--- a/scripts/structs_definitions/structs_definitions.gml
++++ b/scripts/structs_definitions/structs_definitions.gml
+@@ -53,7 +53,6 @@ bunch_full_info=function (channel,	total_length, _bunch_notes_struct)	constructo
+ 	
+ 	bunch_notes_struct=_bunch_notes_struct	//כדי שנוכל לאחוז בו גם בסקריפטים
+ 	sz_arr_bunch=array_length(_bunch_notes_struct)	
+-	sz_arr_remains=array_length(global.stv.remains_each_channel[_channel])
+ 	
+ 	
+ 	//אם יש תקלה בקובץ מידי, 
+@@ -116,6 +115,8 @@ bunch_full_info=function (channel,	total_length, _bunch_notes_struct)	constructo
+ 	//if oGameLandscape.try_tuplet	
+ 	//if global.category!=1001	
+ 	check_tuplet_on_beat_end()
++	// Tuplet cleanup can remove pending ties from this channel.
++	sz_arr_remains=array_length(global.stv.remains_each_channel[_channel])
+ 		
+ 	//בדיקה בסיום כל ביט, אם כן נשמור תכונות של קורה לקבוצת צלילים
+ 	//נדחה לאחר חישובי טוטאל_לנגת, כדי למנוע ביום במצב שטוטאל_לנגת=0, 
+diff --git a/scripts/tanspose_arrClean/tanspose_arrClean.gml b/scripts/tanspose_arrClean/tanspose_arrClean.gml
+index 4194667..19ef461 100644
+--- a/scripts/tanspose_arrClean/tanspose_arrClean.gml
++++ b/scripts/tanspose_arrClean/tanspose_arrClean.gml
+@@ -6,7 +6,8 @@ function tanspose_arrClean(){
+ 	//global.arrClean=array_create(len)
+ 	
+ 	// כאשר השיר קצר מאוד (<20 אירועים) הקוונטיזציה מסתיימת מוקדם ואינה בונה את tempArr; במצב זה משמרים את global.arrClean הקיים
+-	var _has_quantized_temp = (new_size > 0) && variable_instance_exists(id, "tempArr") && is_array(tempArr) && (array_length(tempArr) >= new_size) && is_array(tempArr[0]);
++	var _event_count = global.arrayCleanSize div 5;
++	var _has_quantized_temp = (_event_count > 0) && variable_instance_exists(id, "tempArr") && is_array(tempArr) && (array_length(tempArr) >= _event_count) && is_array(tempArr[0]);
+ 	if _has_quantized_temp
+ 	{
+ 		for (var i=0; i<global.arrayCleanSize; i++)
+@@ -15,7 +16,7 @@ function tanspose_arrClean(){
+ 		}
+ 	}
+ 
+-	for (var i=0; i<new_size; i++)
++	for (var i=0; i<_event_count; i++)
+ 	{
+ 		if _has_quantized_temp
+ 		{
