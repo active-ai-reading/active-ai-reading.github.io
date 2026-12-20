@@ -24,7 +24,7 @@ Several posts doubted the paper's title question, for three reasons:
 - **The model already knows games** from its training, so its play may be imitation ([critique](/posts/2026/week-8-machine-playing-critique/), [critique](/posts/2026/critique-machine-playing-1gtg/), [literature](/posts/2026/literature-machine-playing-727s/)).
 - **Not every criterion for play is checked.** Biologists also require that play appear only when the animal is safe and unstressed, and the paper never tests this ([teach](/posts/2026/teach-machine-playing-burghardt-criteria/)).
 
-[Another critique](/posts/2026/critique/) points to what the paper leaves out, such as how the control agents and the non-Claude agents behaved.
+[Another critique](/posts/2026/critique-shniki/) points to what the paper leaves out, such as how the control agents and the non-Claude agents behaved.
 
 Whether or not it is play, the critiques agree that this is an interesting direction and worth pursuing.
 
