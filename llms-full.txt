@@ -67,6 +67,10 @@ What holds up
 
 The learning result. A reimplementation  with a newer model and shorter runs reproduced the memory-erasure experiment: the agent with intact memory far outperformed both the fresh agent and the one whose note was erased. Each condition ran once. 
 
+Eko in a new world 
+
+One reimplementation  gave Eko a different island: a piano game its author has developed for years, source code included. When its world was the project folder, Eko composed a piece without ever opening the game. When it was told the running game was its world, it played, recorded its own pieces, and found and fixed bugs that got in its way. That leaves a new question: if an agent can change its world’s code, where does playing end and developing begin? 
+
 Experiments we’d run 
 
 
