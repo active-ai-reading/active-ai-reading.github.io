@@ -1,7 +1,7 @@
 ---
 title: "Papers worth knowing this week"
 description: "Two papers challenge conventional wisdom about optimizer selection across LLM pretraining and fine-tuning."
-paper: muon-adamw-fintuning-gap
+paper: muon-adamw-finetuning-gap
 task: trending
 by: [dan223322]
 ---
