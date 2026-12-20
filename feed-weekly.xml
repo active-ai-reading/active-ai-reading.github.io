@@ -4,8 +4,41 @@
   <subtitle>One weekly digest per AI paper read by the class: critiques, rewritten sections, redrawn figures, and code.</subtitle>
   <link href="https://active-ai-reading.github.io/feed-weekly.xml" rel="self" type="application/atom+xml"/>
   <link href="https://active-ai-reading.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-19T23:56:12+00:00</updated>
+  <updated>2026-12-20T00:10:05+00:00</updated>
   <id>https://active-ai-reading.github.io/</id><entry>
+    <title>Week 8: Is this machine playing? (17 class posts)</title>
+    <link href="https://active-ai-reading.github.io/papers/machine-playing/" rel="alternate" type="text/html"/>
+    <id>https://active-ai-reading.github.io/papers/machine-playing/</id>
+    <published>2026-12-20T00:10:05+00:00</published>
+    <updated>2026-12-20T00:10:05+00:00</updated>
+    <author><name>Active AI Reading</name></author>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Authors:&lt;/strong&gt; Nathan Cloos, Antonio Norelli, Daniel Durbin, Jacob Andreas, Daniela Rus, Phillip Isola (2026)&lt;/p&gt;
+            
+            &lt;p&gt;&lt;strong&gt;Start here (5-min weekly synthesis):&lt;/strong&gt; &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/compile-machine-playing/&quot;&gt;Week 8 in one page: Is this machine playing?&lt;/a&gt;&lt;/p&gt;
+            
+            &lt;p&gt;&lt;strong&gt;Class contributions (17):&lt;/strong&gt;&lt;/p&gt;
+            &lt;ul&gt;
+              &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/teach-machine-playing-ivu1/&quot;&gt;When Benchmark Scores Can&amp;#39;t Be Trusted&lt;/a&gt; — Why benchmark contamination can inflate LLM evaluation scores and how we can detect it.&lt;/li&gt;
+              &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/reimplement-machine-playing-7dbm/&quot;&gt;To Piano: Is This Machine Playing My Game?&lt;/a&gt; — Exploring play and coding with Eko in a piano game I developed.&lt;/li&gt;
+              &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/redo-graph-machine-playing-6muk/&quot;&gt;Visualizing how agents develop different behavioral histories&lt;/a&gt; — Agents starting from identical initial conditions develop different patterns.&lt;/li&gt;
+              &lt;li&gt;[Communicate to the world] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/compile-machine-playing/&quot;&gt;Week 8 in one page: Is this machine playing?&lt;/a&gt; — An AI agent left on an island with no task learns things that help it later. This week&amp;#39;s posts question whether that counts as play and propose experiments that would test their doubts.&lt;/li&gt;
+              &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/trending-machine-playing/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — Two trending papers on coding agents that build worlds and decide for themselves.&lt;/li&gt;
+              &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/teach-machine-playing-burghardt-criteria/&quot;&gt;How biologists decide that an animal is playing, and what that checklist says about Eko&lt;/a&gt; — Burghardt&amp;#39;s five criteria for play, in five minutes, and the one criterion this week&amp;#39;s paper never tests.&lt;/li&gt;
+              &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/teach-machine-playing-03d1/&quot;&gt;How curiosity drives exploration&lt;/a&gt; — And does curiosity have to be instructed?&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/literature-machine-playing-727s/&quot;&gt;Literature review of Is this machine playing?&lt;/a&gt; — The paper joins classical play theory with LLM-agent research, and what it adds is a test of whether an agent with no task and no reward still plays.&lt;/li&gt;
+              &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/hidden-gems-machine-playing-shueyr/&quot;&gt;What should an agent remember after playing?&lt;/a&gt; — Two recent papers on how agents learn from experience and whether their memories guide their decisions.&lt;/li&gt;
+              &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/hidden-gems-machine-playing-lv72/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — Two recent papers on what makes an agent explore.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/critique-machine-playing-1gtg/&quot;&gt;Critique of Is this machine playing?&lt;/a&gt; — Yes, but is it really playing?.&lt;/li&gt;
+              &lt;li&gt;[Writing] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/abstract-machine-playing-mbt/&quot;&gt;Rewriting the abstract of Is this machine playing?&lt;/a&gt; — The paper&amp;#39;s most surprising result is not that AI agents appear to play, but that their spontaneous exploration produces reusable knowledge. Here is a version that emphasizes this finding.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/week-8-machine-playing-critique/&quot;&gt;Critique of machine-playing&lt;/a&gt; — Machine Playing overexagerates its conclusions and hides key details in the model&amp;#39;s ability to have actual self-paly&lt;/li&gt;
+              &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/key-visual-machine-playing-efpl/&quot;&gt;Can an AI Learn by Playing?&lt;/a&gt; — Explore Eko’s island, erase one of its notes, and predict whether forgetting will help or hurt.&lt;/li&gt;
+              &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/coding-machine-playing/&quot;&gt;Reimplementing the memory intervention experiment&lt;/a&gt; — reimplemented memory erasing (with some compute relaxations)&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/critique-shniki/&quot;&gt;Is this paper too long for no reason?&lt;/a&gt; — A critique about &amp;#39;Is this machine playing?&amp;#39;.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/authors-machine-playing-2xt8/&quot;&gt;The authors&amp;#39; path of Is this machine playing?&lt;/a&gt; — three reaserch path combined into one&lt;/li&gt;
+              
+            &lt;/ul&gt;
+            &lt;p&gt;&lt;a href=&quot;https://active-ai-reading.github.io/papers/machine-playing/&quot;&gt;View full paper hub on Active AI Reading →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry><entry>
     <title>Week 7: Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap (24 class posts)</title>
     <link href="https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/" rel="alternate" type="text/html"/>
     <id>https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/</id>

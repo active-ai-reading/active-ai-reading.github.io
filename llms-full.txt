@@ -36,6 +36,50 @@ Thanks to Tamar Rott Shaham for suggesting this paper.
 
 
 
+--------------------------------------------------------------------------------
+## Week 8 in one page: Is this machine playing? (https://active-ai-reading.github.io/posts/2026/compile-machine-playing/)
+
+Learning with no task 
+
+Can an AI agent learn useful skills when nobody gives it a task?  In Is this machine playing?  , Cloos et al. put 13 copies of a coding assistant in charge of a body on an unfamiliar island for 30 hours, with no task and no reward, and watched what they did. 
+
+ 
+
+This week’s key visual . Open it at full size .  
+
+The agents built towers, invented games and ran physics experiments. When later given a task, agents that had played first did about three times as well as fresh ones. Everything they learned was in notes they wrote for themselves: erasing one note removed the matching skill. A rewritten abstract  argues that this is the paper’s main result and should lead. 
+
+Is it really play? 
+
+Several posts doubted the paper’s title question, for three reasons: 
+
+
+  The curiosity is in the prompt.  Each agent is told it is “curious, easily bored” (critique , teach ). 
+  The model already knows games  from its training, so its play may be imitation (critique , critique , literature ). 
+  Not every criterion for play is checked.  Biologists also require that play appear only when the animal is safe and unstressed, and the paper never tests this (teach ). 
+ 
+
+Another critique  points to what the paper leaves out, such as how the control agents and the non-Claude agents behaved. 
+
+Whether or not it is play, the critiques agree that this is an interesting direction and worth pursuing. 
+
+What holds up 
+
+The learning result. A reimplementation  with a newer model and shorter runs reproduced the memory-erasure experiment: the agent with intact memory far outperformed both the fresh agent and the one whose note was erased. Each condition ran once. 
+
+Experiments we’d run 
+
+
+  Stress-test the play.  If it is play, a countdown or a score should make it go away (teach ). 
+  The two-island test.  Make a technique work on one island and fail on an identical one, then check whether the agent’s notes guide what it does or only what it says (hidden gems ). 
+  Remove the curiosity properly.  Run agents without the curiosity prompt, in a world unlike any known game, and compare what they learn (teach , critique ). 
+ 
+
+Further reading 
+
+Authors’ earlier work  · Literature review  · Hidden gems on exploration  and memory  · Trending
+
+
 ================================================================================
 # Week 7: Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap
 URL: https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/

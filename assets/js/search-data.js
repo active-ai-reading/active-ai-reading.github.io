@@ -58,6 +58,54 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-teach-machine-playing-ivu1",
+        
+          title: "🧠 When Benchmark Scores Can't Be Trusted — Is this machine playing?",
+        
+        description: "Learning to learn Is this machine playing? odedorenstein Oded Orenstein Why benchmark contamination can inflate LLM evaluation scores and how we can detect it.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/teach-machine-playing-ivu1/";
+          
+        },
+      },{
+        id: "post-posts-2026-reimplement-machine-playing-7dbm",
+        
+          title: "💻 To Piano: Is This Machine Playing My Game? — Is this machine playing?",
+        
+        description: "Coding Is this machine playing? shaharOssy Shahar Ossy Exploring play and coding with Eko in a piano game I developed.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/reimplement-machine-playing-7dbm/";
+          
+        },
+      },{
+        id: "post-posts-2026-redo-graph-machine-playing-6muk",
+        
+          title: "📊 Visualizing how agents develop different behavioral histories — Is this machine playing?",
+        
+        description: "Visualization Is this machine playing? NicolasRW Nicolas Agents starting from identical initial conditions develop different patterns.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/redo-graph-machine-playing-6muk/";
+          
+        },
+      },{
+        id: "post-posts-2026-compile-machine-playing",
+        
+          title: "📣 Week 8 in one page: Is this machine playing? — Is this machine playing?",
+        
+        description: "Communicate to the world Is this machine playing? ItamarFruchter Itamar An AI agent left on an island with no task learns things that help it later. This week's posts question whether that counts as play and propose experiments that would test their doubts.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/compile-machine-playing/";
+          
+        },
+      },{
         id: "post-posts-2026-trending-machine-playing",
         
           title: "🔭 Papers worth knowing this week — Is this machine playing?",
@@ -202,7 +250,7 @@ ninja.data = [{
           
         },
       },{
-        id: "post-posts-2026-critique",
+        id: "post-posts-2026-critique-shniki",
         
           title: "🔬 Is this paper too long for no reason? — Is this machine playing?",
         
@@ -210,7 +258,7 @@ ninja.data = [{
         section: "Posts",
         handler: () => {
           
-            window.location.href = "/posts/2026/critique/";
+            window.location.href = "/posts/2026/critique-shniki/";
           
         },
       },{
