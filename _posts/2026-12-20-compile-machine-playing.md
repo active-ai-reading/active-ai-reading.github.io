@@ -32,6 +32,10 @@ Whether or not it is play, the critiques agree that this is an interesting direc
 
 The learning result. A [reimplementation](/posts/2026/coding-machine-playing/) with a newer model and shorter runs reproduced the memory-erasure experiment: the agent with intact memory far outperformed both the fresh agent and the one whose note was erased. Each condition ran once.
 
+## Eko in a new world
+
+One [reimplementation](/posts/2026/reimplement-machine-playing-7dbm/) gave Eko a different island: a piano game its author has developed for years, source code included. When its world was the project folder, Eko composed a piece without ever opening the game. When it was told the running game was its world, it played, recorded its own pieces, and found and fixed bugs that got in its way. That leaves a new question: if an agent can change its world's code, where does playing end and developing begin?
+
 ## Experiments we'd run
 
 1. **Stress-test the play.** If it is play, a countdown or a score should make it go away ([teach](/posts/2026/teach-machine-playing-burghardt-criteria/)).
