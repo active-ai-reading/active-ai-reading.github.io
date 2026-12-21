@@ -3,6 +3,23 @@
 > Open-access (CC BY 4.0) active reading syntheses and key takeaways written by graduate students at the Weizmann Institute of Science.
 > Canonical index of all individual critiques, visualizations, and reimplementations: https://active-ai-reading.github.io/llms.txt
 ================================================================================
+# Week 10: Why Does Rewriting Pretraining Data Improve Generalization?
+URL: https://active-ai-reading.github.io/papers/rewriting-pretraining-data/
+Authors: Jiyun Park, Jinwoo Kim, Kyungbin Min, Hoyeon Chang, Sohee Yang, Kyunghyun Cho, Seunghoon Hong (2026)
+arXiv: https://arxiv.org/abs/2612.30115
+
+The arXiv license does not allow reusing this paper’s figures, so redraw any figure you want to show. 
+
+For more reading 
+
+
+  Thoughtful Prediction for Data-Efficient Pretraining (TRIP) : another way to learn more from the same text, by training the model with RL to reason before predicting. It matches normal continued pretraining given about twice as many tokens. 
+  Week 9’s Diffusion Language Models are Super Data Learners : learning more from limited data by changing the model’s objective instead of the data.
+
+
+
+
+================================================================================
 # Week 9: Diffusion Language Models are Super Data Learners
 URL: https://active-ai-reading.github.io/papers/diffusion-super-data-learners/
 Authors: Jinjie Ni, Qian Liu, Longxu Dou, Chao Du, Zili Wang, Hang Yan, Tianyu Pang, Michael Qizhe Shieh (2025)

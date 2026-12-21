@@ -274,6 +274,11 @@ Authors: Jinjie Ni, Qian Liu, Longxu Dou, Chao Du, Zili Wang, Hang Yan, Tianyu P
 Overview: Background How autoregressive and diffusion LMs imitate each other, and why it is inefficient : a post from this class, with pictures of how the two model types relate. For more reading Diffusion Beats Autoregressive in Data-Constrained Settings : the earlier paper on the same...
 
 
+### Week 10: [Why Does Rewriting Pretraining Data Improve Generalization?](https://active-ai-reading.github.io/papers/rewriting-pretraining-data/) (arXiv:2612.30115)
+Authors: Jiyun Park, Jinwoo Kim, Kyungbin Min, Hoyeon Chang, Sohee Yang, Kyunghyun Cho, Seunghoon Hong (2026)
+Overview: The arXiv license does not allow reusing this paper’s figures, so redraw any figure you want to show. For more reading Thoughtful Prediction for Data-Efficient Pretraining (TRIP) : another way to learn more from the same text, by training the model with RL to reason...
+
+
 
 
 

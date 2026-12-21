@@ -2717,6 +2717,11 @@ ninja.data = [{
           description: "This paper suggests an efficient approach towards test-time compute scaling. While Chain-of-Thought has proven effective, it is wasteful in memory and compute by design, the authors suggest a latent reasoning...",
           section: "Papers",handler: () => {
               window.location.href = "/papers/recurrent-depth-latent-reasoning/";
+            },},{id: "papers-papers-rewriting-pretraining-data",
+          title: "rewriting-pretraining-data.md",
+          description: "( after week 10. Edit this file: one or two sentences someone can read in 10 seconds.) Jiyun Park, Jinwoo Kim, Kyungbin Min, Hoyeon Chang, Sohee Yang, Kyunghyun Cho, Seunghoon...",
+          section: "Papers",handler: () => {
+              window.location.href = "/papers/rewriting-pretraining-data/";
             },},{id: "papers-papers-spurious-forgetting",
           title: "spurious-forgetting.md",
           description: "( after week 5. Edit this file: one or two sentences someone can read in 10 seconds.) Vedant Palit, Florent Draye, Nicolas Zucchet, Zhijing Jin, Bernhard Schölkopf spurious-forgetting",
