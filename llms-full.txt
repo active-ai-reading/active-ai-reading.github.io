@@ -101,6 +101,49 @@ Further reading
 Authors’ earlier work  · Literature review  · Hidden gems on exploration  and memory  · Trending
 
 
+--------------------------------------------------------------------------------
+## Week 8 in one page: the agents learned, but did they play? (https://active-ai-reading.github.io/posts/2026/compile-machine-playing-adam/)
+
+The paper in three sentences 
+
+Cloos et al. leave 13 copies of a coding agent on an unseen simulated island for 30 hours, with no task and no reward (Cloos et al., 2026) . The agents build towers, invent sports and test the island’s physics, and the authors argue this shows four signatures of play. On later goals, agents with 30 hours of notes usually beat agents with empty memory: on one goal they put 10.3 objects on the Spire against 3.5 (Section 5.1). 
+
+What we wrote 
+
+✍️ Writing.  Two abstract rewrites pick different leads. One  leads with the learning result and the memory edits. The other  leads with the play. 
+
+🧠 Learning.  Burghardt’s five criteria  checks Eko against the biologists’ checklist for play. One criterion is never tested: play appears only when the animal is relaxed. How curiosity drives exploration  asks whether curiosity has to be prompted. Benchmark contamination  explains how training data can inflate scores. 
+
+📊 Visualization.  The key visual  lets you erase one of Eko’s notes and watch two copies compete. The Figure 3 redesign  puts all 13 timelines side by side. 
+
+🔬 Research.  Three critiques. One  says the comparison to animals is a false equivalence. Another  likes the idea but doubts the play label. A third  wants fewer words and more figures. The literature review  places the paper between play theory and LLM agents. The authors’ path  traces it to three earlier papers. 
+
+💻 Coding.  The memory-erasure reimplementation  used 15-minute runs. The agent with intact notes built 9 towers. The fresh and erased agents were about equal. Each ran once. A transfer test  gave a fresh agent another agent’s throwing notes in a new layout. With the notes it landed the block with 0.7 seconds to spare. Without them it timed out. One run each. To Piano  put Eko in its author’s own piano game. Eko composed, played, and fixed bugs in the game. 
+
+🔭 Scouting.  Hidden gems on curiosity  and agent memory . Trending papers on world-building agents  and self-improvement . 
+
+📣 Communication.  Another compile  organizes the week around one question: is it play? 
+
+Where the posts disagree 
+
+Is the curiosity prompted?  The first critique  says Eko is told to be curious, so a run without that is needed. The literature review  says Eko is never prompted to create, experiment or play. Both are accurate. A file called SOUL.md describes Eko as “curious, easily bored” (Section 2.3). No prompt names an activity. The missing run exists, though. Appendix C.4 removes SOUL.md for five agents and finds “no clear difference” in their activities. The curiosity post  is right that this is thin. It has five agents, it counts activities only, and it never tests learning. 
+
+New world or familiar games?  Two critiques say the model already knows games, so its play may be imitation. The literature review stresses that the world did not exist during training. Both hold, at different levels. The island is new. Basketball and bowling are not. Prior knowledge explains which games Eko picks. It cannot explain island-specific tricks, like shattering the rock for more blocks. Six agents found a throwing trick the designers did not know existed (Section 5.4). So the objection hits the play claim harder than the learning claim. 
+
+Obvious or new?  The first critique  calls the result obvious to anyone who uses agents. The first abstract rewrite  calls it the main contribution. The paper agrees that learning through written notes is not new (Section 5.5). Its claim is narrower: here nobody sets the task. How much that counts depends on the curiosity question above. 
+
+Two misreadings.  The third critique  says the paper never shows the 0-hour agents. Figure 5A–D plots them in blue on all four goals. The other compile  says agents that had played did “about three times as well”. That ratio fits one goal. On tallest-tower the two groups scored about the same (Section 5.1). 
+
+What we argued about in class 
+
+Class this week was about unrelated topics, so these questions stay open: 
+
+
+  If agents without the curiosity prompt learn just as much, is it still play? 
+  Does prior knowledge from training weaken the learning claim, or only the play claim? 
+  Is writing notes to a file learning, or note-taking?
+
+
 ================================================================================
 # Week 7: Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap
 URL: https://active-ai-reading.github.io/papers/muon-adamw-finetuning-gap/

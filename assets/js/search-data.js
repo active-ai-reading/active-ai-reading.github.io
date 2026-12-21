@@ -130,6 +130,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-compile-machine-playing-adam",
+        
+          title: "📣 Week 8 in one page: the agents learned, but did they... — Is this machine playing?",
+        
+        description: "Communicate to the world Is this machine playing? AdamGabet Adam Gabet The paper, what we wrote, and where our posts disagree, in a five-minute read.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/compile-machine-playing-adam/";
+          
+        },
+      },{
         id: "post-posts-2026-abstract-machine-playing-fhj9",
         
           title: "✍️ Rewriting the abstract of Is this machine playing? — Is this machine playing?",
