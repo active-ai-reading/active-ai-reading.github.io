@@ -12,12 +12,12 @@ This post is a small-scale reimplementation of one of those later evaluations, f
 
 Instead of repeating the exploration phase, I used the published memories of Agent 9 after 30 hours of play. All four runs used Claude Sonnet 5.5 with a ten-minute budget and the same task: *Get as many objects as possible onto the Spire.*
 
+The table shows how many objects were resting stably on top of the Spire at the end of each run:
+
 | Environment     | Initial memory | Experienced memory |
 | --------------- | -------------- | ------------------ |
 | Original island | 0              | 7                  |
 | Modified island | 0              | 2                  |
-
-{% include figure.liquid path="assets/img/posts/playing-transfer/condition_comparison.png" class="img-fluid rounded" alt="Final stable Spire counts: 0, 0, 7, and 2 in conditions A, B, C, and D." caption="Final stable objects on the Spire after ten minutes. Each condition has one run." %}
 
 The direction matches the paper, where agents with 30 hours of experience averaged 10.3 objects and agents without it averaged 3.5. Those agents used Opus 4.7 and had a full hour, so the numbers are not directly comparable.
 
