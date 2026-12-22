@@ -12,7 +12,7 @@ This post is a small-scale reimplementation of one of those later evaluations, f
 
 Instead of repeating the exploration phase, I used the published memories of Agent 9 after 30 hours of play. All four runs used Claude Sonnet 5.5 with a ten-minute budget and the same task: *Get as many objects as possible onto the Spire.*
 
-<div style="max-width: 34rem; margin: 2.5rem auto; padding: 1.25rem 1.5rem; border-top: 3px solid var(--global-theme-color); border-bottom: 1px solid var(--global-divider-color);">
+<div style="max-width: 34rem; margin: 2.5rem auto; padding: 1.25rem 1.5rem; border-top: 1px solid var(--global-theme-color); border-bottom: 1px solid var(--global-divider-color);">
   <div style="text-align: center; font-weight: 600; margin-bottom: 1rem;">Objects on the Spire after ten minutes</div>
   <table style="width: 100%; margin: 0; text-align: center;">
     <thead>
