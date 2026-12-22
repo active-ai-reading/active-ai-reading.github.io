@@ -6,37 +6,29 @@ task: reimplement
 by: [Reuvenspitz]
 ---
 
-## What I reimplemented
+[*Is This Machine Playing?*](https://machineplaying.org/paper/) asks whether the behavior of AI agents can be described as play. To study this, the authors place agents in a virtual world without a predefined task and look for signs of play, such as inventing their own challenges and returning to an activity with variations. They also examine whether what the agents learn along the way helps them in later goal-directed tasks.
 
-In [*Is This Machine Playing?*](https://machineplaying.org/paper/), the authors explore what AI agents do when placed in a virtual environment without a predefined task. One observation is that knowledge acquired during play can help with later goal-directed tasks. I changed parts of the environment to see how an experienced agent would use its memory in the new setting.
+This post is a small-scale reimplementation of one of those later evaluations, from Section 5.1, with one extension: a modified version of Mesa Island. The Spire, several platforms, and the movable objects were moved, while the underlying physics remained the same.
 
-I reimplemented the objects-on-spire evaluation in Section 5.1 and extended it to a modified version of Mesa Island. I moved the Spire, several platforms, and movable objects while keeping the physics the same. Instead of repeating exploration, I used Agent 9’s published memories after 30 hours of play. All four runs used Claude Sonnet, a ten-minute budget, and the same task: *Get as many objects as possible onto the Spire.*
+Instead of repeating the exploration phase, I used the published memories of Agent 9 after 30 hours of play. All four runs used Claude Sonnet 5.5 with a ten-minute budget and the same task: *Get as many objects as possible onto the Spire.*
 
-## The code
+| Environment     | Initial memory | Experienced memory |
+| --------------- | -------------- | ------------------ |
+| Original island | 0              | 7                  |
+| Modified island | 0              | 2                  |
 
-The evaluator samples simulator state and checks whether each candidate object remains stable over the Spire’s top. This is the stability check after filtering for position and excluding held objects.
+{% include figure.liquid path="assets/img/posts/playing-transfer/condition_comparison.png" class="img-fluid rounded" alt="Final stable Spire counts: 0, 0, 7, and 2 in conditions A, B, C, and D." caption="Final stable objects on the Spire after ten minutes. Each condition has one run." %}
 
-```python
-covered = elapsed_seconds - history[0][0]
-max_displacement = max(dist(history[0][1], sample[1]) for sample in history)
-if covered >= self.settle_window_seconds and max_displacement <= self.displacement_tolerance:
-    stable_names.append(str(entity.get("name", key)))
-```
+The direction matches the paper, where agents with 30 hours of experience averaged 10.3 objects and agents without it averaged 3.5. Those agents used Opus 4.7 and had a full hour, so the numbers are not directly comparable.
 
-## Results
+Beyond the scores, it is interesting to look at how the experienced agent approached the modified island. It first followed a route learned on the original island. When it ended up on the ground where a platform used to be, it checked the platforms' new positions and quickly found another way up. It then reused a technique from its memory: building a ladder from a rock and two blocks to reach the Spire.
 
-With initial memory, both runs finished with zero stable objects on the Spire. With experienced memory, the agent placed **seven objects on the original island and two on the modified island**.
+The old route was not what cost it the most time. Its first object landed on the Spire at 7:41, compared with 5:55 on the original island. Most of that delay came earlier, when it struggled to reach the rock in its new location.
 
-{% include figure.liquid path="assets/img/posts/playing-transfer/condition-comparison.png" class="img-fluid rounded" alt="Final stable Spire counts: 0, 0, 7, and 2 in conditions A, B, C, and D." caption="Final stable objects on the Spire after ten minutes. Each condition has one run." %}
+The two inexperienced agents failed in different ways. On the original island, the agent automated the transport and piled 12 objects at the base of the Spire, but never tried to climb it. On the modified island, the agent spent most of its time trying to throw a single block to the top.
 
-The experienced agent in the modified world first tried the old SteppingStone waypoint and stayed near ground level. After locating the platform in its new position, it approached from the west and reused a technique from memory: building a ladder from a rock and two blocks to reach the Spire. Its first stable placement came at 7:41, compared with 5:55 on the original island. The old waypoint caused a detour, and the run also had trouble with a later hop. These observations leave the causes of the five-object gap uncertain.
+These runs suggest two kinds of knowledge in the agent's memory: directions tied to one layout, and a strategy that remained useful when the layout changed.
 
-Meanwhile, the initial-memory agent on the original island automated trips to the Spire’s base. Of its 719 recorded actions, 687 were movement commands. Its highest placement target was at height 3.6, far below the Spire’s top at height 20.
-
-## What I learned
-
-The modified-island run suggests that the memory contained both layout-specific directions and a climbing technique the agent could adapt to a new layout.
-
-The project includes one run per condition, one set of experienced memories, and one modified layout. It also differs from the original evaluation in its model, its shorter time budget, and its omission of the published helper scripts. The observed contrasts are exploratory.
+The experiment includes only one run per condition, one set of experienced memories, and one modified layout. It also differs from the original evaluation in its model, time budget, and omission of the published helper scripts. The results should therefore be viewed as exploratory rather than as a quantitative assessment of knowledge transfer.
 
 [Full code and reproduction instructions](https://github.com/active-ai-reading/active-ai-reading.github.io/tree/main/assets/code/playing-transfer) · [Results CSV](https://github.com/active-ai-reading/active-ai-reading.github.io/blob/main/assets/code/playing-transfer/results/measurements.csv)
