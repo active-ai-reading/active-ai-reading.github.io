@@ -1,0 +1,1 @@
+{"schema_version":1,"recorded_before_evaluation":true,"method":"Four-sequence Williams design; condition labels were seeded with 20261219.","seed":20261219,"sequences":{"1":["A","B","D","C"],"2":["B","C","A","D"],"3":["C","D","B","A"],"4":["D","A","C","B"]},"initial_sequence":1}

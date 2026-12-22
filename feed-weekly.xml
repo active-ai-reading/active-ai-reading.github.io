@@ -4,20 +4,21 @@
   <subtitle>One weekly digest per AI paper read by the class: critiques, rewritten sections, redrawn figures, and code.</subtitle>
   <link href="https://active-ai-reading.github.io/feed-weekly.xml" rel="self" type="application/atom+xml"/>
   <link href="https://active-ai-reading.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-21T10:49:16+00:00</updated>
+  <updated>2026-12-22T22:18:26+00:00</updated>
   <id>https://active-ai-reading.github.io/</id><entry>
-    <title>Week 8: Is this machine playing? (21 class posts)</title>
+    <title>Week 8: Is this machine playing? (22 class posts)</title>
     <link href="https://active-ai-reading.github.io/papers/machine-playing/" rel="alternate" type="text/html"/>
     <id>https://active-ai-reading.github.io/papers/machine-playing/</id>
     <published>2026-12-20T12:00:00+00:00</published>
-    <updated>2026-12-20T12:00:00+00:00</updated>
+    <updated>2026-12-22T00:00:00+00:00</updated>
     <author><name>Active AI Reading</name></author>
     <content type="html">&lt;p&gt;&lt;strong&gt;Authors:&lt;/strong&gt; Nathan Cloos, Antonio Norelli, Daniel Durbin, Jacob Andreas, Daniela Rus, Phillip Isola (2026)&lt;/p&gt;
             
             &lt;p&gt;&lt;strong&gt;Start here (5-min weekly synthesis):&lt;/strong&gt; &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/compile-machine-playing/&quot;&gt;Week 8 in one page: Is this machine playing?&lt;/a&gt;&lt;/p&gt;
             
-            &lt;p&gt;&lt;strong&gt;Class contributions (21):&lt;/strong&gt;&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Class contributions (22):&lt;/strong&gt;&lt;/p&gt;
             &lt;ul&gt;
+              &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/what-happens-when-the-island-moves/&quot;&gt;What happens when the island moves?&lt;/a&gt; — A small Mesa Island replication tests what written play experience carries over to a new layout.&lt;/li&gt;
               &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/trending-machine-playing-leonicus/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — Two trending papers on whether agents can improve through autonomous experimentation, and whether they can improve the process of improvement itself.&lt;/li&gt;
               &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/teach-machine-playing-ivu1/&quot;&gt;When Benchmark Scores Can&amp;#39;t Be Trusted&lt;/a&gt; — Why benchmark contamination can inflate LLM evaluation scores and how we can detect it.&lt;/li&gt;
               &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/reimplement-machine-playing-7dbm/&quot;&gt;To Piano: Is This Machine Playing My Game?&lt;/a&gt; — Exploring play and coding with Eko in a piano game I developed.&lt;/li&gt;

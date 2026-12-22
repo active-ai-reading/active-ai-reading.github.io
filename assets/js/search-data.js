@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-what-happens-when-the-island-moves",
+        
+          title: "💻 What happens when the island moves? — Is this machine playing?",
+        
+        description: "Coding Is this machine playing? Reuvenspitz A small Mesa Island replication tests what written play experience carries over to a new layout.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/what-happens-when-the-island-moves/";
+          
+        },
+      },{
         id: "post-posts-2026-trending-machine-playing-leonicus",
         
           title: "🔭 Papers worth knowing this week — Is this machine playing?",
@@ -2789,6 +2801,11 @@ ninja.data = [{
           description: "NicolasRW Weizmann Institute of Science",
           section: "People",handler: () => {
               window.location.href = "/people/nicolasrw/";
+            },},{id: "people-people-reuvenspitz",
+          title: "Reuvenspitz",
+          description: "Reuvenspitz",
+          section: "People",handler: () => {
+              window.location.href = "/people/reuvenspitz/";
             },},{id: "people-people-shueyr",
           title: "Yehoshua Rothstein",
           description: "Shueyr Weizmann Institute of Science",
