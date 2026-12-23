@@ -42,6 +42,52 @@ For more reading
 
 
 
+--------------------------------------------------------------------------------
+## The points that matter in Diffusion LMs as data learners (https://active-ai-reading.github.io/posts/2026/key-points-diffusion-super-data-learners-6k6j/)
+
+Key Points 
+
+  1. Learning More from Limited Data at an Extra Computational Cost 
+  
+    The paper shows that diffusion language models can keep improving by training
+    on the same dataset many times. AR models often perform better early in
+    training, but DLMs can overtake them after more training. This could be useful
+    when collecting more high-quality data is difficult, although it requires
+    additional computation. Choosing between the two therefore depends on both
+    the data and the computational resources available.
+   
+
+  2. Validation Loss Does Not Tell the Whole Story 
+  
+    Another interesting result is that validation loss can increase while the
+    model gets better scores on downstream tasks. For multiple-choice questions,
+    the model needs to rank the correct answer above the wrong ones. Its
+    probability for the correct answer could decrease while still becoming
+    higher than the alternatives. This shows why it is useful to look at task
+    performance alongside validation loss.
+   
+
+  What Could Be Emphasized Better 
+
+  1. Make the Cost Comparison Between AR Models and DLMs Clearer 
+  
+    I think the paper should put more emphasis on how much computation and
+    generation time each model needs. The results show that DLMs can perform
+    better after enough training, but this improvement comes with a higher
+    computational cost. Showing these differences alongside the results would
+    make it easier to judge when using a DLM is worth it.
+   
+
+  2. Add an Example Explaining Loss and Accuracy 
+  
+    I would add a small numerical example to explain how validation loss can get
+    worse while accuracy improves. The example could show the probability of the
+    correct answer going down, while the probabilities of the wrong answers go
+    down even more. Seeing the numbers would make this result easier to follow
+    and help explain why rising validation loss does not always mean the model
+    is getting worse at the task.
+
+
 ================================================================================
 # Week 8: Is this machine playing?
 URL: https://active-ai-reading.github.io/papers/machine-playing/

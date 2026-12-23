@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-key-points-diffusion-super-data-learners-6k6j",
+        
+          title: "✍️ The points that matter in Diffusion LMs as data learners — Diffusion LMs as data learners...",
+        
+        description: "Writing Diffusion Language Models are Super Data Learners matan2001 The key takeaways readers should walk away with, and where the paper buries them.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/key-points-diffusion-super-data-learners-6k6j/";
+          
+        },
+      },{
         id: "post-posts-2026-what-happens-when-the-island-moves",
         
           title: "💻 What happens when the island moves? — Is this machine playing?",
