@@ -1008,9 +1008,9 @@ ninja.data = [{
       },{
         id: "post-posts-2026-hidden-gems-spurious-forgetting-4vdo",
         
-          title: "🔭 Papers worth knowing this week — Spurious forgetting",
+          title: "🔭 Trending papers on forgetting in finetuning — Spurious forgetting",
         
-        description: "Paper scouting When Forgetting is not Catastrophic: On the Mechanics of Spurious Forgetting EylonKrause Eylon Krause Five recent papers on forgetting during finetuning, each answering a different part of the question this week's paper raises: when is lost knowledge really gone?",
+        description: "Paper scouting When Forgetting is not Catastrophic: On the Mechanics of Spurious Forgetting EylonKrause Eylon Krause Five recent papers, not cited by this week's paper and ranked by Hugging Face upvotes per day, on when knowledge lost in finetuning is really gone.",
         section: "Posts",
         handler: () => {
           

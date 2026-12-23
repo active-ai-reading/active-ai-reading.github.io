@@ -4,7 +4,7 @@
   <subtitle>One weekly digest per AI paper read by the class: critiques, rewritten sections, redrawn figures, and code.</subtitle>
   <link href="https://active-ai-reading.github.io/feed-weekly.xml" rel="self" type="application/atom+xml"/>
   <link href="https://active-ai-reading.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-22T23:37:26+00:00</updated>
+  <updated>2026-12-23T07:50:27+00:00</updated>
   <id>https://active-ai-reading.github.io/</id><entry>
     <title>Week 8: Is this machine playing? (22 class posts)</title>
     <link href="https://active-ai-reading.github.io/papers/machine-playing/" rel="alternate" type="text/html"/>
@@ -145,7 +145,7 @@
               &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/redo-graph-spurious-forgetting-s2ol-adamg/&quot;&gt;A better Figure 1&lt;/a&gt; — removing redundancy.&lt;/li&gt;
               &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/key-visual-spurious-forgetting-otlt/&quot;&gt;A better Figure 1&lt;/a&gt; — The new figure is easier to read and understand because it follows the conventional left-to-right reading direction.&lt;/li&gt;
               &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/hidden-gems-spurious-forgetting-glmf/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — A single-line optimizer adjustment may serve as the primary defense against catastrophic forgetting.&lt;/li&gt;
-              &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/hidden-gems-spurious-forgetting-4vdo/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — Five recent papers on forgetting during finetuning, each answering a different part of the question this week&amp;#39;s paper raises: when is lost knowledge really gone?&lt;/li&gt;
+              &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/hidden-gems-spurious-forgetting-4vdo/&quot;&gt;Trending papers on forgetting in finetuning&lt;/a&gt; — Five recent papers, not cited by this week&amp;#39;s paper and ranked by Hugging Face upvotes per day, on when knowledge lost in finetuning is really gone.&lt;/li&gt;
               &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/critique-spurious-forgetting-chanoch1234/&quot;&gt;Why did OLMo recover old facts in only one experiment?&lt;/a&gt; — A critique of what the two OLMo training runs tell us about recovery and how to test the explanation.&lt;/li&gt;
               &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/better-figure-3-spurious-forgetting-yak0v/&quot;&gt;A better Figure 3&lt;/a&gt; — A schematic of the three phases of finetuning, with and without normalization, showing where the old and the new facts land and which ones are answered.&lt;/li&gt;
               &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/trending-spurious-forgetting/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — Two recent papers exploring how language models can acquire new knowledge while preserving previously learned capabilities.&lt;/li&gt;
