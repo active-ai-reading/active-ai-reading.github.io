@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-the-reversal-curse-chenshani-droid",
+        
+          title: "🧠 The Reversal Curse: Why Learning Forward Is Not Enough — Diffusion LMs as data learners...",
+        
+        description: "Learning to learn Diffusion Language Models are Super Data Learners chenshani-droid Chen Shani How the language modeling objective affects knowledge retrieval, and why diffusion language models may help.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/the-reversal-curse-chenshani-droid/";
+          
+        },
+      },{
         id: "post-posts-2026-machine-playing-poster-chenshani-droid",
         
           title: "📣 Can AI Learn Through Play?: poster — Is this machine playing?",

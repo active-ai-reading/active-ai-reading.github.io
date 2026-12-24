@@ -276,6 +276,7 @@ Overview: Thanks to Tamar Rott Shaham for suggesting this paper.
 Authors: Jinjie Ni, Qian Liu, Longxu Dou, Chao Du, Zili Wang, Hang Yan, Tianyu Pang, Michael Qizhe Shieh (2025)
 Overview: Background How autoregressive and diffusion LMs imitate each other, and why it is inefficient : a post from this class, with pictures of how the two model types relate. For more reading Diffusion Beats Autoregressive in Data-Constrained Settings : the earlier paper on the same...
 
+- [The Reversal Curse: Why Learning Forward Is Not Enough](https://active-ai-reading.github.io/posts/2026/the-reversal-curse-chenshani-droid/) (Learning to learn): How the language modeling objective affects knowledge retrieval, and why diffusion language models may help.
 - [The points that matter in Diffusion LMs as data learners](https://active-ai-reading.github.io/posts/2026/key-points-diffusion-super-data-learners-6k6j/) (Writing): The key takeaways readers should walk away with, and where the paper buries them.
 
 ### Week 10: [Why Does Rewriting Pretraining Data Improve Generalization?](https://active-ai-reading.github.io/papers/rewriting-pretraining-data/) (arXiv:2612.30115)
