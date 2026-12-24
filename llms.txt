@@ -248,6 +248,7 @@ Overview: Tentative for week 7: that day (13 Dec) has a guest lecture on visuali
 Authors: Nathan Cloos, Antonio Norelli, Daniel Durbin, Jacob Andreas, Daniela Rus, Phillip Isola (2026)
 Overview: Thanks to Tamar Rott Shaham for suggesting this paper.
 
+- [Can AI Learn Through Play?: poster](https://active-ai-reading.github.io/posts/2026/machine-playing-poster-chenshani-droid/) (Communicate to the world): A poster exploring self-directed exploration and memory-based learning in LLM agents.
 - [What happens when the island moves?](https://active-ai-reading.github.io/posts/2026/what-happens-when-the-island-moves/) (Coding): A small Mesa Island replication tests what written play experience carries over to a new layout.
 - [Papers worth knowing this week](https://active-ai-reading.github.io/posts/2026/trending-machine-playing-leonicus/) (Paper scouting): Two trending papers on whether agents can improve through autonomous experimentation, and whether they can improve the process of improvement itself.
 - [When Benchmark Scores Can't Be Trusted](https://active-ai-reading.github.io/posts/2026/teach-machine-playing-ivu1/) (Learning to learn): Why benchmark contamination can inflate LLM evaluation scores and how we can detect it.

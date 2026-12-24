@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-machine-playing-poster-chenshani-droid",
+        
+          title: "📣 Can AI Learn Through Play?: poster — Is this machine playing?",
+        
+        description: "Communicate to the world Is this machine playing? chenshani-droid Chen Shani A poster exploring self-directed exploration and memory-based learning in LLM agents.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/machine-playing-poster-chenshani-droid/";
+          
+        },
+      },{
         id: "post-posts-2026-key-points-diffusion-super-data-learners-6k6j",
         
           title: "✍️ The points that matter in Diffusion LMs as data learners — Diffusion LMs as data learners...",
