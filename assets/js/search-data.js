@@ -82,6 +82,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-literature-diffusion-super-data-learners-idoravid",
+        
+          title: "🔬 Literature review - Diffusion Language Models are Super Data Learners — Diffusion LMs as data learners...",
+        
+        description: "Research skills Diffusion Language Models are Super Data Learners IdoRavid Ido Ravid Reviewing scaling laws, dataset reuse, and DLMs",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/literature-diffusion-super-data-learners-idoravid/";
+          
+        },
+      },{
         id: "post-posts-2026-key-points-diffusion-super-data-learners-6k6j",
         
           title: "✍️ The points that matter in Diffusion LMs as data learners — Diffusion LMs as data learners...",
