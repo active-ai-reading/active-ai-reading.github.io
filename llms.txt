@@ -285,6 +285,7 @@ Overview: Background How autoregressive and diffusion LMs imitate each other, an
 Authors: Jiyun Park, Jinwoo Kim, Kyungbin Min, Hoyeon Chang, Sohee Yang, Kyunghyun Cho, Seunghoon Hong (2026)
 Overview: The arXiv license does not allow reusing this paper’s figures, so redraw any figure you want to show. For more reading Thoughtful Prediction for Data-Efficient Pretraining (TRIP) : another way to learn more from the same text, by training the model with RL to reason...
 
+- [Reimplementing TinyLlama's value-replacement test](https://active-ai-reading.github.io/posts/2026/reimplement-rewriting-value-recall/) (Coding): I reconstructed the source-value recall experiment in Appendix D.2; its near-perfect reported accuracy did not reproduce with my prompts.
 
 
 

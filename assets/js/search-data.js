@@ -82,6 +82,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-reimplement-rewriting-value-recall",
+        
+          title: "💻 Reimplementing TinyLlama's value-replacement test — Why rewriting data helps",
+        
+        description: "Coding Why Does Rewriting Pretraining Data Improve Generalization? EylonKrause Eylon Krause I reconstructed the source-value recall experiment in Appendix D.2; its near-perfect reported accuracy did not reproduce with my prompts.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/reimplement-rewriting-value-recall/";
+          
+        },
+      },{
         id: "post-posts-2026-machine-playing-poster-chenshani-droid",
         
           title: "📣 Can AI Learn Through Play?: poster — Is this machine playing?",
