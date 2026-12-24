@@ -70,6 +70,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-teach-machine-playing-memory",
+        
+          title: "🧠 An agent can learn by keeping a notebook — Is this machine playing?",
+        
+        description: "Learning to learn Is this machine playing? EylonKrause Eylon Krause How written memory can improve an AI agent with fixed model weights, and how to test whether a note actually helps.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/teach-machine-playing-memory/";
+          
+        },
+      },{
         id: "post-posts-2026-machine-playing-poster-chenshani-droid",
         
           title: "📣 Can AI Learn Through Play?: poster — Is this machine playing?",

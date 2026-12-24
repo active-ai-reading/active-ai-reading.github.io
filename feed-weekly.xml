@@ -4,9 +4,9 @@
   <subtitle>One weekly digest per AI paper read by the class: critiques, rewritten sections, redrawn figures, and code.</subtitle>
   <link href="https://active-ai-reading.github.io/feed-weekly.xml" rel="self" type="application/atom+xml"/>
   <link href="https://active-ai-reading.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-24T14:02:00+00:00</updated>
+  <updated>2026-12-24T19:53:14+00:00</updated>
   <id>https://active-ai-reading.github.io/</id><entry>
-    <title>Week 8: Is this machine playing? (23 class posts)</title>
+    <title>Week 8: Is this machine playing? (24 class posts)</title>
     <link href="https://active-ai-reading.github.io/papers/machine-playing/" rel="alternate" type="text/html"/>
     <id>https://active-ai-reading.github.io/papers/machine-playing/</id>
     <published>2026-12-20T12:00:00+00:00</published>
@@ -16,8 +16,9 @@
             
             &lt;p&gt;&lt;strong&gt;Start here (5-min weekly synthesis):&lt;/strong&gt; &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/compile-machine-playing/&quot;&gt;Week 8 in one page: Is this machine playing?&lt;/a&gt;&lt;/p&gt;
             
-            &lt;p&gt;&lt;strong&gt;Class contributions (23):&lt;/strong&gt;&lt;/p&gt;
+            &lt;p&gt;&lt;strong&gt;Class contributions (24):&lt;/strong&gt;&lt;/p&gt;
             &lt;ul&gt;
+              &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/teach-machine-playing-memory/&quot;&gt;An agent can learn by keeping a notebook&lt;/a&gt; — How written memory can improve an AI agent with fixed model weights, and how to test whether a note actually helps.&lt;/li&gt;
               &lt;li&gt;[Communicate to the world] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/machine-playing-poster-chenshani-droid/&quot;&gt;Can AI Learn Through Play?: poster&lt;/a&gt; — A poster exploring self-directed exploration and memory-based learning in LLM agents.&lt;/li&gt;
               &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/what-happens-when-the-island-moves/&quot;&gt;What happens when the island moves?&lt;/a&gt; — A small Mesa Island replication tests what written play experience carries over to a new layout.&lt;/li&gt;
               &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/trending-machine-playing-leonicus/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — Two trending papers on whether agents can improve through autonomous experimentation, and whether they can improve the process of improvement itself.&lt;/li&gt;
