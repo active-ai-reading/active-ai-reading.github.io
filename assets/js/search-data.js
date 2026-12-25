@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-reimplement-diffusion-super-data-learners-aam2",
+        
+          title: "💻 Reimplementing Figure 3 — Diffusion LMs as data learners...",
+        
+        description: "Coding Diffusion Language Models are Super Data Learners odedorenstein Oded Orenstein Recreated Figure 3 - an exact match, and the \"earlier crossover with larger models\" claim holds on HellaSwag but only partly on MMLU.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/reimplement-diffusion-super-data-learners-aam2/";
+          
+        },
+      },{
         id: "post-posts-2026-the-reversal-curse-chenshani-droid",
         
           title: "🧠 The Reversal Curse: Why Learning Forward Is Not Enough — Diffusion LMs as data learners...",
