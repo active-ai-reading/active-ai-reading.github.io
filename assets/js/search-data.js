@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-key-visual-diffusion-super-data-learners-0hfi",
+        
+          title: "📊 The core idea — Diffusion LMs as data learners...",
+        
+        description: "Visualization Diffusion Language Models are Super Data Learners sprinzak Danielle Sprinzak The paper’s main claim is about scarcity: when there is little unique text and it has to be repeated, diffusion language models...",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/key-visual-diffusion-super-data-learners-0hfi/";
+          
+        },
+      },{
         id: "post-posts-2026-reimplement-diffusion-super-data-learners-aam2",
         
           title: "💻 Reimplementing Figure 3 — Diffusion LMs as data learners...",
