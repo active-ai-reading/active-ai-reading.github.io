@@ -3006,6 +3006,11 @@ ninja.data = [{
           description: "achi-or Weizmann Institute of Science",
           section: "People",handler: () => {
               window.location.href = "/people/achi-or/";
+            },},{id: "people-people-ayelet-seeman",
+          title: "Ayelet Seeman",
+          description: "ayelet-seeman Weizmann Institute of Science Working on evals, want to learn everything.",
+          section: "People",handler: () => {
+              window.location.href = "/people/ayelet-seeman/";
             },},{id: "people-people-borgr",
           title: "Leshem Choshen",
           description: "borgr Weizmann Institute of Science · MIT-IBM Watson AI Lab Openly researching the future of humane AI.",
