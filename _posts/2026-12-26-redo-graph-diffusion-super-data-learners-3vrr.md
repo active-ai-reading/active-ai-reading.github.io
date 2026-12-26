@@ -29,17 +29,16 @@ but these are hard to read - even if the crossover point is visible, capturing d
 Concise figures 1-4:
 
 Figure 1
-<img width="2000" height="1160" alt="figure1_crossover" src="https://github.com/user-attachments/assets/01b2957d-7360-45a6-8020-f43ac3f619cb" />
+<img width="2000" height="1160" alt="figure1_crossover" src="https://github.com/user-attachments/assets/7b3f7b7d-d29a-4d2d-abcd-60a5b91cae5c" />
 
 Figure 2
-<img width="2000" height="1160" alt="figure2_crossover (1)" src="https://github.com/user-attachments/assets/05a6c357-9d86-4f71-9a8f-e56e3870e9f1" />
-
+<img width="2000" height="1160" alt="figure2_crossover" src="https://github.com/user-attachments/assets/17d2d7e6-6369-48c4-829f-76eb1a29235d" />
 
 Figure 3
-<img width="2000" height="1160" alt="figure3_crossover" src="https://github.com/user-attachments/assets/98782ec1-8c70-4a19-99f1-35dfc5db81b6" />
+<img width="2000" height="1160" alt="figure3_crossover" src="https://github.com/user-attachments/assets/a294a21e-7bbb-41a7-9d13-739a32218406" />
 
 Figure 4
-<img width="2000" height="1160" alt="figure4_crossover" src="https://github.com/user-attachments/assets/db44fc34-61fb-4d00-9f18-e44593015a65" />
+<img width="2000" height="1160" alt="figure4_crossover" src="https://github.com/user-attachments/assets/6e16d17c-c2a6-46c7-b40d-883cd0fea97c" />
 
 ## What changed and why
 
