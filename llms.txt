@@ -279,6 +279,7 @@ Overview: Background How autoregressive and diffusion LMs imitate each other, an
 
 - [Figures 1-4 with the crossover highlighted](https://active-ai-reading.github.io/posts/2026/week-9-figures-crossover-highlighted/) (Visualization): Marking where diffusion overtakes AR in every panel shows the crossover claims hold clearly on HellaSwag, but much less on MMLU.
 - [Reimplementing the masking process: how much new signal does each epoch give a diffusion LM?](https://active-ai-reading.github.io/posts/2026/reimplement-diffusion-super-data-learners/) (Coding): I reimplemented the corruption process of masked diffusion and counted, epoch by epoch, how many prediction problems are new for diffusion and for AR. No training needed, and it runs in 20 seconds.
+- [Rethinking figures 1-4](https://active-ai-reading.github.io/posts/2026/redo-graph-diffusion-super-data-learners-3vrr/) (Visualization): Crossover profiling can improve.
 - [The core idea](https://active-ai-reading.github.io/posts/2026/key-visual-diffusion-super-data-learners-0hfi/) (Visualization): The paper’s main claim is about scarcity: when there is little unique text and it has to be repeated, diffusion language models...
 - [The core idea: diffusion wins when data is scarce, AR when it is plentiful](https://active-ai-reading.github.io/posts/2026/diffusion-scarce-vs-plentiful-data/) (Visualization): The paper's main result in two small charts.
 - [Reimplementing Figure 3](https://active-ai-reading.github.io/posts/2026/reimplement-diffusion-super-data-learners-aam2/) (Coding): Recreated Figure 3 - an exact match, and the "earlier crossover with larger models" claim holds on HellaSwag but only partly on MMLU.
@@ -294,10 +295,6 @@ Overview: The arXiv license does not allow reusing this paper’s figures, so re
 - [Reimplementing TinyLlama's value-replacement test](https://active-ai-reading.github.io/posts/2026/reimplement-rewriting-value-recall/) (Coding): I reconstructed the source-value recall experiment in Appendix D.2; its near-perfect reported accuracy did not reproduce with my prompts.
 
 
-
-### General Posts
-
-- [Redo Graph Diffusion Super Data Learners 3vrr](https://active-ai-reading.github.io/posts/2026/redo-graph-diffusion-super-data-learners-3vrr/): — title: “Rethinking figures 1-4” description: Crossover profiling can improve. paper: diffusion-super-data-learners task: redo-graph by: [TalSokolov] chart: chartjs: true # enables ```chartjs...
 
 
 ## About & Participation

@@ -84,9 +84,9 @@ ninja.data = [{
       },{
         id: "post-posts-2026-redo-graph-diffusion-super-data-learners-3vrr",
         
-          title: "Redo Graph Diffusion Super Data Learners 3vrr",
+          title: "📊 Rethinking figures 1-4 — Diffusion LMs as data learners...",
         
-        description: "— title: “Rethinking figures 1-4” description: Crossover profiling can improve. paper: diffusion-super-data-learners task: redo-graph by: [TalSokolov] chart: chartjs: true # enables ```chartjs...",
+        description: "Visualization Diffusion Language Models are Super Data Learners TalSokolov Tal Sokolov Crossover profiling can improve.",
         section: "Posts",
         handler: () => {
           
