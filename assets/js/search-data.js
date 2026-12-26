@@ -192,9 +192,9 @@ ninja.data = [{
       },{
         id: "post-posts-2026-followups-diffusion-super-data-learners-shueyr",
         
-          title: "🔬 What changes on the 480th read? — Diffusion LMs as data learners...",
+          title: "🔬 Two follow-up experiments on diffusion language models — Diffusion LMs as data learners...",
         
-        description: "Research skills Diffusion Language Models are Super Data Learners Shueyr Yehoshua Rothstein Two experiments to test how much diffusion gains from fresh masks and how much the timing of its lead depends on the prompt.",
+        description: "Research skills Diffusion Language Models are Super Data Learners Shueyr Yehoshua Rothstein Testing whether more masks help diffusion models learn and whether prompt examples change when they overtake autoregressive models.",
         section: "Posts",
         handler: () => {
           

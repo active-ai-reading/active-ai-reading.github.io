@@ -285,7 +285,7 @@ Overview: Background How autoregressive and diffusion LMs imitate each other, an
 - [The Reversal Curse: Why Learning Forward Is Not Enough](https://active-ai-reading.github.io/posts/2026/the-reversal-curse-chenshani-droid/) (Learning to learn): How the language modeling objective affects knowledge retrieval, and why diffusion language models may help.
 - [Literature review - Diffusion Language Models are Super Data Learners](https://active-ai-reading.github.io/posts/2026/literature-diffusion-super-data-learners-idoravid/) (Research skills): Reviewing scaling laws, dataset reuse, and DLMs
 - [The points that matter in Diffusion LMs as data learners](https://active-ai-reading.github.io/posts/2026/key-points-diffusion-super-data-learners-6k6j/) (Writing): The key takeaways readers should walk away with, and where the paper buries them.
-- [What changes on the 480th read?](https://active-ai-reading.github.io/posts/2026/followups-diffusion-super-data-learners-shueyr/) (Research skills): Two experiments to test how much diffusion gains from fresh masks and how much the timing of its lead depends on the prompt.
+- [Two follow-up experiments on diffusion language models](https://active-ai-reading.github.io/posts/2026/followups-diffusion-super-data-learners-shueyr/) (Research skills): Testing whether more masks help diffusion models learn and whether prompt examples change when they overtake autoregressive models.
 
 ### Week 10: [Why Does Rewriting Pretraining Data Improve Generalization?](https://active-ai-reading.github.io/papers/rewriting-pretraining-data/) (arXiv:2612.30115)
 Authors: Jiyun Park, Jinwoo Kim, Kyungbin Min, Hoyeon Chang, Sohee Yang, Kyunghyun Cho, Seunghoon Hong (2026)
