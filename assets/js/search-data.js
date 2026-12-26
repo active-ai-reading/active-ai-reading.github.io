@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-reimplement-diffusion-super-data-learners",
+        
+          title: "💻 Reimplementing the masking process: how much new signal does each epoch... — Diffusion LMs as data learners...",
+        
+        description: "Coding Diffusion Language Models are Super Data Learners Tomeratia Tomer Atia I reimplemented the corruption process of masked diffusion and counted, epoch by epoch, how many prediction problems are new for diffusion and for AR. No training needed, and it runs in 20 seconds.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/reimplement-diffusion-super-data-learners/";
+          
+        },
+      },{
         id: "post-posts-2026-key-visual-diffusion-super-data-learners-0hfi",
         
           title: "📊 The core idea — Diffusion LMs as data learners...",
