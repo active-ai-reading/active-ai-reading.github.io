@@ -154,6 +154,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-critique-diffusion-super-data-learners-ilak",
+        
+          title: "🔬 Critique of Diffusion LMs as data learners — Diffusion LMs as data learners...",
+        
+        description: "Research skills Diffusion Language Models are Super Data Learners ayelet-seeman Ayelet Seeman Diffusion LMs really do keep improving on repeated data long after a same-recipe autoregressive model stalls, but the paper's claims about when and why rest on single, unannealed training runs read by eye, with noise it never measures.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/critique-diffusion-super-data-learners-ilak/";
+          
+        },
+      },{
         id: "post-posts-2026-reimplement-diffusion-super-data-learners-aam2",
         
           title: "💻 Reimplementing Figure 3 — Diffusion LMs as data learners...",
