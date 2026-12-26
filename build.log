@@ -959,17 +959,17 @@ More info and automated migrator: https://sass-lang.com/d/import
     /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/assets/css/main.scss 21:3                   root stylesheet
 WARNING: 41 repetitive deprecation warnings omitted.
 Run in verbose mode to see all warnings.
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3032-69fmf0.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3212-eol0wn.ipynb to html
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/nbconvert/filters/highlight.py:75: UserWarning: IPython3 lexer unavailable, falling back on Python 3
   return _pygments_highlight(
 [NbConvertApp] WARNING | Alternative text is missing on 1 image(s).
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3032-t816td.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3212-4fhx9l.ipynb to html
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/nbconvert/filters/highlight.py:75: UserWarning: IPython3 lexer unavailable, falling back on Python 3
   return _pygments_highlight(
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3032-79fs7y.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3212-so6ped.ipynb to html
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/nbconvert/filters/highlight.py:75: UserWarning: IPython3 lexer unavailable, falling back on Python 3
   return _pygments_highlight(
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3032-3c6dac.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3212-wrz92.ipynb to html
 [NbConvertApp] WARNING | Alternative text is missing on 1 image(s).
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3032-4u08aq.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3212-1ehr1v.ipynb to html
 [NbConvertApp] WARNING | Alternative text is missing on 1 image(s).
