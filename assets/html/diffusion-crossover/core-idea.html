@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diffusion crossover explorer</title>
+<meta name="claude:search" content="Interactive figure of the core idea of the paper Diffusion Language Models are Super Data Learners. A slider sets how much unique text the models get, and the blue autoregressive and red diffusion accuracy curves move to show where diffusion overtakes. Below, one sentence is repeated epoch after epoch: the autoregressive side stays identical while diffusion hides different words each time.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14151a);--ink:light-dark(#15161c,#f1f1f4);--mute:light-dark(#5a5d69,#a9acb8);--rule:light-dark(#dcdde3,#33353f);--cell:light-dark(#e9eaee,#2a2c35);--on:light-dark(#fff,#14151a);--ar:light-dark(#3f66dc,#5f86f5);--df:light-dark(#c4172e,#ee4a5c);--dfT:light-dark(#fbe9ec,#34191f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:clamp(24px,4vw,52px) 16px}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.06;margin:0 0 26px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.1;margin:0 0 20px;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0 0 12px;max-width:70ch}.mute{color:var(--mute)}.small{font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;padding:8px 16px;border:1.5px solid var(--rule);background:none;border-radius:6px;font-weight:600}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+a{color:inherit}svg{display:block;width:100%}svg text{font-family:inherit;fill:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+#why{border-top:1px solid var(--rule);margin-top:40px;padding-top:36px}
+.sl label{display:block;font-size:20px;line-height:1.3}.sl label b{font-size:26px}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:4px 0 0;background:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--rule)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--rule)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+input[type=range]:focus-visible{outline:none}input[type=range]:focus-visible::-webkit-slider-thumb{outline:3px solid var(--ink);outline-offset:4px}input[type=range]:focus-visible::-moz-range-thumb{outline:3px solid var(--ink);outline-offset:4px}
+.st,.en{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.st span{width:28px;display:flex;justify-content:center;white-space:nowrap}.st .on{color:var(--ink);font-weight:700}
+#say{font-size:clamp(20px,2.6vw,26px);line-height:1.25;font-weight:700;margin:22px 0 12px;min-height:1.25em;max-width:none}
+@media(max-width:640px){#say{min-height:3.75em}}
+</style>
+<section id="res"><h1 style="margin-bottom:12px">When unique text is scarce, diffusion beats autoregressive models</h1>
+<p style="margin-bottom:22px">Every pair of models trains on 96B tokens in total, so less unique text means more repeats. Move the slider and watch where diffusion overtakes.</p>
+<div class="sl"><label for="sl">Unique text: <b id="ut"></b> <span class="mute" id="rp"></span></label>
+<input id="sl" type="range" min="0" max="4" step="1" autocomplete="off">
+<div class="st" id="stops" aria-hidden="true"></div><div class="en"><span>Scarce</span><span>Plentiful</span></div></div>
+<p id="say" aria-live="polite"></p>
+<svg id="big" height="380" role="img"></svg>
+<p class="small mute" style="margin-top:14px">Autoregressive (AR) and masked diffusion models, both with 1B parameters. The slider stops at the five amounts the paper tested. Markers at the top show where diffusion overtakes for each amount; with 10B or 96B, that would take longer training than these runs, if it happens.</p></section>
+<section id="why">
+<style>
+.r{display:grid;grid-template-columns:66px minmax(0,1fr) minmax(0,1fr);gap:0 clamp(12px,3vw,32px);align-items:center}
+.hd{align-items:end;margin-bottom:10px}.hd b{display:block;font-size:20px;line-height:1.2}.hd span{font-size:14px;color:var(--mute);line-height:1.35;display:block}
+#st{min-height:384px}#st .r{height:32px;font-size:14px;color:var(--mute)}
+.w{display:grid;gap:3px;height:26px}.w i{font-style:normal;background:var(--c);border-radius:3px;font-size:13px;font-weight:500;line-height:26px;text-align:center;color:var(--on);overflow:hidden}.w .h{background:none;box-shadow:inset 0 0 0 1.5px var(--c)}
+#st .r:last-child .w{animation:in .3s}@keyframes in{from{opacity:0;transform:translateY(-8px)}}
+.ft{margin-top:12px;align-items:start}.ft div{font-size:16px;line-height:1.35}.ft strong{display:block;font-size:clamp(24px,4vw,36px);line-height:1.1;letter-spacing:-.02em}.ft strong{color:var(--ar)}.ft .d strong{color:var(--df)}
+.bt{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
+@media(max-width:640px){.w i{color:transparent!important}.r{grid-template-columns:26px minmax(0,1fr) minmax(0,1fr)}.ew{display:none}.hd b{font-size:17px}}
+</style>
+<h2>A key reason: repeated text gives only diffusion something new</h2>
+<div class="r hd"><span></span><div><b>Autoregressive (AR)</b><span>Predicts each next word, left to right</span></div><div><b>Masked diffusion</b><span>Fills in words hidden at random (empty boxes)</span></div></div>
+<div id="st" role="img" aria-label="Each row is one epoch on the same sentence. The autoregressive rows are identical; the diffusion rows hide different words each time."></div>
+<div class="r ft"><span></span><div><strong>Same 8 puzzles</strong><span id="na"></span></div><div class="d" aria-live="polite"><strong id="nd"></strong><span id="nt"></span></div></div>
+<div class="bt"><button id="next">Repeat once more</button><button id="play">Play to 96 epochs</button><button id="reset">Restart</button></div>
+<p class="small mute">This counts puzzles, not accuracy. The paper also credits predicting words in any order and diffusion's extra compute.</p>
+<p class="small mute">Data: Figure 1 of Ni et al., <a href="https://arxiv.org/abs/2511.03276">Diffusion Language Models are Super Data Learners</a>. Takeover points were calculated from its smoothed curves.</p></section>
+</main>
+<script>
+{
+const D=[{"label":"0.5B","u":0.5,"m":{"hs":{"ar":[34.16,34.88,35.23,35.53,35.76,35.94,36.13,36.18,36.17,36.11,36.06,36.0,36.02,36.01,36.04,36.04,36.11,36.15,36.2,36.21,36.11,36.06,36.04,36.06,35.98,35.93,35.9,35.95,35.94,35.94,35.9,35.87,35.93,35.99,36.02,36.06,36.11,36.13,36.11,36.07,36.05,36.0,35.93,35.85,35.78,35.75,35.78,35.8,35.81,35.78,35.77],"df":[29.36,30.4,31.26,32.08,33.01,33.86,34.68,35.39,36.05,36.71,37.22,37.7,38.23,38.74,39.19,39.59,40.0,40.26,40.45,40.68,40.83,41.04,41.19,41.33,41.57,41.79,42.07,42.27,42.47,42.65,42.8,42.91,43.07,43.3,43.48,43.62,43.66,43.62,43.62,43.77,44.06,44.25,44.45,44.66,44.9,45.21,45.73,46.25,46.79,47.18,47.53],"ard":[32.16,34.85,35.52,35.81,36.03,35.47,36.33,36.4,36.38,36.11,36.15,35.63,36.16,35.9,36.28,35.72,36.27,36.03,36.07,36.72,36.16,35.93,35.55,36.51,36.1,35.97,35.45,36.1,35.91,36.09,36.16,35.45,35.74,36.19,36.07,36.04,35.99,36.31,36.26,35.95,36.07,36.04,36.02,35.9,35.77,35.45,35.79,35.82,36.02,35.75,35.67],"dfd":[27.09,29.4,31.48,31.71,33.11,33.61,34.82,35.46,35.62,36.89,37.55,37.34,37.96,38.8,39.4,39.24,40.19,40.69,40.16,40.88,40.48,41.17,41.5,40.88,41.63,41.38,42.35,42.35,42.39,42.57,43.08,42.93,42.58,43.37,43.49,43.79,44.01,43.83,43.35,42.71,44.49,44.43,44.43,44.64,44.98,44.38,45.65,45.93,47.28,47.5,48.19]}}},{"label":"1B","u":1,"m":{"hs":{"ar":[35.91,37.43,38.45,39.31,40.08,40.64,41.06,41.23,41.34,41.36,41.42,41.49,41.5,41.54,41.54,41.57,41.56,41.55,41.61,41.71,41.78,41.8,41.75,41.73,41.72,41.76,41.76,41.79,41.8,41.79,41.79,41.82,41.81,41.79,41.78,41.78,41.83,41.86,41.9,41.91,41.91,41.91,41.97,42.04,42.13,42.2,42.29,42.35,42.4,42.4,42.35],"df":[29.59,30.7,31.57,32.46,33.31,34.15,34.98,35.73,36.35,36.96,37.47,37.95,38.3,38.62,38.95,39.32,39.86,40.28,40.73,41.12,41.37,41.61,41.79,41.96,42.0,42.13,42.38,42.68,42.97,43.21,43.43,43.55,43.63,43.74,43.86,43.92,43.93,43.99,44.04,44.13,44.3,44.52,44.71,44.88,45.08,45.4,46.1,46.81,47.54,48.12,48.61],"ard":[32.26,36.48,38.9,39.68,40.5,40.5,41.57,41.35,41.6,41.27,41.13,41.68,41.48,41.69,41.34,41.65,41.79,41.37,41.33,41.7,41.86,42.13,41.76,41.68,41.36,42.02,41.67,41.78,41.92,41.85,41.57,41.85,41.92,41.83,41.82,41.5,41.92,41.8,41.95,41.96,42.05,41.67,41.9,41.99,42.21,42.16,42.3,42.29,42.54,42.62,42.16],"dfd":[27.13,29.9,31.26,32.7,33.35,33.93,34.67,36.03,36.25,37.1,37.19,38.19,38.42,38.6,39.04,38.37,40.1,40.26,40.59,41.54,41.35,41.73,41.41,42.5,42.09,41.68,41.98,42.61,43.21,43.15,43.62,43.8,43.49,43.48,43.94,44.3,43.71,43.99,44.13,43.87,44.01,44.54,44.86,44.94,45.53,43.77,45.85,46.6,47.98,48.66,49.59]}}},{"label":"1.5B","u":1.5,"m":{"hs":{"ar":[36.38,38.29,39.63,40.89,41.97,42.78,43.41,43.83,44.23,44.48,44.68,44.86,44.94,44.97,45.06,45.14,45.2,45.32,45.4,45.49,45.53,45.5,45.47,45.52,45.53,45.56,45.52,45.48,45.5,45.5,45.56,45.64,45.76,45.88,45.92,45.92,45.9,45.92,45.93,45.93,45.93,45.94,45.97,45.99,46.05,46.16,46.3,46.42,46.53,46.61,46.6],"df":[29.58,30.71,31.61,32.58,33.57,34.47,35.24,35.79,36.37,37.03,37.52,38.04,38.46,38.98,39.37,39.79,40.19,40.43,40.74,41.13,41.42,41.67,41.89,42.19,42.44,42.63,42.81,43.02,43.14,43.24,43.4,43.63,43.76,43.87,43.93,44.01,44.11,44.18,44.26,44.47,44.68,44.87,45.06,45.28,45.55,45.96,46.51,47.1,47.7,48.17,48.58],"ard":[31.9,37.19,39.58,41.34,42.58,42.94,43.78,43.49,44.45,44.68,44.46,45.0,45.33,44.71,44.94,45.31,44.93,45.47,45.32,45.39,45.86,45.72,45.06,45.62,45.32,45.84,45.7,45.19,45.61,45.34,45.58,45.45,45.62,46.07,46.1,46.13,45.67,45.83,46.01,45.95,46.01,45.73,46.14,45.88,45.99,45.94,46.37,46.42,46.55,46.94,46.52],"dfd":[27.07,29.96,31.31,32.47,33.47,34.38,35.93,35.95,35.43,37.27,37.4,38.52,37.76,39.33,39.26,39.37,40.81,40.56,39.99,41.18,41.61,42.06,41.43,41.98,42.73,42.81,42.42,43.18,43.42,43.2,42.79,43.89,43.84,44.11,43.95,43.71,44.14,44.58,43.74,44.25,44.81,44.95,44.97,45.34,45.29,45.4,46.38,46.79,48.04,48.55,49.44]}}},{"label":"10B","u":10,"m":{"hs":{"ar":[37.11,39.23,40.89,42.5,44.01,45.31,46.38,47.24,48.01,48.71,49.3,49.78,50.18,50.54,50.82,51.09,51.34,51.59,51.85,52.08,52.29,52.53,52.81,53.09,53.3,53.45,53.57,53.65,53.73,53.86,54.01,54.15,54.3,54.42,54.49,54.55,54.6,54.67,54.75,54.81,54.89,54.93,54.92,54.96,55.09,55.39,55.82,56.32,56.8,57.13,57.39],"df":[29.6,30.73,31.7,32.7,33.7,34.62,35.38,35.95,36.48,37.19,37.74,38.3,38.84,39.25,39.61,39.97,40.36,40.65,40.93,41.24,41.52,41.8,42.06,42.27,42.45,42.71,42.92,43.07,43.22,43.35,43.5,43.64,43.77,43.94,44.2,44.38,44.5,44.63,44.7,44.78,44.97,45.09,45.22,45.47,45.78,46.22,46.81,47.43,48.09,48.64,49.03],"ard":[32.18,37.72,40.75,42.9,44.36,45.76,46.78,47.28,47.94,48.75,49.72,49.98,50.16,50.82,50.75,51.19,51.38,51.46,52.01,52.37,52.16,52.41,52.75,53.43,53.63,null,53.34,53.94,53.52,53.57,53.91,54.16,54.04,54.63,54.45,54.67,54.47,54.51,54.89,54.66,54.78,55.17,55.02,54.88,54.65,54.91,55.36,55.98,57.2,57.41,57.97],"dfd":[27.25,29.68,31.38,32.7,33.6,34.68,35.78,36.5,35.29,37.36,37.78,38.08,38.99,39.52,39.63,39.47,40.55,40.82,40.72,41.26,41.46,41.69,42.09,42.67,42.0,42.6,43.11,43.15,43.27,43.21,43.41,43.77,43.9,43.36,44.24,44.72,44.42,44.71,44.99,44.09,45.08,45.45,44.83,45.36,45.68,45.55,46.86,47.05,48.09,49.43,49.85]}}},{"label":"96B","u":96,"m":{"hs":{"df":[29.86,30.82,31.68,32.56,33.48,34.29,35.06,35.77,36.48,37.15,37.73,38.22,38.67,39.11,39.5,39.93,40.39,40.73,41.02,41.37,41.68,41.92,42.12,42.32,42.52,42.69,42.85,43.07,43.33,43.54,43.7,43.82,43.91,44.04,44.23,44.42,44.6,44.73,44.83,44.9,45.01,45.08,45.15,45.16,45.22,45.46,45.91,46.65,47.3,47.84,48.32],"ar":[36.98,39.07,40.86,42.63,44.27,45.7,46.88,47.87,48.67,49.32,49.88,50.33,50.77,51.2,51.61,51.99,52.31,52.6,52.84,53.07,53.26,53.41,53.56,53.75,53.94,54.12,54.34,54.58,54.78,54.91,55.02,55.1,55.16,55.24,55.33,55.44,55.52,55.61,55.7,55.86,56.03,56.2,56.31,56.43,56.58,56.81,57.15,57.55,57.98,58.32,58.58],"ard":[32.43,37.2,40.3,43.06,44.76,46.26,47.01,48.1,48.9,49.39,50.29,50.34,50.6,51.36,51.49,52.44,52.19,52.97,52.63,53.19,53.52,53.55,53.14,53.99,54.15,null,53.84,54.42,54.78,55.12,54.83,55.29,55.0,55.25,55.02,55.57,55.4,55.79,55.46,55.67,55.71,56.44,56.41,56.37,56.44,56.41,56.85,57.15,58.08,58.56,59.29],"dfd":[27.78,29.96,31.44,32.33,33.81,34.39,35.17,35.59,36.39,37.28,38.09,38.43,38.42,39.48,39.41,39.41,41.14,41.18,40.41,41.6,41.94,42.19,42.07,42.26,42.62,null,43.16,42.31,43.04,43.71,43.68,44.0,43.92,43.69,43.99,44.3,44.59,44.76,45.13,44.59,44.98,44.94,45.33,45.41,44.95,45.27,44.28,46.37,47.68,48.09,49.49]}}}];
+const $=i=>document.getElementById(i),S={ep:12,b:0};
+const W='the robot draws a cat in blue ink'.split(' '),L=W.length,MAX=96,SHOW=12;let timer=0;
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* mask share drawn uniformly each epoch, as in the paper's linear schedule */
+const masks=[],dist=[],seen=new Set;{const r=rng(11);for(let e=0;e<MAX;e++){let k=0;while(!k){const t=r();for(let i=0;i<L;i++)if(r()<t)k|=1<<i}masks.push(k);seen.add(k);dist.push(seen.size)}}
+const cols=W.map(w=>`minmax(0,${w.length+1.6}fr)`).join(' '),line=(k,c)=>`<div class="w" style="--c:var(--${c});grid-template-columns:${cols}">${W.map((w,i)=>k>>i&1?'<i class="h"></i>':`<i>${w}</i>`).join('')}</div>`;
+function demo(){const e=S.ep,a=Math.max(0,e-SHOW);
+ $('st').innerHTML=masks.slice(a,e).map((k,i)=>`<div class="r"><span><span class="ew">Epoch </span>${a+i+1}</span>${line(0,'ar')}${line(k,'df')}</div>`).join('');
+ const d=dist[e-1];$('na').textContent=e===1?'one per word, seen once':`one per word, repeated ${e} times`;$('nd').textContent=d+(d>1?' different puzzles':' puzzle');$('nt').textContent=`in ${e} epoch${e>1?'s':''}, out of 255 possible`;
+ $('next').disabled=$('play').disabled=e>=MAX;$('play').textContent=timer?'Pause':'Play to 96 epochs'}
+const stop=()=>{clearInterval(timer);timer=0};
+$('next').onclick=()=>{stop();S.ep=Math.min(MAX,S.ep+1);demo()};
+$('play').onclick=()=>{if(timer)stop();else timer=setInterval(()=>{if(++S.ep>=MAX){S.ep=MAX;stop()}demo()},160);demo()};
+$('reset').onclick=()=>{stop();S.ep=1;demo()};
+/* ---------- results: the slider picks one of the five tested amounts ---------- */
+const X0=Array.from({length:51},(_,i)=>1.89+94.11*i/50); /* tokens trained (B) at each checkpoint */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* where diffusion last takes the lead, or null if it never does */
+const cross=o=>{let c=null;for(let i=1;i<51;i++){const p=o.df[i-1]-o.ar[i-1],q=o.df[i]-o.ar[i];if(p<0&&q>=0)c=X0[i-1]+(X0[i]-X0[i-1])*p/(p-q)}return c};
+const R=D.map(r=>({...r.m.hs,label:r.label,u:r.u,c:cross(r.m.hs)}));
+const REP=['repeated 192 times','repeated 96 times','repeated 64 times','repeated 9.6 times','seen only once'];
+let now=null,raf=0;
+$('stops').innerHTML=R.map(r=>`<span>${r.label}</span>`).join('');
+function pick(anim){
+ const r=R[S.b];$('sl').value=S.b;$('sl').setAttribute('aria-valuetext',r.label+' unique tokens, '+REP[S.b]);
+ $('ut').textContent=r.label+' tokens';$('rp').textContent=REP[S.b];
+ [...$('stops').children].forEach((e,i)=>e.className=i===S.b?'on':'');
+ $('say').textContent=r.c?`Diffusion overtakes ${Math.round(r.c/96*100)}% of the way through training, at epoch ${Math.round(r.c/r.u)}.`:'No crossover yet: AR is still ahead after 96B tokens of training.';
+ $('big').setAttribute('aria-label',`HellaSwag accuracy with ${r.label} unique tokens: diffusion ends at ${r.df[50].toFixed(1)}%, AR at ${r.ar[50].toFixed(1)}%`);
+ cancelAnimationFrame(raf);const to={ar:r.ar,df:r.df};
+ if(!anim||still||!now){now=to;chart();return}
+ const fr=now,t0=performance.now(),mix=(p,q,z)=>q.map((v,i)=>p[i]+(v-p[i])*z);
+ const step=n=>{const t=Math.min(1,Math.max(0,(n-t0)/500)),z=1-(1-t)**3;now=t<1?{ar:mix(fr.ar,to.ar,z),df:mix(fr.df,to.df,z)}:to;chart();if(t<1)raf=requestAnimationFrame(step)};
+ raf=requestAnimationFrame(step)}
+function chart(){
+ if(!now)return;
+ const v=$('big'),w=v.clientWidth,H=380,l=44,r=w<500?80:92,t=62,b=34,c=cross(now),e=c||96;
+ const X=x=>l+(w-l-r)*x/96,Y=y=>H-b-(H-t-b)*(y-25)/36;
+ let s=`<rect x="${l}" y="${t}" width="${X(e)-l}" height="${H-t-b}" fill="var(--ar)" opacity=".16"/>`;
+ if(c)s+=`<rect x="${X(c)}" y="${t}" width="${X(96)-X(c)}" height="${H-t-b}" fill="var(--df)" opacity=".16"/>`;
+ for(const y of[30,40,50,60])s+=`<line x1="${l}" x2="${w-r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--ink)" opacity=".12"/><text x="${l-8}" y="${Y(y)+5}" font-size="13" text-anchor="end" style="fill:var(--mute)">${y}%</text>`;
+ s+=`<text x="${l}" y="14" font-size="14" font-weight="600">HellaSwag accuracy</text>`;
+ /* markers: where diffusion overtakes for every amount */
+ R.forEach((o,i)=>{if(!o.c)return;const on=i===S.b,k=on?'ink':'mute',x=X(o.c);s+=`<path d="M${x-6} ${t-12}h12l-6 9z" fill="var(--${k})"/><text x="${x}" y="${t-17}" font-size="13" text-anchor="middle" font-weight="${on?700:400}" style="fill:var(--${k})">${o.label}</text>`});
+ for(const x of[0,48,96])s+=`<text x="${X(x)}" y="${H-10}" font-size="13" text-anchor="${x?x===96?'end':'middle':'start'}" style="fill:var(--mute)">${x===96?'96B tokens trained':x?(w<500?'':'48B'):'0'}</text>`;
+ if(c)s+=`<line x1="${X(c)}" x2="${X(c)}" y1="${t}" y2="${H-b}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+ const zone=(a,z,n)=>{const W=X(z)-X(a),q=W>(n.length+6)*8.4+12?n+' ahead':W>n.length*8.4+8?n:'';return q?`<text x="${(X(a)+X(z))/2}" y="${t+24}" font-size="15" font-weight="700" text-anchor="middle">${q}</text>`:''};
+ s+=zone(0,e,'AR')+(c?zone(c,96,'Diffusion'):'');
+ for(const k of['ar','df'])s+=`<polyline fill="none" stroke="var(--${k})" stroke-width="3.5" stroke-linejoin="round" points="${X0.map((x,i)=>X(x)+','+Y(now[k][i])).join(' ')}"/>`;
+ if(c){const i=X0.findIndex(x=>x>=c),z=(c-X0[i-1])/(X0[i]-X0[i-1]);s+=`<circle cx="${X(c)}" cy="${Y(now.df[i-1]+(now.df[i]-now.df[i-1])*z)}" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`}
+ let a=Y(now.ar[50]),d=Y(now.df[50]);if(Math.abs(a-d)<40){const m=(a+d)/2,q=d<=a?20:-20;a=m+q;d=m-q}
+ const tag=(y,n,z)=>`<text x="${X(96)+8}" y="${y-2}" font-size="14" font-weight="600">${n}</text><text x="${X(96)+8}" y="${y+15}" font-size="14">${z.toFixed(1)}%</text>`;
+ v.innerHTML=s+tag(a,'AR',now.ar[50])+tag(d,'Diffusion',now.df[50])}
+$('sl').oninput=e=>{S.b=+e.target.value;pick(true)};
+const ro=new ResizeObserver(chart);ro.observe($('big'));
+function start(d){if(d){if(d.ep>=1&&d.ep<=MAX)S.ep=d.ep|0;if(R[d.b])S.b=d.b}demo();pick(false)}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+<script>
+/* inside a course post: match the site's light or dark theme and report the page height */
+if(self!==top){
+ try{const p=parent.document.documentElement,f=()=>{const t=p.dataset.theme;if(t==='dark'||t==='light')document.documentElement.dataset.theme=t};f();new MutationObserver(f).observe(p,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+ const h=()=>parent.postMessage({crossoverHeight:document.querySelector('main').offsetHeight},'*');
+ new ResizeObserver(h).observe(document.querySelector('main'));h();
+}
+</script></body></html>
