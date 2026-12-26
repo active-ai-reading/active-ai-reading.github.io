@@ -1,22 +1,22 @@
 ---
-title: "What changes on the 480th read?"
-description: "Two experiments to test how much diffusion gains from fresh masks and how much the timing of its lead depends on the prompt."
+title: "Two follow-up experiments on diffusion language models"
+description: "Testing whether more masks help diffusion models learn and whether prompt examples change when they overtake autoregressive models."
 paper: diffusion-super-data-learners
 role: research
 task: followups
 by: [Shueyr]
 ---
 
-Try filling in the blanks on two passes through the same sentence.
+In [*Diffusion Language Models are Super Data Learners*](https://arxiv.org/abs/2511.03276), Ni et al. train a billion-parameter masked diffusion model on a billion tokens for 480 passes, or 480 billion tokens processed in total. At the end of training, it scores about 56% on HellaSwag and 33% on MMLU. Both scores are still improving (Figure 10).
+
+One possible reason is that the mask can change from one pass to the next. The two lines below show what the model could see on different passes through the same sentence.
 
 > The key to the ___ is under the mat.  
 > The ___ to the shed is under the ___.
 
-Even if you've memorized the sentence, the second pass asks a different question. How much of a diffusion model's advantage comes from getting new questions each time it reads the same text?
+I'd test how much that variation contributes to the diffusion model's advantage.
 
-In [*Diffusion Language Models are Super Data Learners*](https://arxiv.org/abs/2511.03276), Ni et al. train a billion-parameter masked diffusion model on a billion tokens for **480 passes**. By the end it scores about 56% on HellaSwag and 33% on MMLU, with both curves still climbing (Figure 10). That's 480 billion tokens of training. The striking result is how long the same text stays useful.
-
-## How many ways do you need to hide the words?
+## Does using more masks help?
 
 The authors try adding noise to an autoregressive model. A little helps, but diffusion still pulls ahead (Figures 5 and 6). I'd turn the experiment around and take some of the variety away from diffusion.
 
