@@ -106,6 +106,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-key-points-diffusion-super-data-learners-ddcq",
+        
+          title: "✍️ The points that matter in Diffusion LMs as data learners — Diffusion LMs as data learners...",
+        
+        description: "Writing Diffusion Language Models are Super Data Learners your-github-username The key takeaways readers should walk away with, and where the paper buries them.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/key-points-diffusion-super-data-learners-ddcq/";
+          
+        },
+      },{
         id: "post-posts-2026-diffusion-scarce-vs-plentiful-data",
         
           title: "📊 The core idea: diffusion wins when data is scarce, AR when... — Diffusion LMs as data learners...",

@@ -43,6 +43,28 @@ For more reading
 
 
 --------------------------------------------------------------------------------
+## The points that matter in Diffusion LMs as data learners (https://active-ai-reading.github.io/posts/2026/key-points-diffusion-super-data-learners-ddcq/)
+
+Key points 
+
+  
+    Diffusion models may suggest a data-compute tradeoff
+  When compared to Diffusion models, AR architectures learn faster initially. However, when saturated, diffusion models continue benefiting when repeatedly exposed to the same data.
+(figure 1)
+IMO this can be emphasised with less graphs/benchmarks and at a more central location in the paper. The paper is mostly ablations anyway, so visualize your main point (two lines that cross) and then detail the ablations. 
+   
+  
+    Diffusion trades compute efficiency for data effienecy
+  The authors ablate over many test data sizes(python code), and shows diffusion saturates at a later stage then AR. This however at a great computational cost, as tokens are repeatedly digested with random masks.
+(Section 3.6) 
+   
+ 
+
+Takeaway 
+When data is scarce, diffusion based architectures may yield a better learning model, albeit in the price of more compute during training and inference.
+
+
+--------------------------------------------------------------------------------
 ## The points that matter in Diffusion LMs as data learners (https://active-ai-reading.github.io/posts/2026/key-points-diffusion-super-data-learners-6k6j/)
 
 Key Points 
