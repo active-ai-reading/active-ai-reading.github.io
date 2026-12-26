@@ -94,6 +94,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-diffusion-scarce-vs-plentiful-data",
+        
+          title: "📊 The core idea: diffusion wins when data is scarce, AR when... — Diffusion LMs as data learners...",
+        
+        description: "Visualization Diffusion Language Models are Super Data Learners liadber Liad Bercovitch The paper's main result in two small charts.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/diffusion-scarce-vs-plentiful-data/";
+          
+        },
+      },{
         id: "post-posts-2026-reimplement-diffusion-super-data-learners-aam2",
         
           title: "💻 Reimplementing Figure 3 — Diffusion LMs as data learners...",
