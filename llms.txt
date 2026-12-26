@@ -295,6 +295,10 @@ Overview: The arXiv license does not allow reusing this paper’s figures, so re
 
 
 
+### General Posts
+
+- [Redo Graph Diffusion Super Data Learners 3vrr](https://active-ai-reading.github.io/posts/2026/redo-graph-diffusion-super-data-learners-3vrr/): — title: “Rethinking figures 1-4” description: Crossover profiling can improve. paper: diffusion-super-data-learners task: redo-graph by: [TalSokolov] chart: chartjs: true # enables ```chartjs...
+
 
 ## About & Participation
 - [Explore all posts](https://active-ai-reading.github.io/posts/)

@@ -82,6 +82,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-redo-graph-diffusion-super-data-learners-3vrr",
+        
+          title: "Redo Graph Diffusion Super Data Learners 3vrr",
+        
+        description: "— title: “Rethinking figures 1-4” description: Crossover profiling can improve. paper: diffusion-super-data-learners task: redo-graph by: [TalSokolov] chart: chartjs: true # enables ```chartjs...",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/redo-graph-diffusion-super-data-learners-3vrr/";
+          
+        },
+      },{
         id: "post-posts-2026-key-visual-diffusion-super-data-learners-0hfi",
         
           title: "📊 The core idea — Diffusion LMs as data learners...",
