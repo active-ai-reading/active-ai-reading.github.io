@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-week-9-figures-crossover-highlighted",
+        
+          title: "📊 Figures 1-4 with the crossover highlighted — Diffusion LMs as data learners...",
+        
+        description: "Visualization Diffusion Language Models are Super Data Learners shachar731945 Shahar Avni Marking where diffusion overtakes AR in every panel shows the crossover claims hold clearly on HellaSwag, but much less on MMLU.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/week-9-figures-crossover-highlighted/";
+          
+        },
+      },{
         id: "post-posts-2026-reimplement-diffusion-super-data-learners",
         
           title: "💻 Reimplementing the masking process: how much new signal does each epoch... — Diffusion LMs as data learners...",
