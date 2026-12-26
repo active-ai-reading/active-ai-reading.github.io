@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-when-does-diffusion-beat-autoregression",
+        
+          title: "✍️ When Does Diffusion Beat Autoregression? — Diffusion LMs as data learners...",
+        
+        description: "Writing Diffusion Language Models are Super Data Learners yakovafgin Yakov Levi Afgin The original title leaves out autoregressive models, even though the comparison between the two model types is central to the paper.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/when-does-diffusion-beat-autoregression/";
+          
+        },
+      },{
         id: "post-posts-2026-week-9-figures-crossover-highlighted",
         
           title: "📊 Figures 1-4 with the crossover highlighted — Diffusion LMs as data learners...",
