@@ -1,4 +1,4 @@
-<img width="2000" height="1160" alt="figure3_crossover" src="https://github.com/user-attachments/assets/2d14e8ad-c23a-4b2f-9d45-f02c9fb7dcf6" />---
+---
 title: "Rethinking figures 1-4"
 description: Crossover profiling can improve.
 paper: diffusion-super-data-learners
@@ -29,16 +29,17 @@ but these are hard to read - even if the crossover point is visible, capturing d
 Concise figures 1-4:
 
 Figure 1
-<img width="2000" height="1160" alt="figure1_crossover" src="https://github.com/user-attachments/assets/5af02b09-92a3-4c11-87c9-2284df2a40c0" />
+<img width="2000" height="1160" alt="figure1_crossover" src="https://github.com/user-attachments/assets/01b2957d-7360-45a6-8020-f43ac3f619cb" />
 
 Figure 2
-<img width="2000" height="1160" alt="figure2_crossover" src="https://github.com/user-attachments/assets/65a3ee68-adea-4c5b-8074-c521fcaf47be" />
+<img width="2000" height="1160" alt="figure2_crossover (1)" src="https://github.com/user-attachments/assets/05a6c357-9d86-4f71-9a8f-e56e3870e9f1" />
+
 
 Figure 3
-<img width="2000" height="1160" alt="figure2_crossover" src="https://github.com/user-attachments/assets/65a3ee68-adea-4c5b-8074-c521fcaf47be" />
+<img width="2000" height="1160" alt="figure3_crossover" src="https://github.com/user-attachments/assets/98782ec1-8c70-4a19-99f1-35dfc5db81b6" />
 
 Figure 4
-<img width="2000" height="1160" alt="figure4_crossover" src="https://github.com/user-attachments/assets/325369c4-9738-49fa-a9a8-88076d42d166" />
+<img width="2000" height="1160" alt="figure4_crossover" src="https://github.com/user-attachments/assets/db44fc34-61fb-4d00-9f18-e44593015a65" />
 
 ## What changed and why
 
