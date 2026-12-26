@@ -118,6 +118,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-hidden-gems-diffusion-super-data-learners-nzte",
+        
+          title: "🔭 Papers worth knowing this week — Diffusion LMs as data learners...",
+        
+        description: "Paper scouting Diffusion Language Models are Super Data Learners shaharOssy Shahar Ossy Two recent papers exploring how diffusion and autoregressive language models can benefit from each other.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/hidden-gems-diffusion-super-data-learners-nzte/";
+          
+        },
+      },{
         id: "post-posts-2026-diffusion-scarce-vs-plentiful-data",
         
           title: "📊 The core idea: diffusion wins when data is scarce, AR when... — Diffusion LMs as data learners...",
