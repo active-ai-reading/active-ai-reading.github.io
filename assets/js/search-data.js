@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-followups-diffusion-super-data-learners-leonicus",
+        
+          title: "🔬 Stacking the fixes, then routing by topic: two follow-ups on diffusion... — Diffusion LMs as data learners...",
+        
+        description: "Research skills Diffusion Language Models are Super Data Learners leonicus Measuring how much of the diffusion advantage AR recovers when noise and data augmentation are combined, and testing whether problems should be routed by how much training data their topic had.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/followups-diffusion-super-data-learners-leonicus/";
+          
+        },
+      },{
         id: "post-posts-2026-critique-diffusion-super-data-learners-adam-gabet",
         
           title: "🔬 Who would ship a data-efficient diffusion LM? — Diffusion LMs as data learners...",
