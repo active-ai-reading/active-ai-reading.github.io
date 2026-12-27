@@ -122,6 +122,46 @@ Thanks to Tamar Rott Shaham for suggesting this paper.
 
 
 --------------------------------------------------------------------------------
+## Is this machine playing? A week in one page (https://active-ai-reading.github.io/posts/2026/compile-diffusion-super-data-learners-l8gy/)
+
+What does a capable agent do when nobody assigns it a goal? In Is this machine playing?  , thirteen coding agents explored a simulated island for thirty hours, inventing activities and keeping notes across resets. 
+
+Amir’s interactive illustration  makes the memory interventions tangible; its animations are scripted. Chen’s poster  offers a quick visual overview. 
+
+The two abstract rewrites reveal different emphases: Matan Bar Tov  leads with reusable knowledge, while golombi  foregrounds spontaneous activity. Those two leads frame the week’s central questions: what was learned, and what counts as play? 
+
+What does the play label explain? 
+
+Ohad  finds the memory interventions promising while doubting the interpretation. Shahar Avni  goes further, questioning both the animal analogy and how much novelty remains once the model’s prior knowledge is acknowledged. 
+
+Tal’s curiosity post  examines the already-reported persona ablation. Tomer’s biological checklist  asks whether the behavioral tests are sufficient. These raise different questions: what prompts the activity, and what evidence would justify the label? 
+
+Shani Maor’s critique  presses for clearer explanations of controls and design choices. The control scores do appear in the paper’s Figure 5; understanding their behavior remains an interesting question. 
+
+Which memories travel? 
+
+The notebook explanation  separates fixed model weights from an agent’s changing written experience. The coding posts test different consequences: Achi-Or  erases a technique, Roey  transfers selected notes to a fresh agent in another layout, and Reuven’s relocation test  moves the island’s landmarks. 
+
+Reuven’s agent encountered obsolete directions but reused a ladder-building strategy. Each of these small replications ran each condition once. More runs are needed to estimate how reliable the effects are. Nicolas’s aligned timelines  make the variation between individual histories easier to see. 
+
+Shahar Ossy’s piano-game experiment  adds a developer’s twist: an exploring agent was also allowed to repair its environment’s code. How do we separate exploring a world from editing it? 
+
+Experiments to carry forward 
+
+
+  Vary the pressure.  Tomer proposes countdowns or scoring instructions, then checking whether play-like activity changes. 
+  Separate recall from action.  Yehoshua’s two-island proposal  holds the visible scene fixed while a technique works in only one world. 
+  Repeat the transfer tests.  The coding results invite comparisons across more runs, memories and layouts, using equally long irrelevant notes as a control. 
+ 
+
+Further routes through the week 
+
+The authors’ research paths  and Danielle’s literature review  connect the paper to earlier work. Reading lists from yak0v , Liad  and leonicus  broaden the discussion to curiosity, world-building and autonomous improvement. Oded’s benchmark lesson  adds a general evaluation caution. 
+
+For alternative maps of the original discussion, see Itamar’s roundup  and Adam’s comparison of the disagreements .
+
+
+--------------------------------------------------------------------------------
 ## Week 8 in one page: Is this machine playing? (https://active-ai-reading.github.io/posts/2026/compile-machine-playing/)
 
 Learning with no task 

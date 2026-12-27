@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-compile-diffusion-super-data-learners-l8gy",
+        
+          title: "📣 Is this machine playing? A week in one page — Is this machine playing?",
+        
+        description: "Communicate to the world Is this machine playing? EylonKrause Eylon Krause A synthesis of the class's posts on machine play, written memory and knowledge transfer.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/compile-diffusion-super-data-learners-l8gy/";
+          
+        },
+      },{
         id: "post-posts-2026-abstract-diffusion-super-data-learners-yak0v",
         
           title: "✍️ Rewriting the abstract — Diffusion LMs as data learners...",

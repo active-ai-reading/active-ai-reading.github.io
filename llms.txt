@@ -248,6 +248,7 @@ Overview: Tentative for week 7: that day (13 Dec) has a guest lecture on visuali
 Authors: Nathan Cloos, Antonio Norelli, Daniel Durbin, Jacob Andreas, Daniela Rus, Phillip Isola (2026)
 Overview: Thanks to Tamar Rott Shaham for suggesting this paper.
 
+- [Is this machine playing? A week in one page](https://active-ai-reading.github.io/posts/2026/compile-diffusion-super-data-learners-l8gy/) (Communicate to the world): A synthesis of the class's posts on machine play, written memory and knowledge transfer.
 - [An agent can learn by keeping a notebook](https://active-ai-reading.github.io/posts/2026/teach-machine-playing-memory/) (Learning to learn): How written memory can improve an AI agent with fixed model weights, and how to test whether a note actually helps.
 - [Can AI Learn Through Play?: poster](https://active-ai-reading.github.io/posts/2026/machine-playing-poster-chenshani-droid/) (Communicate to the world): A poster exploring self-directed exploration and memory-based learning in LLM agents.
 - [What happens when the island moves?](https://active-ai-reading.github.io/posts/2026/what-happens-when-the-island-moves/) (Coding): A small Mesa Island replication tests what written play experience carries over to a new layout.
