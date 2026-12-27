@@ -58,6 +58,30 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-abstract-diffusion-super-data-learners-yak0v",
+        
+          title: "✍️ Rewriting the abstract — Diffusion LMs as data learners...",
+        
+        description: "Writing Diffusion Language Models are Super Data Learners yak0v Making the abstract readable to an unfamiliar reader.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/abstract-diffusion-super-data-learners-yak0v/";
+          
+        },
+      },{
+        id: "post-posts-2026-abstract-diffusion-super-data-learners-ug7h",
+        
+          title: "✍️ Rewriting the abstract of Diffusion LMs as data learners — Diffusion LMs as data learners...",
+        
+        description: "Writing Diffusion Language Models are Super Data Learners NicolasRW Nicolas Repeated training on a fixed dataset allows diffusion models to surpass autoregressive models",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/abstract-diffusion-super-data-learners-ug7h/";
+          
+        },
+      },{
         id: "post-posts-2026-when-does-diffusion-beat-autoregression",
         
           title: "✍️ When Does Diffusion Beat Autoregression? — Diffusion LMs as data learners...",

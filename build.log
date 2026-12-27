@@ -3,8 +3,6 @@ Configuration file: /home/runner/work/active-ai-reading.github.io/active-ai-read
        Destination: /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/_site
  Incremental build: disabled. Enable with --incremental
       Generating... 
-[33m          Skipping: _posts/2026-12-27-abstract-diffusion-super-data-learners-ug7h.md has a future date[0m
-[33m          Skipping: _posts/2026-12-27-abstract-diffusion-super-data-learners-yak0v.md has a future date[0m
 Terser: Minifying /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/assets/code/playing-transfer/worlds/mesa-island-modified/renderer/src/index.js
 Terser: Minifying /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/assets/code/playing-transfer/worlds/mesa-island-original/renderer/src/index.js
 Terser: Minifying /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/assets/img/posts/eko-topiano/experiment-1/explorations/window-light/practice/practice.js
@@ -961,17 +959,17 @@ More info and automated migrator: https://sass-lang.com/d/import
     /home/runner/work/active-ai-reading.github.io/active-ai-reading.github.io/assets/css/main.scss 21:3                   root stylesheet
 WARNING: 41 repetitive deprecation warnings omitted.
 Run in verbose mode to see all warnings.
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3043-9jusua.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261227-3575-6te47c.ipynb to html
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/nbconvert/filters/highlight.py:75: UserWarning: IPython3 lexer unavailable, falling back on Python 3
   return _pygments_highlight(
 [NbConvertApp] WARNING | Alternative text is missing on 1 image(s).
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3043-5vqt1p.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261227-3575-oev0w1.ipynb to html
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/nbconvert/filters/highlight.py:75: UserWarning: IPython3 lexer unavailable, falling back on Python 3
   return _pygments_highlight(
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3043-1b44nx.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261227-3575-l3x9dm.ipynb to html
 /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/nbconvert/filters/highlight.py:75: UserWarning: IPython3 lexer unavailable, falling back on Python 3
   return _pygments_highlight(
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3043-trmgsg.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261227-3575-ua0bvn.ipynb to html
 [NbConvertApp] WARNING | Alternative text is missing on 1 image(s).
-[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261226-3043-caaa52.ipynb to html
+[NbConvertApp] Converting notebook /tmp/jekyll-jupyter-notebook20261227-3575-o6w6on.ipynb to html
 [NbConvertApp] WARNING | Alternative text is missing on 1 image(s).
