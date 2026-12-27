@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-critique-diffusion-super-data-learners-adam-gabet",
+        
+          title: "🔬 Who would ship a data-efficient diffusion LM? — Diffusion LMs as data learners...",
+        
+        description: "Research skills Diffusion Language Models are Super Data Learners AdamGabet Adam Gabet The crossover is real, but the paper stops at pretraining. Serving and post-training decide whether anyone uses it.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/critique-diffusion-super-data-learners-adam-gabet/";
+          
+        },
+      },{
         id: "post-posts-2026-compile-diffusion-super-data-learners-l8gy",
         
           title: "📣 Is this machine playing? A week in one page — Is this machine playing?",
