@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-teach-diffusion-super-data-learners-isql",
+        
+          title: "🧠 From Random Masks to Random Orders — Diffusion LMs as data learners...",
+        
+        description: "Learning to learn Diffusion Language Models are Super Data Learners Reuvenspitz A simple proof of the equivalence between masked diffusion and any-order autoregressive training, and what it tells us about data augmentation.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/teach-diffusion-super-data-learners-isql/";
+          
+        },
+      },{
         id: "post-posts-2026-followups-diffusion-super-data-learners-leonicus",
         
           title: "🔬 Stacking the fixes, then routing by topic: two follow-ups on diffusion... — Diffusion LMs as data learners...",
@@ -67,6 +79,18 @@ ninja.data = [{
         handler: () => {
           
             window.location.href = "/posts/2026/followups-diffusion-super-data-learners-leonicus/";
+          
+        },
+      },{
+        id: "post-posts-2026-diffusion-parallel-sampling-reveal-order",
+        
+          title: "🔭 Diffusion models: parallel sampling and reveal order — Diffusion LMs as data learners...",
+        
+        description: "Paper scouting Diffusion Language Models are Super Data Learners roey-magen Roey Magen Two papers on what diffusion models can compute in parallel and how to choose which token to reveal next.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/diffusion-parallel-sampling-reveal-order/";
           
         },
       },{
