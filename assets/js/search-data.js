@@ -70,6 +70,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-abstract-rewriting-pretraining-data-m0j2",
+        
+          title: "✍️ Rewriting the abstract of Why rewriting data helps — Why rewriting data helps",
+        
+        description: "Writing Why Does Rewriting Pretraining Data Improve Generalization? matan2001 What I changed and why I made the research question explicit at the beginning, so readers can immediately understand what the paper...",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/abstract-rewriting-pretraining-data-m0j2/";
+          
+        },
+      },{
         id: "post-posts-2026-teach-diffusion-super-data-learners-isql",
         
           title: "🧠 From Random Masks to Random Orders — Diffusion LMs as data learners...",
