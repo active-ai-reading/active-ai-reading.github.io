@@ -4,8 +4,44 @@
   <subtitle>One weekly digest per AI paper read by the class: critiques, rewritten sections, redrawn figures, and code.</subtitle>
   <link href="https://active-ai-reading.github.io/feed-weekly.xml" rel="self" type="application/atom+xml"/>
   <link href="https://active-ai-reading.github.io/" rel="alternate" type="text/html"/>
-  <updated>2026-12-27T10:11:27+00:00</updated>
+  <updated>2026-12-30T13:27:45+00:00</updated>
   <id>https://active-ai-reading.github.io/</id><entry>
+    <title>Week 9: Diffusion Language Models are Super Data Learners (21 class posts)</title>
+    <link href="https://active-ai-reading.github.io/papers/diffusion-super-data-learners/" rel="alternate" type="text/html"/>
+    <id>https://active-ai-reading.github.io/papers/diffusion-super-data-learners/</id>
+    <published>2026-12-27T12:00:00+00:00</published>
+    <updated>2026-12-30T00:00:00+00:00</updated>
+    <author><name>Active AI Reading</name></author>
+    <content type="html">&lt;p&gt;&lt;strong&gt;Authors:&lt;/strong&gt; Jinjie Ni, Qian Liu, Longxu Dou, Chao Du, Zili Wang, Hang Yan, Tianyu Pang, Michael Qizhe Shieh (2025)&lt;/p&gt;
+            
+            
+            &lt;p&gt;&lt;strong&gt;Class contributions (21):&lt;/strong&gt;&lt;/p&gt;
+            &lt;ul&gt;
+              &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/trending-diffusion-super-data-learners-tzlg/&quot;&gt;Papers worth knowing this week - from Neurips 2026&lt;/a&gt; — Two standout NeurIPS 2026 LLM papers examining how looped Transformers maintain stable latent-space reasoning at test time and why on-policy self-distillation can degrade long-horizon thinking models.&lt;/li&gt;
+              &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/teach-diffusion-super-data-learners-isql/&quot;&gt;From Random Masks to Random Orders&lt;/a&gt; — A simple proof of the equivalence between masked diffusion and any-order autoregressive training, and what it tells us about data augmentation.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/followups-diffusion-super-data-learners-leonicus/&quot;&gt;Stacking the fixes, then routing by topic: two follow-ups on diffusion data learners&lt;/a&gt; — Measuring how much of the diffusion advantage AR recovers when noise and data augmentation are combined, and testing whether problems should be routed by how much training data their topic had.&lt;/li&gt;
+              &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/diffusion-parallel-sampling-reveal-order/&quot;&gt;Diffusion models: parallel sampling and reveal order&lt;/a&gt; — Two papers on what diffusion models can compute in parallel and how to choose which token to reveal next.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/critique-diffusion-super-data-learners-adam-gabet/&quot;&gt;Who would ship a data-efficient diffusion LM?&lt;/a&gt; — The crossover is real, but the paper stops at pretraining. Serving and post-training decide whether anyone uses it.&lt;/li&gt;
+              &lt;li&gt;[Writing] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/abstract-diffusion-super-data-learners-yak0v/&quot;&gt;Rewriting the abstract&lt;/a&gt; — Making the abstract readable to an unfamiliar reader.&lt;/li&gt;
+              &lt;li&gt;[Writing] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/abstract-diffusion-super-data-learners-ug7h/&quot;&gt;Rewriting the abstract of Diffusion LMs as data learners&lt;/a&gt; — Repeated training on a fixed dataset allows diffusion models to surpass autoregressive models&lt;/li&gt;
+              &lt;li&gt;[Writing] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/when-does-diffusion-beat-autoregression/&quot;&gt;When Does Diffusion Beat Autoregression?&lt;/a&gt; — The original title leaves out autoregressive models, even though the comparison between the two model types is central to the paper.&lt;/li&gt;
+              &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/week-9-figures-crossover-highlighted/&quot;&gt;Figures 1-4 with the crossover highlighted&lt;/a&gt; — Marking where diffusion overtakes AR in every panel shows the crossover claims hold clearly on HellaSwag, but much less on MMLU.&lt;/li&gt;
+              &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/reimplement-diffusion-super-data-learners/&quot;&gt;Reimplementing the masking process: how much new signal does each epoch give a diffusion LM?&lt;/a&gt; — I reimplemented the corruption process of masked diffusion and counted, epoch by epoch, how many prediction problems are new for diffusion and for AR. No training needed, and it runs in 20 seconds.&lt;/li&gt;
+              &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/redo-graph-diffusion-super-data-learners-3vrr/&quot;&gt;Rethinking figures 1-4&lt;/a&gt; — Crossover profiling can improve.&lt;/li&gt;
+              &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/key-visual-diffusion-super-data-learners-0hfi/&quot;&gt;The core idea&lt;/a&gt; — The paper’s main claim is about scarcity: when there is little unique text and it has to be repeated, diffusion language models...&lt;/li&gt;
+              &lt;li&gt;[Writing] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/key-points-diffusion-super-data-learners-ddcq/&quot;&gt;The points that matter in Diffusion LMs as data learners&lt;/a&gt; — The key takeaways readers should walk away with, and where the paper buries them.&lt;/li&gt;
+              &lt;li&gt;[Paper scouting] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/hidden-gems-diffusion-super-data-learners-nzte/&quot;&gt;Papers worth knowing this week&lt;/a&gt; — Two recent papers exploring how diffusion and autoregressive language models can benefit from each other.&lt;/li&gt;
+              &lt;li&gt;[Visualization] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/diffusion-scarce-vs-plentiful-data/&quot;&gt;The core idea: diffusion wins when data is scarce, AR when it is plentiful&lt;/a&gt; — The paper&amp;#39;s main result in two small charts.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/critique-diffusion-super-data-learners-ilak/&quot;&gt;Critique of Diffusion LMs as data learners&lt;/a&gt; — Diffusion LMs really do keep improving on repeated data long after a same-recipe autoregressive model stalls, but the paper&amp;#39;s claims about when and why rest on single, unannealed training runs read by eye, with noise it never measures.&lt;/li&gt;
+              &lt;li&gt;[Coding] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/reimplement-diffusion-super-data-learners-aam2/&quot;&gt;Reimplementing Figure 3&lt;/a&gt; — Recreated Figure 3 - an exact match, and the &amp;quot;earlier crossover with larger models&amp;quot; claim holds on HellaSwag but only partly on MMLU.&lt;/li&gt;
+              &lt;li&gt;[Learning to learn] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/the-reversal-curse-chenshani-droid/&quot;&gt;The Reversal Curse: Why Learning Forward Is Not Enough&lt;/a&gt; — How the language modeling objective affects knowledge retrieval, and why diffusion language models may help.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/literature-diffusion-super-data-learners-idoravid/&quot;&gt;Literature review - Diffusion Language Models are Super Data Learners&lt;/a&gt; — Reviewing scaling laws, dataset reuse, and DLMs&lt;/li&gt;
+              &lt;li&gt;[Writing] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/key-points-diffusion-super-data-learners-6k6j/&quot;&gt;The points that matter in Diffusion LMs as data learners&lt;/a&gt; — The key takeaways readers should walk away with, and where the paper buries them.&lt;/li&gt;
+              &lt;li&gt;[Research skills] &lt;a href=&quot;https://active-ai-reading.github.io/posts/2026/followups-diffusion-super-data-learners-shueyr/&quot;&gt;Two follow-up experiments on diffusion language models&lt;/a&gt; — Testing whether more masks help diffusion models learn and whether prompt examples change when they overtake autoregressive models.&lt;/li&gt;
+              
+            &lt;/ul&gt;
+            &lt;p&gt;&lt;a href=&quot;https://active-ai-reading.github.io/papers/diffusion-super-data-learners/&quot;&gt;View full paper hub on Active AI Reading →&lt;/a&gt;&lt;/p&gt;</content>
+  </entry><entry>
     <title>Week 8: Is this machine playing? (25 class posts)</title>
     <link href="https://active-ai-reading.github.io/papers/machine-playing/" rel="alternate" type="text/html"/>
     <id>https://active-ai-reading.github.io/papers/machine-playing/</id>

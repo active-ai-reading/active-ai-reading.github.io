@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-trending-diffusion-super-data-learners-tzlg",
+        
+          title: "🔭 Papers worth knowing this week - from Neurips 2026 — Diffusion LMs as data learners...",
+        
+        description: "Paper scouting Diffusion Language Models are Super Data Learners gilk717 Gil Karin Two standout NeurIPS 2026 LLM papers examining how looped Transformers maintain stable latent-space reasoning at test time and why on-policy self-distillation can degrade long-horizon thinking models.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/trending-diffusion-super-data-learners-tzlg/";
+          
+        },
+      },{
         id: "post-posts-2026-teach-diffusion-super-data-learners-isql",
         
           title: "🧠 From Random Masks to Random Orders — Diffusion LMs as data learners...",
