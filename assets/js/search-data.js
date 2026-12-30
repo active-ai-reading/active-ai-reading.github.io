@@ -74,7 +74,7 @@ ninja.data = [{
         
           title: "✍️ Rewriting the abstract of Why rewriting data helps — Why rewriting data helps",
         
-        description: "Writing Why Does Rewriting Pretraining Data Improve Generalization? matan2001 What I changed and why I made the research question explicit at the beginning, so readers can immediately understand what the paper...",
+        description: "Writing Why Does Rewriting Pretraining Data Improve Generalization? matan2001 How can simple text rewrites help a language model learn skills that the rewriting model itself lacks",
         section: "Posts",
         handler: () => {
           
