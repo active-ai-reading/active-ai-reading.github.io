@@ -1,6 +1,6 @@
 ---
 title: "Rewriting the abstract of Why rewriting data helps"
-description: One sentence that makes people want to click.
+description: How can simple text rewrites help a language model learn skills that the rewriting model itself lacks
 paper: rewriting-pretraining-data
 task: abstract
 by: [matan2001]
