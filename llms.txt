@@ -304,6 +304,7 @@ Overview: Background How autoregressive and diffusion LMs imitate each other, an
 Authors: Jiyun Park, Jinwoo Kim, Kyungbin Min, Hoyeon Chang, Sohee Yang, Kyunghyun Cho, Seunghoon Hong (2026)
 Overview: The arXiv license does not allow reusing this paper’s figures, so redraw any figure you want to show. For more reading Thoughtful Prediction for Data-Efficient Pretraining (TRIP) : another way to learn more from the same text, by training the model with RL to reason...
 
+- [Critique of Why Does Rewriting Pretraining Data Improve Generalization?](https://active-ai-reading.github.io/posts/2026/critique-rewriting-pretraining-data/) (Research skills): The question is excellent and the controls are better than usual, but the measure that carries the explanation comes out negative, and the matched control removes over half of the gain from fictional rewriting.
 - [Rewriting the abstract of Why rewriting data helps](https://active-ai-reading.github.io/posts/2026/abstract-rewriting-pretraining-data-m0j2/) (Writing): How can simple text rewrites help a language model learn skills that the rewriting model itself lacks
 - [Reimplementing TinyLlama's value-replacement test](https://active-ai-reading.github.io/posts/2026/reimplement-rewriting-value-recall/) (Coding): I reconstructed the source-value recall experiment in Appendix D.2; its near-perfect reported accuracy did not reproduce with my prompts.
 

@@ -58,6 +58,18 @@ ninja.data = [{
     section: "Course",
     handler: () => { window.location.href = "/guide/"; },
   },{
+        id: "post-posts-2026-critique-rewriting-pretraining-data",
+        
+          title: "🔬 Critique of Why Does Rewriting Pretraining Data Improve Generalization? — Why rewriting data helps",
+        
+        description: "Research skills Why Does Rewriting Pretraining Data Improve Generalization? Tomeratia Tomer Atia The question is excellent and the controls are better than usual, but the measure that carries the explanation comes out negative, and the matched control removes over half of the gain from fictional rewriting.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/critique-rewriting-pretraining-data/";
+          
+        },
+      },{
         id: "post-posts-2026-trending-diffusion-super-data-learners-tzlg",
         
           title: "🔭 Papers worth knowing this week - from Neurips 2026 — Diffusion LMs as data learners...",
