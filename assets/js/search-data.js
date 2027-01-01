@@ -82,6 +82,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-key-visual-rewriting-pretraining-data-meqx",
+        
+          title: "📊 Visualizing Core ideas — Why rewriting data helps",
+        
+        description: "Visualization Why Does Rewriting Pretraining Data Improve Generalization? gilk717 Gil Karin Model that answers 0.7% of two-hop questions correctly write useful practice examples for another model",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/key-visual-rewriting-pretraining-data-meqx/";
+          
+        },
+      },{
         id: "post-posts-2026-abstract-rewriting-pretraining-data-m0j2",
         
           title: "✍️ Rewriting the abstract of Why rewriting data helps — Why rewriting data helps",

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 428" width="840" height="428" role="img" aria-labelledby="title desc">
+  <title id="title">Rewriting and two-hop generalization</title>
+  <desc id="desc">The same rewriter produced 100% correct rewrites after retries but answered 0.7% of held-out two-hop questions correctly. A separate learner achieved 48.6% exact match with original data, 70.0% with matched factual rewrites, and 75.1% with fictional rewrites. Horizontal whiskers reproduce the variation reported in Table 11.</desc>
+  <style>
+    text{font-family:"Times New Roman","Liberation Serif",Times,serif;font-size:21px;fill:#1d2529}
+    .head{font-weight:bold;font-size:22px}
+    .name{font-size:26px}
+    .relation{font-size:19px;font-style:italic;fill:#434d52}
+    .example{font-style:italic}
+    .result{font-size:24px;font-weight:bold}
+    .accent{fill:#006e69}
+    .axis{font-family:Arial,"Liberation Sans",sans-serif;font-size:16px;fill:#475257}
+    .value{font-variant-numeric:tabular-nums;font-size:22px}
+    .rule{stroke:#aab3b5;stroke-width:1}
+    .edges{fill:none;stroke:#3a464b;stroke-width:1.45;stroke-linejoin:round}
+    .whisker{stroke:#354349;stroke-width:2;fill:none}
+  </style>
+  <rect width="840" height="428" fill="white"/>
+  <path d="M420 18V171 M22 194H818" class="rule"/>
+  <!-- Same model, two different evaluations (Table 4). -->
+  <g text-anchor="middle">
+    <g id="rewrite">
+      <text x="211" y="36" class="head">(a) Rewriter with both facts supplied</text>
+      <text x="63" y="100" class="name">Ava</text>
+      <text x="211" y="100" class="name">Ben</text>
+      <text x="359" y="100" class="name accent">Kit</text>
+      <text x="137" y="78" class="relation">spouse</text>
+      <text x="285" y="78" class="relation accent">alias</text>
+      <path d="M94 92H180m-9 -5 9 5-9 5" class="edges"/>
+      <path d="M242 92H328m-9 -5 9 5-9 5" class="edges" style="stroke:#006e69"/>
+      <text x="211" y="132" class="example">“Ava’s spouse goes by <tspan class="accent">Kit</tspan>.”</text>
+      <text x="211" y="169"><tspan class="result">100%</tspan> correct rewrites after retries</text>
+    </g>
+    <g id="recall">
+      <text x="629" y="36" class="head">(b) Rewriter with only the question</text>
+      <text x="481" y="100" class="name">Lia</text>
+      <text x="629" y="100" class="name">?</text>
+      <text x="777" y="100" class="name">?</text>
+      <text x="555" y="78" class="relation">sister</text>
+      <text x="703" y="78" class="relation">boss</text>
+      <path d="M512 92H598m-9 -5 9 5-9 5 M660 92H746m-9 -5 9 5-9 5" class="edges"/>
+      <text x="629" y="132" class="example">“Who is the boss of Lia’s sister?”</text>
+      <text x="629" y="169"><tspan class="result">0.7%</tspan> correct answers</text>
+    </g>
+  </g>
+  <!-- Table 11, OOD exact match. x(p) = 252 + 10.5 * (p - 40). -->
+  <g id="learner">
+    <text x="22" y="228" class="head">(c) Two-hop accuracy of a separate learner on held-out questions</text>
+    <path d="M252 248V386 M357 248V386 M462 248V386 M567 248V386 M672 248V386" stroke="#d7dddf" stroke-width="1"/>
+    <path d="M252 386H672" class="rule"/>
+    <g text-anchor="middle">
+      <text x="252" y="411" class="axis">40%</text>
+      <text x="357" y="411" class="axis">50%</text>
+      <text x="462" y="411" class="axis">60%</text>
+      <text x="567" y="411" class="axis">70%</text>
+      <text x="672" y="411" class="axis">80%</text>
+    </g>
+    <g id="original" transform="translate(0 270)">
+      <text x="22" y="7">Original data</text>
+      <path d="M304.5 0H380.1 M304.5 -6V6 M380.1 -6V6" class="whisker"/>
+      <circle cx="342.3" cy="0" r="6" fill="#354349"/>
+      <text x="818" y="7" text-anchor="end" class="value">48.6 ± 3.6%</text>
+    </g>
+    <g id="matched" transform="translate(0 316)">
+      <text x="22" y="7">+ Factual rewrites</text>
+      <path d="M529.2 0H604.8 M529.2 -6V6 M604.8 -6V6" class="whisker"/>
+      <circle cx="567" cy="0" r="6" fill="#354349"/>
+      <text x="818" y="7" text-anchor="end" class="value">70.0 ± 3.6%</text>
+    </g>
+    <g id="fictional" transform="translate(0 362)">
+      <text x="22" y="7" class="accent">+ Fictional rewrites</text>
+      <path d="M601.65 0H639.45 M601.65 -6V6 M639.45 -6V6" class="whisker" style="stroke:#006e69"/>
+      <path d="M620.55 -8l8 8-8 8-8-8Z" fill="#006e69"/>
+      <text x="818" y="7" text-anchor="end" class="value accent" font-weight="bold">75.1 ± 1.8%</text>
+    </g>
+  </g>
+</svg>
