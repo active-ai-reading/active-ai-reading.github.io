@@ -310,6 +310,18 @@ ninja.data = [{
           
         },
       },{
+        id: "post-posts-2026-week9-authors-path",
+        
+          title: "🔬 The authors' path of Diffusion LMs as data learners — Diffusion LMs as data learners...",
+        
+        description: "Research skills Diffusion Language Models are Super Data Learners NathanAdda Nathan Adda Who are the first and last authors of this week's paper, and what were they working on before?",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/posts/2026/week9-authors-path/";
+          
+        },
+      },{
         id: "post-posts-2026-the-reversal-curse-chenshani-droid",
         
           title: "🧠 The Reversal Curse: Why Learning Forward Is Not Enough — Diffusion LMs as data learners...",
