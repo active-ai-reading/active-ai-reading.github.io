@@ -1,6 +1,6 @@
 ---
 title: "When is a rule worth learning? Rewriting Section 3 for an ML audience"
-description: "A worked example and a 100-bit trade-off connect next-token prediction to epiplexity."
+description: "Making the connection between information theory, rewriting, and generalization clearer for an ML audience."
 paper: rewriting-pretraining-data
 task: copyedit
 by: [roey-magen]
