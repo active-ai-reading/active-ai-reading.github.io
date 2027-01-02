@@ -62,7 +62,7 @@ ninja.data = [{
         
           title: "✍️ When is a rule worth learning? Rewriting Section 3 for an... — Why rewriting data helps",
         
-        description: "Writing Why Does Rewriting Pretraining Data Improve Generalization? roey-magen Roey Magen A worked example and a 100-bit trade-off connect next-token prediction to epiplexity.",
+        description: "Writing Why Does Rewriting Pretraining Data Improve Generalization? roey-magen Roey Magen Making the connection between information theory, rewriting, and generalization clearer for an ML audience.",
         section: "Posts",
         handler: () => {
           
